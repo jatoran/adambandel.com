@@ -122,24 +122,60 @@ The places that work light in wavelength (`src/spectral/`, `docs/design/spectral
 | Halite reflectance (`halite.js`) | USGS Spectral Library Version 7, sample HS433.3B (Kokaly and others, 2017, doi:10.5066/F7RR1WDJ) | Public domain (U.S. Government work) |
 | Sodium metal optical constants (`sodium.js`) | the refractiveindex.info database (Polyanskiy 2024, Sci. Data 11, 94), after N. V. Smith, Phys. Rev. 183, 634 (1969) | CC0 1.0 |
 
+## The shared model loader
+
+The model loader (`src/models/`, `tools/model-*`, `docs/design/models.md`) carries these libraries, unchanged, each with its licence beside it:
+
+| Library | Files | Licence |
+|---|---|---|
+| meshoptimizer 1.3, by Arseny Kapoulkine (https://github.com/zeux/meshoptimizer): the decoder and the tangents on the page, the encoder and the simplifier in the tools | `src/models/vendor/meshopt_decoder.mjs`, `src/models/vendor/meshopt_tangents.mjs`, `tools/model-vendor/meshopt_*.js` | MIT License, Copyright (c) 2016-2026 Arseny Kapoulkine (`src/models/vendor/LICENSE-meshoptimizer.md`) |
+| Basis Universal 2.50, by Binomial LLC (https://github.com/BinomialLLC/basis_universal): the transcoder on the page, the encoder in the tools | `assets/models/basis/basis_transcoder.js` and `.wasm`, `tools/model-vendor/basis_encoder.js` and `.wasm` | Apache License 2.0 (`assets/models/basis/LICENSE`), with its NOTICE (`assets/models/basis/NOTICE`) |
+
+Basis Universal's NOTICE, as Apache License 2.0 section 4(d) asks:
+
+Basis Universal™ Supercompressed GPU Texture Compression Library.
+Copyright © 2016–2026 Binomial LLC.
+All rights reserved except as granted under the Apache 2.0 license.
+"Basis Universal" is a trademark of Binomial LLC.
+
+The loader's test scene (`src/places/_modeltest/`, never part of the gallery) shows Poly Haven's CC0 models Namaqualand Boulder 02, Brass Vase 01, Othonna Cerarioides and Gravelly Sand under its CC0 panorama Goegap; `assets/modeltest/models/CREDITS.md` and `assets/modeltest/env/CREDITS.md` name their authors and links.
+
 <!-- places: written by tools/notice-gen.mjs from each src/places/<id>/NOTICE.md; edit those, not this -->
 
 ## Mount St. Helens, 18 May 1980
 
 The ground of Mount St. Helens and the land round it is real terrain from the U.S. Geological Survey, public domain: the land as it is now, and the mountain as it was before the eruption.
+Its colour from the air is the U.S. Department of Agriculture's orthophotographs, public domain.
 Its close surfaces are photographed texture sets published under CC0 1.0, and its sound is recordings under CC0 1.0 and CC BY 4.0.
 They are kept as files beside the page, in `assets/sthelens/`.
 
 | Use | Source | Credits |
 |---|---|---|
-| Heights of the land today (20 m over 41 km, 2 m about Bear Meadow) | U.S. Geological Survey, 3D Elevation Program (3DEP), public domain | `assets/sthelens/terrain/CREDITS.md` names each file and its source |
+| Heights of the land today (1 m on the terrace, 2 m about Bear Meadow, 10 m over the mountain, 40 m to 41 km, 120 m to 123 km) | U.S. Geological Survey, 3D Elevation Program (3DEP), public domain | `assets/sthelens/terrain/CREDITS.md` names each file and its source |
 | Heights of the mountain before the eruption (30 m) | U.S. Geological Survey, 7.5-minute DEM of the Mount Saint Helens quadrangle, public domain, as kept by the University of Washington's Earth and Space Sciences GIS archive and the Internet Archive | `assets/sthelens/terrain/CREDITS.md` |
+| The land from the air (3 m about Bear Meadow, 10 m over the mountain, 80 m beyond) | U.S. Department of Agriculture, National Agriculture Imagery Program (NAIP), through the U.S. Geological Survey's image service, public domain | `assets/sthelens/terrain/CREDITS.md` |
 | The booms of the eruption of 18 May 1980, recorded at Newport, Oregon (daveincamas); wind in pines (Hear_it_use_it) | [Freesound](https://freesound.org/), CC BY 4.0 | `assets/sthelens/audio/CREDITS.md` names each recording, its author and its link |
 | A coniferous forest's dawn chorus (SamsterBirdies), Mount Yasur erupting (felix.blume), 2 footsteps in grass (OwlStorm) | [Freesound](https://freesound.org/), CC0 1.0 | `assets/sthelens/audio/CREDITS.md` |
-| 5 texture sets for the meadow, the firs' trunks and the observation post | [Poly Haven](https://polyhaven.com/license), CC0 1.0 | `assets/sthelens/tex/CREDITS.md` names each asset, its authors and its link |
+| 7 texture sets for the terrace's gravel, the meadow, the forest's floor, rock, ash, snow and the stone wall | [Poly Haven](https://polyhaven.com/license), CC0 1.0 | `assets/sthelens/tex/CREDITS.md` names each asset, its authors and its link |
 
-The terrain was fetched, registered and resampled by `tools/sthelens-terrain.py`, the textures by `tools/place-textures.py`, the recordings by `tools/place-audio.py` from `tools/sthelens-audio.json`.
-The course of the eruption follows the U.S. Geological Survey's account of the day (Professional Paper 1250); its cloud, the sky, the firs and the observation post are made by the page.
+The terrain was fetched by `tools/sthelens-fetch.py` and registered and resampled by `tools/sthelens-terrain.py`; the photographs and textures were squeezed for the GPU by `tools/sthelens-bc.py` (the textures first prepared by `tools/place-textures.py`); the recordings were cut by `tools/place-audio.py` from `tools/sthelens-audio.json`.
+The firs, spruces, snags, saplings, ferns, grass, logs and stumps are the shared plants kit's, credited once in the kit; the sky and its clouds are the shared clouds kit's.
+The course of the eruption follows the U.S. Geological Survey's account of the day (Professional Paper 1250); its cloud, the dial, the wall and the boulders are made by the page.
+
+## Northern Lights (aurora)
+
+The ground round Lake Torneträsk at Abisko is real terrain: heights from the Copernicus GLO-30 elevation model and the ArcticDEM mosaic, and what covers the land from ESA WorldCover, free to use with credit (CC BY 4.0 for ArcticDEM and WorldCover).
+Its close snow surfaces are photographed texture sets published under CC0 1.0, and its sound is cut from field and foley recordings released under CC0 1.0.
+They are kept as files beside the page, in `assets/aurora/`.
+
+| Use | Source | Credits |
+|---|---|---|
+| Heights round the lake (GLO-30 30 m, ArcticDEM 10 m) and the land's cover (WorldCover 10 m) | Copernicus DEM (ESA, Airbus Defence and Space, the European Union); ArcticDEM v4.1 (Polar Geospatial Center, University of Minnesota), CC BY 4.0; ESA WorldCover 2021 v200, CC BY 4.0 | `assets/aurora/terrain/CREDITS.md` names each file, its source and its credit |
+| 3 texture sets for the snow close by (Snow008A, Snow009A, snow_02) | [ambientCG](https://ambientcg.com/) and [Poly Haven](https://polyhaven.com/license), CC0 1.0 | `assets/aurora/tex/CREDITS.md` names each asset, its authors and its link |
+| Wind over open country, the lake's ice cracking, footsteps in snow, crust and on ice (Globofonia, Vrymaa, lwdickens, AugustSandberg, courter) | [Freesound](https://freesound.org/), CC0 1.0 | `assets/aurora/audio/CREDITS.md` names each recording, its author and its link |
+
+The terrain was resampled into the place's frame by `tools/aurora-terrain.py` from what `tools/aurora-fetch.py` downloads, the textures by `tools/place-textures.py` from `tools/aurora-textures.json`, the recordings by `tools/place-audio.py` from `tools/aurora-audio.json`.
+The night sky (its stars, the Milky Way and the airglow) is the clouds kit's; the aurora, the snow and the black ice with its cracks and bubbles are made by the page.
 
 ## A total solar eclipse
 
@@ -326,7 +362,7 @@ They are kept as files beside the page, in `assets/superk/`.
 | Use | Source | Credits |
 |---|---|---|
 | 3 texture sets: crumpled foil (the black sheet's creases), aluminium tread plate, rubber | [ambientCG](https://ambientcg.com/), CC0 1.0 | `assets/superk/tex/CREDITS.md` names each asset, its author and its link |
-| 11 recordings: water lapping against a hull (craigsmith), drops falling in a great cave (nomadas), a balloon burst in a steel-walled tunnel for the echo (modusmogulus), boots on metal (alec_mackay), steps on hollow boards (kbeezy88) | [Freesound](https://freesound.org/), CC0 1.0 | `assets/superk/audio/CREDITS.md` names each recording, its author and its link |
+| 18 files cut from 5 recordings: a water treatment plant's room tone for the air (kyles), small lake wavelets cut into single clucks (TRP), a balloon burst in a steel-walled tunnel for the echo (modusmogulus), boots on metal (alec_mackay), steps on hollow boards (kbeezy88) | [Freesound](https://freesound.org/), CC0 1.0 | `assets/superk/audio/CREDITS.md` names each recording, its author and its link |
 
 The textures were resampled by `tools/place-textures.py` from `tools/superk-textures.json`, the recordings cut and levelled by `tools/place-audio.py` from `tools/superk-audio.json`.
 The tank's measures are the published ones of the detector (Kamioka Observatory, ICRR, The University of Tokyo; Fukuda et al., "The Super-Kamiokande detector", Nucl. Instrum. Meth. A 501, 2003); no picture or data of the observatory's is part of the page.
@@ -379,6 +415,22 @@ The recordings were cut and levelled by `tools/place-audio.py` from `tools/inchi
 The tank, its oil stains, the sludge and the liquid on its floor, the racking, the access pipes, the ladder, the lamps and the light are made by the page.
 The reference photographs it was built toward (Wikimedia Commons, Geograph) are named in `docs/design/inchindown.md` and are not part of the page.
 
+## Night Train Over the Alps
+
+The Landwasser Viaduct place (`src/places/express/`) is built on real survey data and photographed surfaces.
+
+| Use | Source | Credits |
+|---|---|---|
+| The ground: heights at 0.5 m and 2 m, the surface model with its trees, the orthophoto | [swisstopo](https://www.swisstopo.admin.ch/) swissALTI3D, swissSURFACE3D Raster, SWISSIMAGE, free geodata under the [swisstopo terms of use](https://www.swisstopo.admin.ch/en/terms-of-use-free-geodata-and-geoservices) | `assets/express/terrain/CREDITS.md` |
+| The far mountains' heights | [Copernicus GLO-30 DEM](https://spacedata.copernicus.eu/collections/copernicus-digital-elevation-model), produced using Copernicus WorldDEM-30, (c) DLR e.V. 2010-2014 and (c) Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA | `assets/express/terrain/CREDITS.md` |
+| The railway, the river, the paths | (c) [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/) | `assets/express/terrain/CREDITS.md` |
+| 6 texture sets: snow, trodden snow, limestone, needle litter, rubble masonry, ballast | [Poly Haven](https://polyhaven.com/license), CC0 1.0 | `assets/express/tex/CREDITS.md` names each asset, its authors and its link |
+| The sound: the river, the wind in the spruces, the train rolling and its wheels squealing on the curve, steps in snow, on boards and on stone | [Freesound](https://freesound.org/) recordings, CC0 1.0 and one CC BY 4.0 (the wind, by Hear_it_use_it) | `assets/express/audio/CREDITS.md` names each recording, its author, its licence and its link |
+
+The ground was resampled into the place's frame by `tools/express-terrain.py` (heights, what covers the ground, the trees from the canopy model), the textures by `tools/place-textures.py` from `tools/express-textures.json`.
+The night sky is the clouds kit's (`src/kits/clouds/NOTICE.md`); the spruces, firs and dead trees near the viaduct are the plants kit's (`src/kits/plants/NOTICE.md`), and the far forest is drawn from pictures the place takes of them.
+The recordings were cut and levelled by `tools/place-audio.py` from `tools/express-audio.json`.
+
 ## The lantern release over the lake
 
 The Yi Peng release (`src/places/lanterns/`) is drawn from a photographed sky, the measured skyline of Doi Suthep, three photographed surfaces and nine recordings.
@@ -410,17 +462,21 @@ Photographs of the real place (Wikimedia Commons, CC0 and CC BY-SA) were looked 
 
 ## Study Above the Clouds
 
-The Study Above the Clouds (`src/places/study/`) is an imagined place built by the page: its room, its shelves and books, its desk and bench, its telescope, the sea of cloud under it and the towers standing out of that are made in code.
-Its furniture and the objects lying about it are scanned models, its floor, wood and rug photographed surfaces, and its sound recordings.
+The Study Above the Clouds (`src/places/study/`) is an imagined place built by the page: its hall, galleries, shelving and alcoves, its books, its desk, tables, lamps and workbench with its tools, its telescope and the towers standing out of the cloud are made in code.
+Its sofa, chairs and many objects are scanned models, its floor, wood, cloth and plaster photographed surfaces, the type on its spines open fonts, and its sound recordings.
 
 | Use | Source | Credits |
 |---|---|---|
-| 39 scanned models: three chairs, a footstool, tables, a long-case clock, a chest of drawers, plants, arm lamps, a laptop, a radio set, instruments, a camera, binoculars, a ukulele, cushions, a picture frame, hand tools and what lies on a desk | [Poly Haven](https://polyhaven.com/license), CC0 1.0 | `assets/study/models/CREDITS.md` names each model, its authors and its link |
-| 3 texture sets: herringbone oak parquet, walnut veneer, a carpet's pile | [Poly Haven](https://polyhaven.com/license), CC0 1.0 | `assets/study/tex/CREDITS.md` names each asset, its authors and its link |
-| 7 recordings: wind at a window heard from indoors, the movement of a long-case clock, a computer's hum, four steps on wooden boards | [Freesound](https://freesound.org/), CC0 1.0 | `assets/study/audio/CREDITS.md` names each recording, its author and its link |
+| 1 scanned model: the velvet sofa (Glam Velvet Sofa, Eric Chadwick; Wayfair, LLC) | [Khronos glTF Sample Assets](https://github.com/KhronosGroup/glTF-Sample-Assets), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | `assets/study/models/CREDITS.md` names its authors and its link |
+| 1 scanned model: the velvet chair (Sheen Chair, Eric Chadwick; Wayfair, LLC) | [Khronos glTF Sample Assets](https://github.com/KhronosGroup/glTF-Sample-Assets), CC0 1.0 | `assets/study/models/CREDITS.md` names its authors and its link |
+| 26 scanned models: chairs, a footstool, a credenza, a tool chest, plants and vases, a bust, a chess set, lamps, hand tools, a drill, a circuit board and things lying about | [Poly Haven](https://polyhaven.com/license), CC0 1.0 | `assets/study/models/CREDITS.md` names each model, its authors and its link |
+| 8 photographed surfaces: a wood floor, walnut and oak veneers, linen, leather, wool, a carpet's pile, plaster | [Poly Haven](https://polyhaven.com/license), CC0 1.0 | `assets/study/models/CREDITS.md` names each asset, its authors and its link |
+| 4 fonts on the spines: EB Garamond, Libre Baskerville, Oswald, Jost | [Google Fonts](https://github.com/google/fonts), SIL Open Font License 1.1 | `assets/study/type/CREDITS.md` names each font and its copyright; each licence is kept beside it |
+| 7 recordings: wind at a window heard from indoors, a small clock in a room, a computer's hum, four steps on boards | [Freesound](https://freesound.org/), CC0 1.0 | `assets/study/audio/CREDITS.md` names each recording, its author and its link |
 
-The models were flattened and their textures packed by `tools/study-models.py` from `tools/study-models.json`, the textures resampled by `tools/place-textures.py` from `tools/study-textures.json`, the recordings cut and levelled by `tools/place-audio.py` from `tools/study-audio.json`.
-The reference photographs it was judged against (Wikimedia Commons: fog round the Burj Khalifa, the sun over cloud seen from aircraft) were only looked at and are not shipped; `tools/study-refs.py` fetches them.
+The models and surfaces were prepared by `tools/model-prep.mjs` from `tools/study-models.json`, the type atlas drawn by `tools/study-type.py`, the recordings cut and levelled by `tools/place-audio.py` from `tools/study-audio.json`.
+The sky and the sea of cloud are the clouds kit's (`src/kits/clouds/NOTICE.md`); the screens and the instruments' displays, their housings, the keyboard, the mouse and the leads are the screens kit's (`src/kits/screens/NOTICE.md`).
+The reference photographs it was judged against (Wikimedia Commons: towers above fog, seas of cloud from aircraft, libraries with galleries, reading nooks, workbenches) were only looked at and are not shipped; `tools/study-refs.py` fetches them.
 
 ## The Hanging Gardens of Babylon
 
@@ -439,16 +495,20 @@ The terraces, the glazed brick and its lions, the plants, the water and its mach
 
 ## Chand Baori
 
-The stepwell's surfaces are photographed texture sets and its sound is recorded, all published by their authors under CC0 1.0 (public domain dedication).
+The stepwell's surfaces are photographed texture sets, its carvings are made from museum photographs of carved stone, and its sound is recorded, all published by their authors under CC0 1.0 (public domain dedication).
 They are kept as files beside the page, in `assets/chandbaori/`.
 
 | Use | Source | Credits |
 |---|---|---|
-| 3 texture sets: sandstone blocks, red sandstone pavement, worn plaster | [Poly Haven](https://polyhaven.com/license) | `assets/chandbaori/tex/CREDITS.md` names each asset, its authors and its link |
+| 5 texture sets: two rock surfaces for the sandstone blocks, cracked sandstone for the paving, a cracked wall render, weathered red plaster | [Poly Haven](https://polyhaven.com/license) | `assets/chandbaori/tex/CREDITS.md` names each asset, its authors and its link |
+| 4 carved works in 5 tiles (Shiva dancing, a pair of lovers, a frieze of a dancer and musicians, the nine celestial bodies in two), from 8th to 11th century temples of Rajasthan and central India | [The Cleveland Museum of Art](https://www.clevelandart.org/open-access) Open Access (CC0 1.0) | `assets/chandbaori/relief/CREDITS.md` names each work, its museum number and its link |
 | 7 recordings: a farm by an Indian village in the afternoon; rose-ringed parakeets; a balloon burst in a stone staircase (the pit's echo); four steps on stone | [Freesound](https://freesound.org/) (CC0 1.0) | `assets/chandbaori/audio/CREDITS.md` names each recording, its author and its link |
 
-The textures were resampled and repacked by `tools/place-textures.py` from the list in `tools/chandbaori-textures.json`; the recordings were cut and levelled by `tools/place-audio.py` from `tools/chandbaori-audio.json`.
-The well's geometry, its pavilion and cloister, the pool, the sky and the light are made by the page.
+The textures were resampled and repacked by `tools/place-textures.py` from the list in `tools/chandbaori-textures.json`.
+The carvings were cropped, their lighting divided out and their brightness read as height by `tools/chandbaori-carvings.py`, which also drew the ornament tiles (the scroll, lotus petals, beads, bells, the arch mesh, the lattice, the rosette, the rafter ends), released with the place.
+The recordings were cut and levelled by `tools/place-audio.py` from `tools/chandbaori-audio.json`.
+The trees beyond the cloister are the plants kit's (`src/kits/plants/NOTICE.md` credits them).
+The well's geometry, its pavilion and cloister, the railings, the pool, the sky and the light are made by the page.
 
 ## The Basilica Cistern
 
@@ -492,18 +552,18 @@ The city, its light and air, its people, trams, lifts and gardens, the echo and 
 
 ## The drowned city
 
-The city's sky, surfaces and leaves are photographs and its sound is recordings, all published by their authors under CC0 1.0 (public domain dedication).
+The city's sky and surfaces are photographs and its sound is recordings, all published by their authors under CC0 1.0 (public domain dedication).
 They are kept as files beside the page, in `assets/drownedcity/`.
+Its towers over the water are the buildings kit's and its trees, palms, shrubs, ferns, lianas and ivy the plants kit's (`src/kits/buildings/NOTICE.md`, `src/kits/plants/NOTICE.md`): their files are counted and credited once, in the kits.
 
 | Use | Source | Credits |
 |---|---|---|
-| A clear sky with high cloud (its upper hemisphere, its sun and sky light measured) | [Poly Haven](https://polyhaven.com/license) | `assets/drownedcity/sky/CREDITS.md` |
-| 10 texture sets: concrete, brick, limestone blocks, peeling render, rusted steel, mossed concrete, forest litter, asphalt, silt, bark | [Poly Haven](https://polyhaven.com/license) | `assets/drownedcity/tex/CREDITS.md` names each asset, its authors and its link |
-| Leaves of sycamore, hazel and ivy, and grasses, composed into one atlas | [ambientCG](https://ambientcg.com/) | `assets/drownedcity/leaf/CREDITS.md` |
-| 7 recordings: lake water lapping (TRP), a colony of black-headed gulls (Tom Corax), wind on open high ground (felix.blume), steps on stone (SecureSubset) | [Freesound](https://freesound.org/) | `assets/drownedcity/audio/CREDITS.md` names each recording, its author and its link |
+| A partly cloudy sky (its sun painted out, measured and turned; the sky's light measured) | [Poly Haven](https://polyhaven.com/license) | `assets/drownedcity/env/CREDITS.md` |
+| 10 texture sets: weathered concrete, worn stone paving, forest litter, mossed concrete, rusted steel, asphalt, mud, worn plaster, brick, sandstone blocks | [Poly Haven](https://polyhaven.com/license) | `assets/drownedcity/tex/CREDITS.md` names each asset, its authors and its link |
+| 9 recordings: lake water lapping (TRP), wind on open high ground (felix.blume), cicadas and frogs in tropical Colombia (fenixevendir), ring-necked parakeets (jan.bockelson), wind through trees (alienistcog), steps on stone (SecureSubset) | [Freesound](https://freesound.org/) | `assets/drownedcity/audio/CREDITS.md` names each recording, its author and its link |
 
-The sky was measured and resampled by `tools/drownedcity-sky.py`, the textures resampled by `tools/place-textures.py` from `tools/drownedcity-textures.json`, the leaves composed by `tools/drownedcity-leaves.py`, the recordings cut and levelled by `tools/place-audio.py` from `tools/drownedcity-audio.json`.
-The city, its trees and vines, the water and its light, the cars, fish and gulls are made by the page.
+The sky was measured and made by `tools/model-env.mjs`, the textures resampled by `tools/place-textures.py` from `tools/drownedcity-textures.json` and encoded by `tools/drownedcity-ktx2.mjs`, the recordings cut and levelled by `tools/place-audio.py` from `tools/drownedcity-audio.json`.
+The city's layout, the roof garden, the fallen parapet, the walls and streets under the water, the water and its light, the cars, lamps, weed and fish are made by the page.
 
 ## The Lazurny swimming pool, Pripyat
 
@@ -521,31 +581,34 @@ The hall, its pool and tiles, the diving tower, the glazing, the fallen ceiling,
 
 ## Cyberpunk Megacity
 
-The depths of a cyberpunk megacity (`src/places/megacity/`) is an imagined place built by the page: its towers, megastructures, skybridges, signs, traffic, rain and air are made in code, and its signs' words are set in the visitor's own system fonts.
-It uses photographed surfaces for the landing platform and the bay behind it, and recordings for its sound.
+The depths of a cyberpunk megacity (`src/places/megacity/`) is an imagined place built by the page: the shapes of its towers and megastructures, its skybridges, its own signs, its traffic, rain and air are made in code, and its own signs' words are set in the visitor's own system fonts.
+The fronts of its towers, the rooms behind their windows, their air conditioners and fire escapes, and its deck's surfaces are drawn by the buildings kit, and its deck's drums, tool chest, hand truck, compressor and extinguisher come from the machinery kit; their photographed surfaces and models are credited once, in the sections "The buildings kit" and "Machinery kit".
+Its screens show photographs, and its sound is recordings.
 
 | Use | Source | Credits |
 |---|---|---|
-| 4 texture sets: asphalt, board-marked concrete, worn steel plate, a painted steel shutter | [Poly Haven](https://polyhaven.com/license), CC0 1.0 | `assets/megacity/tex/CREDITS.md` names each asset, its authors and its link |
+| 12 photographs on the city's screens: food and drink, a face, a car charging, lipsticks, a galaxy, a beach | [Wikimedia Commons](https://commons.wikimedia.org/), each under its own licence: CC0, public domain, CC BY 2.0 and 4.0, CC BY-SA 3.0 and 4.0 | `assets/megacity/ads/CREDITS.md` names each photograph, its author, its licence and its page; each cut of a photograph is shared under that photograph's licence |
 | 6 recordings: rain on a tin roof, a city at night, a mountain wind, a fluorescent tube, a distant siren, a jet's fly-past | [Freesound](https://freesound.org/), CC0 1.0 | `assets/megacity/audio/CREDITS.md` names each recording, its author and its link |
 
-The textures were resampled by `tools/place-textures.py` from `tools/megacity-textures.json`, the recordings cut and levelled by `tools/place-audio.py` from `tools/megacity-audio.json`.
+The photographs were cut and packed by `tools/megacity-ads.py`, the recordings cut and levelled by `tools/place-audio.py` from `tools/megacity-audio.json`.
 The reference photographs it was judged against (Wikimedia Commons: the Monster Building, Shinjuku and Tokyo in rain, Kowloon Walled City) were only looked at and are not shipped; `tools/megacity-refs.py` fetches them.
 
 ## The floating salvage city
 
-A city lashed together from salvage on an open ocean: a derelict tanker, barges, an oil platform, shacks and containers, under a photographed sky.
-Its surfaces are photographed materials, its sky a photographed panorama, its sound recordings; every one is CC0.
+A city lashed together from salvage on an open sea: a derelict tanker, raft houses, barges, a coaster, an oil platform, shacks and containers, under a photographed sky.
+Its surfaces are photographed materials, its props scanned and modelled objects, its sky a photographed panorama, its sound recordings; every one is CC0.
+Its plants in their planters (heart-leaf aroids, anthuriums, calatheas, shrubs, searsias, young palms) are the plants kit's (`src/kits/plants/NOTICE.md`): their files are counted and credited once, in the kit.
 
 | Use | Source | Credits |
 |---|---|---|
-| 5 texture sets: coarse rust, rusted corrugated iron, a shipping container's side, weathered planks, painted steel gone to rust | [Poly Haven](https://polyhaven.com/license), CC0 1.0 | `assets/salvagecity/tex/CREDITS.md` names each asset, its authors and its link |
-| The sky: the Qwantani Noon pure-sky panorama, its upper hemisphere, with its sun and sky light measured | [Poly Haven](https://polyhaven.com/license), CC0 1.0 | `assets/salvagecity/sky/CREDITS.md` names the asset, its authors and its link |
-| 9 recordings: the open sea, waves against a hull, wind, a ship's creaking, steps on creaking boards and on hollow steel | [Freesound](https://freesound.org/), CC0 1.0 | `assets/salvagecity/audio/CREDITS.md` names each recording, its author and its link |
+| 14 material tiles (rust in runs, a deck's coarse rust, rusted sheet, worn and weathered planks, a rusty grate, bamboo, plywood, painted steel, tarpaulin, solar cells, netting, rope, plastic) and 18 props (tyres, crates, chairs, jerrycans, a gas bottle, a generator, a lifebuoy, barrels, a stove, tubs, a basket, a watering can, bottles, a bin, a lamp, a buoy) | [Poly Haven](https://polyhaven.com/license) and [ambientCG](https://ambientcg.com/), CC0 1.0 | `assets/salvagecity/models/CREDITS.md` names each asset, its authors and its link |
+| Two drums from the machinery kit | [Poly Haven](https://polyhaven.com/license), CC0 1.0 | `assets/kits/machinery/models/CREDITS.md` |
+| The sky: the Kloofendal 48d Partly Cloudy pure-sky panorama, its upper hemisphere, with its sun and sky light measured | [Poly Haven](https://polyhaven.com/license), CC0 1.0 | `assets/salvagecity/sky/CREDITS.md` names the asset, its authors and its link; the picture itself is the `sky` model in `assets/salvagecity/models/` |
+| 14 recordings: the open sea, waves against a hull, wind, a ship's creaking, a village's life, gulls, a generator, a flag and its line on a mast, hammering on a roof, steps on creaking boards and on hollow steel | [Freesound](https://freesound.org/), CC0 1.0 | `assets/salvagecity/audio/CREDITS.md` names each recording, its author and its link |
 
-The textures were resampled by `tools/place-textures.py` from `tools/salvagecity-textures.json`, the sky made by `tools/salvagecity-sky.py`, the recordings cut and levelled by `tools/place-audio.py` from `tools/salvagecity-audio.json` (written by `tools/salvagecity-audio-make.py`).
-What the page makes itself: the city's mesh (hulls, decks, shacks, containers, windmills, the platform), the sea and its swell, the paints and the rust laid over the photographs.
-The reference photographs it was built from (Makoko, the Uros islands, Alang, Chittagong, Ko Panyi) were looked at and are not shipped; `tools/salvagecity-refs.py` fetches them from Wikimedia Commons.
+The material tiles and props were prepared by `tools/model-prep.mjs` from `tools/salvagecity-models.json` (the ambientCG sets fetched and squared by `tools/salvagecity-acg.py`), the sky made by `tools/salvagecity-sky.py`, the recordings cut and levelled by `tools/place-audio.py` from `tools/salvagecity-audio.json` (written by `tools/salvagecity-audio-make.py`).
+What the page makes itself: the city's mesh (hulls, decks, shacks, containers, rafts, planters, windmills, washing, the platform), the wind sea from its spectrum and the swell, the paints, rust and grime laid over the photographs.
+The reference photographs it was built from (Makoko, Ko Panyi, Ha Long Bay, the Bajau, Alang, Chittagong, North Sea platforms) were looked at and are not shipped; `tools/salvagecity-refs.py` fetches them from Wikimedia Commons.
 
 ## The Wall
 
@@ -563,14 +626,17 @@ The reference photographs it was judged against (Grande Dixence and the Three Go
 ## City Inside a Cave
 
 A town of stone houses on the walls of a cave passage the size of Son Doong's largest, lit by lamps and one shaft of sunlight.
-Its rock, its stone, its plaster, its cobbles and its moss are photographed surfaces, its sound is recorded; the passage, the terraces, the houses, the jungle, the river and the light are worked out by the page.
+Its rock, its floor, its paving and its masonry are photographed surfaces, its lamps and boulders photographed models, its sound recorded; its houses come from the buildings kit and its jungle from the plants kit, each with its own credits; the passage, the terraces, the cave houses, the river and the light are worked out by the page.
 
 | Use | Source | Credits |
 |---|---|---|
-| 5 texture sets: limestone cliff, cut stone in courses, lime plaster, cobbles, moss | [Poly Haven](https://polyhaven.com/license) and [ambientCG](https://docs.ambientcg.com/license/), CC0 1.0 | `assets/cavecity/tex/CREDITS.md` names each asset, its authors and its link |
+| 8 texture sets: three limestone cliffs, stone flags, sandstone blocks, river gravel, river pebbles, mossy rock | [Poly Haven](https://polyhaven.com/license), CC0 1.0 | `assets/cavecity/tex/CREDITS.md` names each asset, its authors and its link |
+| 3 models: a wall lantern, a lamp post, a boulder | [Poly Haven](https://polyhaven.com/license), CC0 1.0 | `assets/cavecity/models/CREDITS.md` names each model, its authors, its link and how it was prepared |
 | 8 recordings: drops in a great cave, a stream, voices in an echoing hall, parakeets, steps on stone | [Freesound](https://freesound.org/), CC0 1.0 | `assets/cavecity/audio/CREDITS.md` names each recording, its author and its link |
+| The houses' materials, windows, doors, balconies and fixtures | The buildings kit | `src/kits/buildings/NOTICE.md` and the credits it names |
+| The jungle's palms, trees, shrubs, ferns, aroids, lianas, roots and moss | The plants kit | `src/kits/plants/NOTICE.md` and the credits it names |
 
-The textures were resampled by `tools/place-textures.py` from `tools/cavecity-textures.json`, the recordings cut and levelled by `tools/place-audio.py` from `tools/cavecity-audio.json`.
+The textures were chosen in `tools/cavecity-textures.json`, resampled by `tools/place-textures.py` and compressed to KTX2 by `tools/cavecity-ktx2.py` and `tools/cavecity-ktx2.mjs`; the models were prepared by `tools/model-prep.mjs` from `tools/cavecity-models.json`; the recordings were cut and levelled by `tools/place-audio.py` from `tools/cavecity-audio.json`.
 The reference photographs it was judged against (Son Doong and its skylight, the Sassi of Matera by night, Setenil de las Bodegas, Kandovan, Derinkuyu; Wikimedia Commons) were only looked at and are not part of the page: `tools/cavecity-refs.py` lists the searches.
 
 ## Ruins of 009 Atlas
@@ -588,29 +654,50 @@ The reference photographs it was judged against (Ta Prohm in Cambodia, the Stone
 
 ## Automated Car Factory
 
-The main hall of an imagined car plant: a body shop of welding robots, a paint shop, final assembly and a press line, with a platform that moves beside the line.
-Its floor, its paint, its bare steel and its tread plate are photographed surfaces, and its sound is recorded; the hall, the cars, the robots and their motion, the presses, the sparks and the light are worked out by the page.
+The main hall of an imagined car plant: a body shop of welding robots, a paint shop, final assembly, a press line, logistics and the end of the line, with a platform that moves beside the line and a yard outside its far door.
+Its floors, walls and steel are photographed surfaces, its cars are cut from an openly licensed model, and its sound is recorded; the hall, the yard, the robots, presses and racks, their motion, the sparks and the light are worked out by the page.
 
 | Use | Source | Credits |
 |---|---|---|
-| 4 texture sets: a sealed concrete floor, painted steel sheet, brushed bare metal, tread plate | [Poly Haven](https://polyhaven.com/license) and [ambientCG](https://ambientcg.com/), CC0 1.0 | `assets/carfactory/tex/CREDITS.md` names each asset, its authors and its link |
-| 5 recordings: a large factory's floor, an industrial floor with air releases, spot welding, servo motors under load, a punch press | [Freesound](https://freesound.org/), CC0 1.0 | `assets/carfactory/audio/CREDITS.md` names each recording, its author and its link |
+| 5 texture layers: a sealed concrete floor, a painted concrete floor, profiled wall sheet, a worn steel plate, cast concrete | [Poly Haven](https://polyhaven.com/license), CC0 1.0 | `assets/carfactory/tex/CREDITS.md` names each asset, its authors and its link |
+| The cars, cut into the parts the line fits (shell, panel gaps, glass, interior, trim, chassis, wheel) | "Sport Sedan" by [vinish.dev](https://vinish.dev/free-3d-models/realistic-cars), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | `assets/carfactory/models/CREDITS.md` names each part and how it was prepared |
+| 12 recordings: a large factory's floor, an industrial floor with air releases, spot welding, servo motors under load, a punch press, steps on concrete and on a steel deck | [Freesound](https://freesound.org/), CC0 1.0 | `assets/carfactory/audio/CREDITS.md` names each recording, its author and its link |
+| The machines' and the line's carriers' surfaces and labels, and the props (tool chests, tool carts, extinguishers, a compressor, a sack truck, welding carts, drums, shelving, a bench vice) | the machinery kit: [Poly Haven](https://polyhaven.com/license) and [ambientCG](https://ambientcg.com/), CC0 1.0 | the kit's section; `assets/kits/machinery/tex/CREDITS.md` and `assets/kits/machinery/models/CREDITS.md` |
 
-The textures were resampled by `tools/place-textures.py` from `tools/carfactory-textures.json`, the recordings cut and levelled by `tools/place-audio.py` from `tools/carfactory-audio.json`.
-The reference photographs it was judged against (a body shop's robots at BMW's Leipzig plant, the assembly lines of Opel's Gliwice plant and Geely's Ningbo plant; Wikimedia Commons) were only looked at and are not part of the page: `tools/carfactory-refs.py` lists the searches.
+The texture layers were made by `tools/carfactory-textures.mjs` from `tools/carfactory-textures.json`, the car's parts by `tools/carfactory-car.py` and `tools/model-prep.mjs` from `tools/carfactory-models.json`, the recordings cut and levelled by `tools/place-audio.py` from `tools/carfactory-audio.json`.
+The reference photographs it was judged against (BMW Leipzig's body shop, assembly and paint shop, the Mercedes-Benz press shop at Bremen, a five-press tandem line, and Commons' categories of assembly lines, paint and welding robots, stamping presses and steel coils; Wikimedia Commons) were only looked at and are not part of the page: `tools/carfactory-refs.py` lists the searches.
 
 ## The Works Under the City
 
-A machine hall under an imagined city, seen from a gallery on its end wall: turbines, treatment basins, a cooling plant and crops under grow lights, among the piers of the towers overhead.
-Its concrete, its floors, its paint, its tread plate and its steel are photographed surfaces, and its sound is recorded; the hall, everything that stands in it, its lamps and its light are worked out by the page.
+A machine hall under an imagined city, seen from a gallery on its end wall: a trench of generators, a pump hall, a water works, transformer bays and grow rooms, among the piers of the towers overhead.
+Its concrete and floors are photographed surfaces and its sound is recorded; its machines are made in code by the shared machinery kit, on the kit's own photographed surfaces, with a few of the kit's scanned props; the hall, its lamps and its light are worked out by the page.
 
 | Use | Source | Credits |
 |---|---|---|
-| 5 texture sets: cast concrete, a worn concrete floor, painted steel, tread plate, bare steel | [Poly Haven](https://polyhaven.com/license) and [ambientCG](https://ambientcg.com/), CC0 1.0 | `assets/works/tex/CREDITS.md` names each asset, its authors and its link |
-| 11 recordings: a hydroelectric turbine, a treatment plant's room tone, a pump room, fast water, heavy ventilation, an electric actuator, metal struck and shut, steps on steel | [Freesound](https://freesound.org/), CC0 1.0 | `assets/works/audio/CREDITS.md` names each recording, its author and its link |
+| 4 texture layers: two cast concretes, a worn concrete floor, a painted concrete floor | [Poly Haven](https://polyhaven.com/license), CC0 1.0 | `assets/works/tex/CREDITS.md` names each asset, its authors and its link |
+| 12 recordings: a hydroelectric turbine, a treatment plant's room tone, a pump room, fast water, heavy ventilation, a large transformer's hum, an electric actuator, metal struck and shut, steps on steel | [Freesound](https://freesound.org/), CC0 1.0 | `assets/works/audio/CREDITS.md` names each recording, its author and its link |
+| The machines' surfaces and labels, and the props (drums, a tool cart, a welding cart, a sack truck, extinguishers) | the machinery kit: [Poly Haven](https://polyhaven.com/license) and [ambientCG](https://ambientcg.com/), CC0 1.0 | the kit's section; `assets/kits/machinery/tex/CREDITS.md` and `assets/kits/machinery/models/CREDITS.md` |
 
-The textures were resampled by `tools/place-textures.py` from `tools/works-textures.json`, the recordings cut and levelled by `tools/place-audio.py` from `tools/works-audio.json`.
-The reference photographs it was judged against (Tokyo's Metropolitan Area Outer Underground Discharge Channel, the turbine room of the Haditha Dam, the CMS cavern at CERN, a clarifier; Wikimedia Commons) were only looked at and are not part of the page: `tools/works-refs.py` lists the searches.
+The texture layers were made by `tools/works-textures.mjs` (with `tools/works-textures.py`) from `tools/works-textures.json`, the recordings cut and levelled by `tools/place-audio.py` from `tools/works-audio.json`.
+The reference photographs it was judged against (Tokyo's Metropolitan Area Outer Underground Discharge Channel, the turbine rooms of the Haditha, Wilson, Kurobe and Yacyretá dams, the CMS cavern at CERN, a clarifier, a pumping station; Wikimedia Commons) were only looked at and are not part of the page: `tools/works-refs.py` lists the searches.
+
+## Lithium Ponds, Atacama
+
+The far ground is the real ground round the Salar de Atacama: its heights from the Copernicus survey and its colour from Sentinel-2.
+The berm roads, the liners and the salt are photographed surfaces and the sound is recorded; the plant on the berms and the harvest's machines are made in code by the shared machinery kit, on the kit's own photographed surfaces.
+
+| Use | Source | Credits |
+|---|---|---|
+| Heights of the ground, 30 m and 120 m grids | [Copernicus DEM GLO-30](https://spacedata.copernicus.eu/collections/copernicus-digital-elevation-model), produced using Copernicus WorldDEM-30 (c) DLR e.V. 2010-2014 and (c) Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved; free to use with this notice | `assets/lithium/terrain/CREDITS.md` |
+| Colour of the ground | [Sentinel-2 L2A](https://registry.opendata.aws/sentinel-2-l2a-cogs/), contains modified Copernicus Sentinel data 2025, free and open | `assets/lithium/terrain/CREDITS.md` names each scene |
+| 4 texture sets: a stony ground for the berm roads, a rocky trail for their spoil, two snows for the salt's crust and grain | [Poly Haven](https://polyhaven.com/license), CC0 1.0 | `assets/lithium/tex/CREDITS.md` names each asset, its author and its link |
+| 13 recordings: wind in the Atacama, heavy diesel equipment far off, an electric water pump, a loader at work, small waves lapping, boots on gravel, a boot breaking a crust | [Freesound](https://freesound.org/), CC0 1.0 | `assets/lithium/audio/CREDITS.md` names each recording, its author and its link |
+| The plant's and the machines' surfaces and labels | the machinery kit: [Poly Haven](https://polyhaven.com/license) and [ambientCG](https://ambientcg.com/), CC0 1.0 | the kit's section; `assets/kits/machinery/tex/CREDITS.md` |
+
+The grids were made by `tools/lithium-terrain.py`: the heights resampled onto the place's own frame, the colour taken as surface reflectance with the morning's shading divided out.
+The texture sets were prepared by `tools/place-textures.py` from `tools/lithium-textures.json`, the recordings cut and levelled by `tools/place-audio.py` from `tools/lithium-audio.json`.
+The sky, the sun and the air are the clouds kit's; the ponds, their brine, the dikes, the salt, the pump, the pipelines, the power line and the harvest's machines are made by the page itself.
+The reference photographs it was judged against (the evaporation ponds of SQM and Albemarle on the Salar de Atacama; Wikimedia Commons, Flickr and the press) were only looked at and are not part of the page: `tools/lithium-refs.py` lists the searches.
 
 ## The derelict ship
 
@@ -645,18 +732,16 @@ The reference photographs it was judged against (NASA's and The Planetary Societ
 
 ## The trade ship's hold
 
-The hold's surfaces are photographed texture sets and its sound is field recordings, all published by their authors under CC0 1.0 (public domain dedication).
-They are kept as files beside the page, in `assets/tradeship/`.
+The hold of an automated freighter, seen from a gallery on its near bulkhead and from the walkways along its cranes' runways: four blocks of containers worked by stacking cranes and carriers, two bridge cranes spanning the hold, a monorail under the deckhead, tanks and a transfer car in the far bay, and beyond the far gate a store of pallet racking worked by stacker cranes.
+Its sound is recorded; its hull, cargo and machines are made in code with the shared machinery kit, on the kit's own photographed surfaces; its lamps and its light are worked out by the page.
 
 | Use | Source | Credits |
 |---|---|---|
-| 4 texture sets: scratched painted steel sheet, painted metal shutter, chipped painted steel, dark painted plate | [Poly Haven](https://polyhaven.com/license), CC0 1.0 | `assets/tradeship/tex/CREDITS.md` names each asset, its authors and its link |
-| 2 texture sets: rolled steel plate (Metal038), brushed metal (Metal009) | [ambientCG](https://ambientcg.com/), CC0 1.0 | `assets/tradeship/tex/CREDITS.md` |
 | 10 recordings: the inside of a steel ship's hull, an air vent, an electric actuator under load, a balloon burst in a steel tunnel (the hold's ring), a steel container shut, a metal impact, four steps on metal | [Freesound](https://freesound.org/), CC0 1.0 | `assets/tradeship/audio/CREDITS.md` names each recording, its author and its link |
+| The surfaces of the hull, the containers and the machines (painted steel, rolled plate, galvanised steel, rust, machined steel, rubber, corrugated board) | the machinery kit: [Poly Haven](https://polyhaven.com/license) and [ambientCG](https://ambientcg.com/), CC0 1.0 | the kit's section; `assets/kits/machinery/tex/CREDITS.md` |
 
-The textures were resampled by `tools/place-textures.py` from `tools/tradeship-textures.json`, the recordings cut and levelled by `tools/place-audio.py` from `tools/tradeship-audio.json`.
-The hold, its cell guides, cargo units, cranes, gantry and carriers and their motion, the lamps and the haze, the dot codes, the hold's ring and the steps are made by the page.
-The reference photographs it was judged against (from Wikimedia Commons, fetched by `tools/tradeship-refs.py`) are not shipped.
+The recordings were cut and levelled by `tools/place-audio.py` from `tools/tradeship-audio.json`.
+The reference photographs it was judged against (the Vehicle Assembly Building's high bay, a ship's hold and its bulkheads, the automated container terminal at Hamburg, its stacking cranes and carriers, a covered building dock, shipyard cranes, a telpher crane; Wikimedia Commons) were only looked at and are not part of the page: `tools/tradeship-refs.py` lists the searches.
 
 ## Near Light Speed
 
@@ -689,19 +774,23 @@ The reference photographs it was judged against (fetched by `tools/ark-refs.py`)
 
 ## Ringworld Control Room
 
-The control room's surfaces are photographed texture sets and its sound is field recordings.
+The land and the clouds below the control room are NASA's pictures of the Earth, public domain with credit.
+The room's surfaces are photographed texture sets and its sound is field recordings, all published under CC0 1.0.
 They are kept as files beside the page, in `assets/ringdeck/`.
 
 | Use | Source | Credits |
 |---|---|---|
-| 3 texture sets: scratched painted steel sheet, cast concrete, coarse woven cloth | [Poly Haven](https://polyhaven.com/license), CC0 1.0 | `assets/ringdeck/tex/CREDITS.md` names each asset, its authors and its link |
-| 3 texture sets: loop-pile office carpet (Carpet015), brushed metal (Metal009), lay-in ceiling tiles (OfficeCeiling001) | [ambientCG](https://ambientcg.com/), CC0 1.0 | `assets/ringdeck/tex/CREDITS.md` |
-| 7 recordings: a machine room's rack fans, an electric train passing at speed, a lift's bell, four relay clicks | [Freesound](https://freesound.org/), CC0 1.0 | `assets/ringdeck/audio/CREDITS.md` names each recording, its author and its link |
+| The land below: Blue Marble Next Generation (land surface, shallow water and shaded topography), July 2004, 500 m | NASA Earth Observatory (Reto Stockli), through NASA's Global Imagery Browse Services (GIBS), public domain | `assets/ringdeck/earth/CREDITS.md` names each file, its source and its credit |
+| The clouds over it: one day's corrected reflectance (2024-02-08) less the cloud-free picture | NASA VIIRS on Suomi NPP, through NASA's GIBS (EOSDIS Worldview), public domain | `assets/ringdeck/earth/CREDITS.md` |
+| 7 texture sets: terrazzo, brushed metal, two plastics, a perforated metal sheet, a fabric, leather | [ambientCG](https://ambientcg.com/), CC0 1.0 | `assets/ringdeck/tex/CREDITS.md` names each asset, its authors and its link |
+| 2 texture sets: painted steel plate, a concrete wall | [Poly Haven](https://polyhaven.com/license), CC0 1.0 | `assets/ringdeck/tex/CREDITS.md` |
+| 6 recordings: a machine room's rack fans, a lift's bell, four relay clicks | [Freesound](https://freesound.org/), CC0 1.0 | `assets/ringdeck/audio/CREDITS.md` names each recording, its author and its link |
 
-The textures were resampled by `tools/place-textures.py` from `tools/ringdeck-textures.json`, the recordings cut and levelled by `tools/place-audio.py` from `tools/ringdeck-audio.json`.
-What the page makes itself: the room, its tiers, consoles and chairs, the window and the transit bore with its guideways and trains, every screen's picture (painted on canvases in the place's worker), and the cameras' pictures of the ring and of the repair drones, which are computed each frame from the ring's proportions.
-The ring is the gallery's own ringworld: a floor 3 million km wide on a radius of 149.6 million km with rim walls 1,600 km high; the idea of such a ring, its shade ring of squares and its rim walls is Larry Niven's (Ringworld, 1970), and no text or picture of his is used.
-The reference photographs it was judged against (fetched by `tools/ringdeck-refs.py`: ESA's ESOC main control room, NASA's mission control, the Gotthard Base Tunnel) are not shipped.
+The Earth's pictures were fetched and resampled onto the ring's grid by `tools/ringdeck-earth.py`, the textures by `tools/place-textures.py` from `tools/ringdeck-textures.json`, the recordings cut and levelled by `tools/place-audio.py` from `tools/ringdeck-audio.json`.
+We acknowledge the use of imagery provided by services from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Science Data and Information System (ESDIS).
+What the page makes itself: the room, its stations, seats, plotting tables, frames, lining and window; every screen's picture (the screens kit's pages over live data worked out from the ring's proportions); the rim wall, the far floor and the Arch, the air, the spill pipes and the craft outside, drawn per pixel each frame.
+The ring is the gallery's own ringworld: a floor 3 million km wide on a radius of 149.6 million km with rim walls 1,600 km high; the idea of such a ring, its shadow squares and its rim walls is Larry Niven's (Ringworld, 1970), and no text or picture of his is used.
+The reference photographs it was judged against (fetched by `tools/ringdeck-refs.py` from Wikimedia Commons: Crew Dragon's and Orion's cabins, an A350's flight deck, a submarine's control room, CERN's control centre, an interior of continuous white surfaces, airframe frames, NASA's and ESA's control rooms, the Earth from the International Space Station) are not shipped.
 
 ## A ring built around Saturn
 
@@ -806,6 +895,25 @@ The design is Gerard K. O'Neill's "Island Three" (*The High Frontier*, 1976; the
 The aerial photographs were asked for at true size and resampled by `tools/oneill-land.py`, the textures by `tools/place-textures.py` from `tools/oneill-textures.json`; the recordings were cut and levelled by `tools/place-audio.py` from `tools/oneill-audio.json`.
 What the page makes itself: the hull and its end caps, the terraces, the windows and their frames, the three suns and their shadows, the air, the clouds, and the carving over the portal.
 
+## Hollow World
+
+The inside of a hollow world 100 km across, its land real and laid at true scale onto the sphere.
+Its heights, land cover and colour are real data, baked by `tools/hollowworld-land.py` and `tools/hollowworld-imagery.py`; the sphere, the air, the Sun at the centre, the clouds, the floating water and the light are worked out by the page.
+
+| Use | Source | Credits |
+|---|---|---|
+| The land's heights: the North Cascades and the Northern Rockies of British Columbia | [Copernicus GLO-30 DEM](https://spacedata.copernicus.eu/collections/copernicus-digital-elevation-model) (ESA, the European Union, DLR and Airbus) and the [USGS 3D Elevation Program](https://www.usgs.gov/3d-elevation-program) (public domain) | `assets/hollowworld/land/CREDITS.md` |
+| The land's cover: forest, shrubs, meadow, bare rock and water | [ESA WorldCover 10 m 2021 v200](https://esa-worldcover.org/), CC BY 4.0 | `assets/hollowworld/land/CREDITS.md` |
+| Where trees stand near the portal, and their height | [Meta and the World Resources Institute's global canopy height map](https://registry.opendata.aws/dataforgood-fb-forests/), CC BY 4.0 | `assets/hollowworld/land/CREDITS.md` |
+| The land's colour seen from above | [Copernicus Sentinel-2](https://sentinels.copernicus.eu/web/sentinel/missions/sentinel-2) Level-2A, via [Earth Search](https://element84.com/earth-search/) on AWS: contains modified Copernicus Sentinel data 2019-2024 | `assets/hollowworld/land/CREDITS.md` |
+| The land's fine detail within 2.6 km of the portal | [USDA National Agriculture Imagery Program](https://naip-usdaonline.hub.arcgis.com/) (NAIP) 2019, via [Microsoft's Planetary Computer](https://planetarycomputer.microsoft.com/dataset/naip), public domain | `assets/hollowworld/land/CREDITS.md` |
+| The ground near the portal: rock, talus, heath, fallen needles and an alpine meadow from above | Photographed surfaces from [Poly Haven](https://polyhaven.com/), CC0 | `assets/hollowworld/tex/CREDITS.md` |
+| The granite boulders and stones about the portal | Rock Moss Set 02 by Kless Gyzen, [Poly Haven](https://polyhaven.com/a/rock_moss_set_02), CC0 | `assets/hollowworld/models/CREDITS.md` |
+| Wind, a far river, a thrush's songs, the forest's echo, steps on grit | Recordings from [Freesound](https://freesound.org/), CC0 | `assets/hollowworld/audio/CREDITS.md` |
+
+Its trees, young firs, heath and grass are the plants kit's (its own notice).
+The reference pictures it was judged against (NASA Ames's paintings of space colonies, NASA's photographs of water floating on the International Space Station, the North Cascades seen from Sourdough Mountain, hazed ridges from the air; Wikimedia Commons) were only looked at and are not part of the page: `tools/hollowworld-refs.py` lists them.
+
 ## A busy spaceport
 
 The port's surfaces are photographed texture sets published by their authors under CC0 1.0 (public domain dedication); the Earth is NASA imagery; its sound is recordings under CC0 1.0 and NASA's own mission audio, which is in the public domain.
@@ -856,6 +964,20 @@ Its close surfaces are photographed texture sets, and its sounds recordings, kep
 The textures were resampled by `tools/place-textures.py` from `tools/mercurydawn-textures.json`, the recordings cut and levelled by `tools/place-audio.py` from `tools/mercurydawn-audio.json`.
 The ground, the Sun, its corona, the zodiacal light and the stars are made by the page.
 
+## Venus: The Bowl Horizon
+
+The surface of Venus at Venera 13's landing site, under the cloud deck, where the dense air bends the light into a bowl.
+Its rock plates and soil are photographed surfaces, its land is Magellan's radar heights, and its sound is recorded; the plates' layers and cracks, the lander, the air's light and haze, and the bending of every line of sight are worked out by the page.
+
+| Use | Source | Credits |
+|---|---|---|
+| 4 texture sets: layered rock, dark broken rock, stony ground, gritty ground | [Poly Haven](https://polyhaven.com/license), CC0 1.0 | `assets/venusbowl/tex/CREDITS.md` names each asset, its authors and its link |
+| The land's heights and radar brightness to 2,600 km round the site | NASA Magellan mosaics, [USGS Astrogeology](https://planetarymaps.usgs.gov/), public domain | `assets/venusbowl/terrain/CREDITS.md` names both mosaics and their links |
+| 13 recordings: a low heavy wind, metal creaks and a groan, steps on stone and gravel | [Freesound](https://freesound.org/), CC0 1.0 | `assets/venusbowl/audio/CREDITS.md` names each recording, its author and its link |
+
+The textures were resampled by `tools/place-textures.py` from `tools/venusbowl-textures.json`, the terrain by `tools/venusbowl-terrain.py`, the recordings cut and levelled by `tools/place-audio.py` from `tools/venusbowl-audio.json`.
+The reference pictures it was judged against (the Venera 13 and 14 surface panoramas, Magellan's views; Wikimedia Commons and NASA) were only looked at and are not part of the page: `tools/venusbowl-refs.py` lists them.
+
 ## Moon: Apollo 17 Landing Site (`apollo17`)
 
 The valley of Taurus-Littrow uses LRO's terrain model and orthophoto of the valley for its ground, NASA's Blue Marble for the Earth, photographed lunar-like ground and rock surfaces, and recordings for the suit's sound.
@@ -869,6 +991,24 @@ The hardware (the descent stage, the flag, the rover, the experiments) is modell
 | Recordings (`assets/apollo17/audio/`) | Freesound: The_Runner_01 (CC0 1.0), Benboncan (CC BY 4.0), felix.blume (CC0 1.0) | As listed |
 
 Each file's source and licence: `assets/apollo17/terrain/CREDITS.md`, `assets/apollo17/earth/CREDITS.md`, `assets/apollo17/tex/CREDITS.md`, `assets/apollo17/audio/CREDITS.md`.
+
+## Moon: Mirrors in the Dark Crater
+
+The crater is Shackleton at the Moon's south pole, from the Lunar Orbiter Laser Altimeter's terrain models published by NASA Goddard's Planetary Geodesy Data Archive, public domain.
+The Earth over its rim is NASA's Blue Marble, public domain.
+Its close ground is photographed texture sets published under CC0 1.0, and its sound is field and foley recordings from Freesound.
+They are kept as files beside the page, in `assets/mirrorcrater/`.
+
+| Use | Source | Credits |
+|---|---|---|
+| Heights of the crater and its rim (LOLA 5 m south polar model, PGDA product 81; LOLA 80 m model, PGDA product 90), and the sunlight and the walls' light reckoned over them | NASA Goddard Space Flight Center, public domain | `assets/mirrorcrater/terrain/CREDITS.md` names each file and its source |
+| The Earth (Blue Marble land and clouds) | NASA Goddard Space Flight Center, Reto Stockli, Visible Earth, public domain | `assets/mirrorcrater/earth/CREDITS.md` |
+| 7 texture sets for the regolith, its clods, pits, dust and tracks, and the boulders | [Poly Haven](https://polyhaven.com/license), CC0 1.0 | `assets/mirrorcrater/tex/CREDITS.md` names each asset, its authors and its link |
+| The suit's fan (Garuda1982) and breathing (DeqstersLab), CC BY 4.0; footsteps on sand (martinimeniscus), CC0 1.0 | [Freesound](https://freesound.org/) | `assets/mirrorcrater/audio/CREDITS.md` names each recording, its author, its licence and its link |
+
+The terrain was cropped, resampled and lit by `tools/mirrorcrater-terrain.py`, the textures by `tools/place-textures.py`, the recordings by `tools/place-audio.py` from `tools/mirrorcrater-audio.json`.
+The stars are the page's own table of the Yale Bright Star Catalogue (5th revised edition, Hoffleit and Warren 1991, CDS catalogue V/50), set for the south pole.
+The heliostats, the mine and its machines, the rocks and the dust are made by the page.
 
 ## Jezero crater on Mars
 
@@ -1076,6 +1216,43 @@ The textures were resampled and repacked by `tools/place-textures.py` from the l
 The recordings were cut and levelled by `tools/place-audio.py` from the list in `tools/jupiterorbit-audio.json`.
 What the page makes itself: the probe, the orbit and its clock, the cloud tops' finer structure and the winds' drift, the polar regions and their cyclones, the lightning, the ring, the moons, the stars and the Sun.
 
+## Iapetus: Equatorial Ridge (`iapetus`)
+
+The crest of Iapetus's equatorial ridge uses JPL Horizons' positions for its sky, the Yale Bright Star Catalogue for its stars, Solar System Scope's maps of Saturn's globe and rings (from Cassini and Voyager imagery), photographed regolith and rock surfaces, and recordings for the suit's sound.
+Its ground is made by `tools/iapetus-terrain.py` to the ridge's published shape and Cassini's crater counts: no terrain model of the ridge has been released.
+
+| What | Source | Licence |
+|---|---|---|
+| Positions of the Sun, Saturn, its pole and moons at the moment (`src/places/iapetus/sky-data.js`) | NASA JPL Horizons system | Public domain (NASA) |
+| The stars (`assets/iapetus/sky/stars.bin`) | The Yale Bright Star Catalogue, 5th revised edition, Hoffleit and Warren (1991), via CDS | Public scientific data |
+| Saturn's globe and rings (`assets/iapetus/sky/`) | Solar System Scope (INOVE), from NASA's Cassini and Voyager imagery, via Wikimedia Commons | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Ground and rock photographs (`assets/iapetus/tex/`) | Poly Haven (Greg Zaal, Rico Cilliers, Jenelle van Heerden, Dario Barresi, Dimitrios Savva) | CC0 1.0 |
+| Recordings (`assets/iapetus/audio/`) | Freesound: unfa, EverydayEldritch, PotatokingXII | CC0 1.0 |
+| The ground (`assets/iapetus/terrain/`) | Made for the place by `tools/iapetus-terrain.py` | The project's own |
+
+Each file's source and licence: `assets/iapetus/sky/CREDITS.md`, `assets/iapetus/tex/CREDITS.md`, `assets/iapetus/audio/CREDITS.md`, `assets/iapetus/terrain/CREDITS.md`.
+The textures were resampled by `tools/place-textures.py` from `tools/iapetus-textures.json`, the recordings cut and levelled by `tools/place-audio.py` from `tools/iapetus-audio.json`.
+
+## Orbiting Saturn
+
+The orbiter is NASA's CAD model of Cassini, and the rings' profile and colour come from Cassini's own measurements and pictures, which NASA's work puts in the public domain.
+The orbiter's surfaces are photographed texture sets, and its sounds recordings, published by their authors under CC0 1.0 (public domain dedication) or, for one recording, CC BY 4.0.
+They are kept as files beside the page, in `assets/saturnorbit/`.
+
+| Use | Source | Credits |
+|---|---|---|
+| The orbiter: "Cassini Assembly" | [NASA 3D Resources](https://github.com/nasa/NASA-3D-Resources), public domain | `assets/saturnorbit/craft/CREDITS.md` |
+| The rings' transmission and colour: Cassini UVIS's occultation of beta Centauri (2008) and the natural colour mosaic of 2004 (PIA06193) | NASA/JPL/University of Colorado, NASA/JPL/Space Science Institute, public domain | `assets/saturnorbit/rings/CREDITS.md` |
+| Saturn's cloud tops: made from Cassini's natural colour views (PIA06193, PIA21345) and its north polar view of 2017 (PIA21611) | NASA/JPL-Caltech/Space Science Institute, public domain | `assets/saturnorbit/saturn/CREDITS.md` |
+| 5 texture sets: crumpled foil, white and dark coatings, brushed metal, a woven cloth (the deck's beta cloth) | [ambientCG](https://ambientcg.com/), CC0 1.0 | `assets/saturnorbit/tex/CREDITS.md` names each asset, its authors and its link |
+| 6 cuts of 5 recordings: a hard disk's hum, a valve's click, a contactor's thunk, a stove's metal ticking, salt grains on a plate | [Freesound](https://freesound.org/), CC0 1.0 and CC BY 4.0 | `assets/saturnorbit/audio/CREDITS.md` names each recording, its author, its licence and its link |
+| The stars: the Hipparcos catalogue (the clouds kit's) | ESA, public scientific data | `assets/kits/clouds/sky/CREDITS.md` |
+
+The orbiter was prepared by `tools/saturnorbit-craft.py` (with `tools/saturnorbit-undraco.mjs`), the rings' profile by `tools/saturnorbit-rings.py`, the cloud tops by `tools/saturnorbit-saturn.py`.
+The textures were resampled and repacked by `tools/place-textures.py` from the list in `tools/saturnorbit-textures.json`.
+The recordings were cut and levelled by `tools/place-audio.py` from the list in `tools/saturnorbit-audio.json`.
+What the page makes itself: the orbits and their clock, the light on the rings and through them, the dusty rings, the F ring's strands, the spokes, the clouds' finer structure and the winds' drift, the moons, the Sun, the Earth, and the light Saturn and its rings cast on the orbiter.
+
 ## Miranda: The Tallest Cliff
 
 The place is built from public facts and pictures: Voyager 2's images of Miranda (NASA/JPL, public domain), the moon's published size and gravity, and the positions of Uranus, its rings and the Sun as they stood in January 1986.
@@ -1116,18 +1293,35 @@ Its close surfaces are photographed texture sets published under CC0 1.0, and it
 The textures were resampled by `tools/place-textures.py` from `tools/pluto-textures.json`, the recordings cut and levelled by `tools/place-audio.py` from `tools/pluto-audio.json`.
 The ground, its light, the haze and the stars are made by the page.
 
-## The Twilight Band
+## Haumea: The Spinning Egg
 
-The twilight band's architectural and terrain surfaces use photographed texture sets published under CC0 1.0 (public domain dedication), and its wind, architectural hum and footsteps are cut from CC0 1.0 field and foley recordings.
+The stars over Haumea are the real sky: the Bright Star Catalogue's stars to magnitude 6.5, turned into the frame of Haumea's equator, and Haumea's orbit from JPL Horizons for the Sun's place in its sky.
+Its ice blocks are photographed rock scans, its close ground photographed texture sets, and its sound recordings, all published under CC0 1.0.
+They are kept as files beside the page, in `assets/haumea/`.
+
+| Use | Source | Credits |
+|---|---|---|
+| The stars (8,404 to visual magnitude 6.5) and the Sun's place | The Bright Star Catalogue, 5th revised edition (Hoffleit and Warren 1991, CDS V/50), public scientific data; Haumea's orbit from [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/) (NASA, public domain) | `assets/haumea/sky/CREDITS.md` |
+| 7 rock scans for the ice blocks: Moon Rock 02 to 07 and Namaqualand Boulder 05 | [Poly Haven](https://polyhaven.com/license), CC0 1.0 | `assets/haumea/models/CREDITS.md` names each model, its authors and its link |
+| 4 texture sets for the ground close by | [Poly Haven](https://polyhaven.com/license), CC0 1.0 | `assets/haumea/tex/CREDITS.md` names each asset, its authors and its link |
+| The suit's sound: an oxygen concentrator (kb7clx), breathing through a mask (Diramus), footsteps in high-mountain snow (felix.blume) | [Freesound](https://freesound.org/), CC0 1.0 | `assets/haumea/audio/CREDITS.md` names each recording, its author and its link |
+
+The stars were prepared by `tools/haumea-sky.py`, the textures by `tools/place-textures.py` from `tools/haumea-textures.json`, the models by `tools/model-prep.mjs` from `tools/haumea-models.json`, the recordings by `tools/place-audio.py` from `tools/haumea-audio.json`.
+The ground's shape, the ring, the moons and the light are made by the page from published measurements (`docs/design/haumea.md`).
+
+## The Town on the Twilight Band
+
+The twilight band's ground, walls, paving and stones are photographed texture sets and scanned rocks published under CC0 1.0 (public domain dedication), and its wind, machinery and footsteps are cut from CC0 1.0 field and foley recordings.
 They are kept as files beside the page, in `assets/twilight/`.
 
 | Use | Source | Credits |
 |---|---|---|
-| 6 texture sets: board-formed concrete, granite slab paving, dark worn steel plate, fractured cliff rock, wind-rippled red sand, glacial ice | [Poly Haven](https://polyhaven.com/license) and [ambientCG](https://ambientcg.com/) | `assets/twilight/tex/CREDITS.md` names each asset, its authors and its link |
-| 8 audio clips: katabatic desert wind, howling wind past towers, low-passed thermal plant hum, a street's impulse response (the canyon's echo), stone and concrete footsteps | [Freesound](https://freesound.org/) (CC0 1.0) | `assets/twilight/audio/CREDITS.md` names each recording, its author and its link |
+| 9 texture sets made into tiles: desert pavement gravel, gravelly sand, wind-rippled sand, wind-packed snow, rock face, cast concrete, slab paving, concrete pavers, asphalt | [Poly Haven](https://polyhaven.com/license), CC0 1.0 | `assets/twilight/models/CREDITS.md` names each asset, its authors and its link |
+| 5 scanned rocks and boulders for the stones of the plain and the desert | [Poly Haven](https://polyhaven.com/license), CC0 1.0 | `assets/twilight/models/CREDITS.md` |
+| 20 audio clips: katabatic wind, wind howling round buildings, a large air-conditioner's rumble (the pump house), a street's impulse response (the town's echo), footsteps on stone, gravel, icy snow and sand | [Freesound](https://freesound.org/), CC0 1.0 | `assets/twilight/audio/CREDITS.md` names each recording, its author and its link |
 
-The textures were resampled and repacked by `tools/place-textures.py` from `tools/twilight-textures.json`, and the audio clips were cut and levelled by `tools/place-audio.py` from `tools/twilight-audio.json`.
-The terminator city, meltwater aqueduct, glacier wall, day-side dunes, dust storm front, permanent twilight sky and portal carving are generated by the page.
+The texture sets and rocks were prepared by `tools/model-prep.mjs` from `tools/twilight-models.json`, and the audio clips were cut and levelled by `tools/place-audio.py` from `tools/twilight-audio.json`.
+The town, the ice cliff and its fallen blocks, the terrain, the dunes, the mesas and ranges, and the sky are made by the page.
 
 ## The black forest
 
@@ -1174,16 +1368,16 @@ What the page makes itself: the coast's shape, the brown dwarf's face (after the
 
 ## Undersea Refuge
 
-The Undersea Refuge (`src/places/refuge/`) is an imagined place built by the page: its gallery, its seabed, its city of domes and pressure hulls, its kelp, its submarines and its water are made in code.
-It uses photographed surfaces for the gallery, the hulls and the seabed, and recordings for its sound.
+The Undersea Refuge (`src/places/refuge/`) is an imagined place built by the page: its gallery, its reef and its life, its city of hulls, sphere, tower and dome, its submarines and its water are made in code.
+It uses photographed surfaces for the gallery, the city's steel and concrete, the rock and the sand, and recordings for its sound.
 
 | Use | Source | Credits |
 |---|---|---|
-| 5 texture sets: an oak plank floor, cast concrete, scuffed metal sheet, rippled sand, coastal rock | [Poly Haven](https://polyhaven.com/license), CC0 1.0 | `assets/refuge/tex/CREDITS.md` names each asset, its authors and its link |
-| 7 recordings: an underwater ambience, an air vent, a steel ferry's hull creaking, four steps on wooden boards | [Freesound](https://freesound.org/), CC0 1.0 | `assets/refuge/audio/CREDITS.md` names each recording, its author and its link |
+| 9 texture sets: an oak plank floor, terrazzo, a woven fabric, mottled steel, painted metal chipped to rust, cast concrete, coastal rock, damp sand, porous coral stone | [Poly Haven](https://polyhaven.com/license) and [ambientCG](https://ambientcg.com/), CC0 1.0 | `assets/refuge/tex/CREDITS.md` names each asset, its authors and its link |
+| 11 recordings: an underwater ambience, an air vent, a steel ferry's hull creaking, four steps on wooden boards, four steps on a tiled floor | [Freesound](https://freesound.org/), CC0 1.0 | `assets/refuge/audio/CREDITS.md` names each recording, its author and its link |
 
-The textures were resampled by `tools/place-textures.py` from `tools/refuge-textures.json`, the recordings cut and levelled by `tools/place-audio.py` from `tools/refuge-audio.json`.
-The reference photographs it was judged against (Wikimedia Commons: the restaurant Under at Lindesnes, the Aquarius reef base, kelp forests and deep reefs) were only looked at and are not shipped; `tools/refuge-refs.py` fetches them.
+The textures were resampled by `tools/place-textures.py` from `tools/refuge-textures.json` (the oak and the terrazzo at 2048 px, the rest at 1024 px), the recordings cut and levelled by `tools/place-audio.py` from `tools/refuge-audio.json`.
+The reference photographs it was judged against (Wikimedia Commons: the restaurant Under at Lindesnes, the Aquarius reef base, plumose anemones, giant kelp forests, subsea manifolds and deep reefs) were only looked at and are not shipped; `tools/refuge-refs.py` fetches them.
 
 ## A planet inside a globular cluster
 
@@ -1457,16 +1651,17 @@ Photographs from Wikimedia Commons and the NOAA Photo Library (lightning over th
 
 ## The Sea Overhead
 
-The seabed's surfaces are photographed texture sets published under CC0 1.0 (public domain dedication), and its ocean ambience is cut from CC0 hydrophone recordings.
-They are kept as files beside the page, in `assets/seaoverhead/`.
+Its sky, the photographed surfaces and scans on its seabed and its sounds are published under CC0 1.0 (public domain dedication).
+They are kept as files beside the page, in `assets/seaoverhead/`; the dune grass is the plants kit's (`assets/kits/plants/`, its own credits there).
 
 | Use | Source | Credits |
 |---|---|---|
-| 4 texture sets: rippled beach sand, shell floor, coastal limestone rock, porous coral ground | [Poly Haven](https://polyhaven.com/license) (CC0 1.0) | `assets/seaoverhead/tex/CREDITS.md` names each asset, its authors and its link |
-| 2 hydrophone ocean recordings: surging underwater swells and deep oceanic ambience | [Freesound](https://freesound.org/) (CC0 1.0) | `assets/seaoverhead/audio/CREDITS.md` names each recording, its author and its link |
+| The sky above the sea: one photographed sky | [Poly Haven](https://polyhaven.com/license) (CC0 1.0) | `assets/seaoverhead/env/CREDITS.md` names it, its authors and its link |
+| 3 photographed sand sets (dry sand, damp beach sand, shell grit) and 4 scans (two coastal rock outcrops, small sandstone rocks, a conch shell) | [Poly Haven](https://polyhaven.com/license) (CC0 1.0) | `assets/seaoverhead/models/CREDITS.md` names each asset, its authors and its link |
+| 10 recordings: a breeze over open ground, sand blowing over a dune, wind in dry grass, light rain on grass, small waves clucking, drops into water, steps on dry sand, wet sand, in a puddle and on stony ground | [Freesound](https://freesound.org/) (CC0 1.0) | `assets/seaoverhead/audio/CREDITS.md` names each recording, its author and its link |
 
-The textures were resampled and repacked by `tools/place-textures.py` from `tools/seaoverhead-textures.json`, and the audio excerpts were cut and levelled by `tools/place-audio.py` from `tools/seaoverhead-audio.json`.
-The seabed terrain, reef outcrops, giant kelp stands, hanging ocean ceiling, overhead fish schools, manta rays, sunbeams and dry-sand footsteps are made by the page.
+The sky was prepared by `tools/model-env.mjs`, the sets and scans by `tools/model-prep.mjs` from `tools/seaoverhead-models.json`, and the sounds cut and levelled by `tools/place-audio.py` from `tools/seaoverhead-audio.json`.
+The sea's two faces and their waves, the weed rafts and their kelp, the seabed's shape, its pools, its wet and dry sand and its ripple marks, the caustics and the drips are made by the page.
 
 ## House Where Time Runs Slow
 
@@ -1571,15 +1766,203 @@ The crystal growth simulations, three-dimensional crystal prism ray-marching, re
 
 ## The Sun's Core, at the Scale of Nuclei
 
-The centre of the Sun made a hundred billion times larger, its nuclei, electrons and photons at their true numbers and speeds.
-Its sound is recorded; the sea of particles, the fusions and the light are worked out by the page from the standard solar model's numbers.
+The centre of the Sun made a hundred billion times larger, its nuclei and electrons at their true numbers and speeds, and the electric field between them drawn as lines of light.
+Its sound is recorded; the sea of particles, its field, the light's field, the fusions and the annihilations are worked out by the page from the standard solar model's numbers and the constants of physics.
 
 | Use | Source | Credits |
 |---|---|---|
 | 1 recording: a factory's far rumble and hiss, heard from outside | [Freesound](https://freesound.org/), CC0 1.0 | `assets/suncore/audio/CREDITS.md` names the recording, its author and its link |
 
 The recording was cut and levelled by `tools/place-audio.py` from `tools/suncore-audio.json`.
-The reference photographs it was judged against (bubble chamber and cloud chamber photographs, the Sun in X-rays, a tokamak's plasma; Wikimedia Commons) were only looked at and are not part of the page: `tools/suncore-refs.py` lists the searches.
+The reference photographs it was judged against (bubble chamber and cloud chamber photographs, plasma globes, a Lichtenberg figure, iron filings, the Sun in X-rays, a tokamak's plasma; Wikimedia Commons) were only looked at and are not part of the page: `tools/suncore-refs.py` lists the searches.
+
+## The buildings kit
+
+The buildings kit's surfaces, the rooms seen through its windows, its fixtures and its test scene's skies are photographed and modelled work published by their authors under CC0 1.0 (public domain dedication); its signs' lettering is drawn from fonts published under the SIL Open Font License 1.1.
+They are kept as files beside the page, in `assets/kits/buildings/`, and counted once, in the kit, whichever places use it.
+
+| Use | Source | Credits |
+|---|---|---|
+| 31 texture sets: brick, stone, render and plaster, concrete, tile, timber, corrugated and painted metal, roofing, street paving | [Poly Haven](https://polyhaven.com/license) (CC0 1.0) | `assets/kits/buildings/tex/CREDITS.md` names each asset, its authors and its link |
+| 18 indoor HDR panoramas, the rooms behind the windows | [Poly Haven](https://polyhaven.com/license) (CC0 1.0) | `assets/kits/buildings/rooms/CREDITS.md` names each panorama, its author and its link |
+| 11 models: split air-conditioners (clean and rusted), the seven pieces of a modular fire escape, two street cabinets | [Poly Haven](https://polyhaven.com/license) (CC0 1.0) | `assets/kits/buildings/models/CREDITS.md` names each model, its authors and its link |
+| 7 fonts: Abril Fatface, Oswald, Alfa Slab One, Pacifico, Poiret One, Noto Sans TC, Noto Sans Devanagari | [Google Fonts](https://github.com/google/fonts) (SIL OFL 1.1) | `assets/kits/buildings/signs/CREDITS.md` names each font, its copyright and its source; `assets/kits/buildings/signs/OFL.txt` is the licence |
+| 2 sky panoramas, the test scene's day and night | [Poly Haven](https://polyhaven.com/license) (CC0 1.0) | `assets/kits/buildings/test/day/CREDITS.md` and `assets/kits/buildings/test/night/CREDITS.md` |
+
+The textures were resized and packed by `tools/kit-buildings-textures.mjs` from `tools/kit-buildings-textures.json`, the rooms tone-mapped by `tools/kit-buildings-rooms.mjs`, the models prepared by `tools/model-prep.mjs` from `tools/kit-buildings-models.json`, the lettering's distance-field atlas drawn by `tools/kit-buildings-glyphs.mjs` from `tools/kit-buildings-glyphs.json`, and the skies measured by `tools/model-env.mjs`.
+The buildings' geometry, their windows, doors, balconies, jharokhas, cornices and signs, their weathering and their light are made by the page.
+
+## Clouds kit
+
+The shared clouds and skies any place may set (`src/kits/clouds/`, `docs/design/kits/clouds.md`): the air's scattering, the clouds and the high ice are computed on the GPU from published physical constants and noise of the kit's own; the night sky is made by `tools/kit-clouds-sky.py` from a star catalogue, a Milky Way panorama and a lunar map.
+
+| What | Source | Licence | Credits |
+| --- | --- | --- | --- |
+| The stars (positions, magnitudes and colours of every star to V 7.8) | The Hipparcos Main Catalogue, ESA (1997), Perryman et al., through CDS | Public scientific data (ESA / CDS) | `assets/kits/clouds/sky/CREDITS.md` |
+| The Milky Way (its stars taken out, its airglow floor taken away) | The Milky Way panorama eso0932a, ESO/S. Brunier | CC BY 4.0 | `assets/kits/clouds/sky/CREDITS.md` |
+| The moon's face | CGI Moon Kit, NASA's Scientific Visualization Studio (Ernie Wright), from the LRO LROC colour map | Public domain (NASA) | `assets/kits/clouds/sky/CREDITS.md` |
+
+## Machinery kit
+
+The shared machinery kit (`src/kits/machinery/`, `docs/design/kits/machinery.md`): pipework, industrial robots, conveyors, cranes and industrial fittings, made in code at the sizes real plant is built to and worn with photographed surfaces, with real 3D models of what stands about a plant.
+
+| What | Source | Licence | Credits |
+|---|---|---|---|
+| 10 photographed surface layers: painted metal, steel, rust, galvanized sheet, mill scale, rubber, tread plate, aluminium, stainless steel, concrete | [Poly Haven](https://polyhaven.com/license) and [ambientCG](https://docs.ambientcg.com/license/) | CC0 1.0 | `assets/kits/machinery/tex/CREDITS.md` |
+| The label atlas: gauge dials, safety signs, rating plates, pipe markers, stencils, set in DejaVu fonts | drawn for this project; [DejaVu fonts](https://dejavu-fonts.github.io/) | the project's own; Bitstream Vera Fonts licence | `assets/kits/machinery/labels/CREDITS.md` |
+| 12 models: steel and plastic drums, a tool chest, a tool cart, a welding cart, a bench drill, a bench vice, a hand truck, a fire extinguisher, a high-bay lamp, shelving, a compressor | [Poly Haven](https://polyhaven.com/license) | CC0 1.0 | `assets/kits/machinery/models/CREDITS.md` |
+| The test scene's light: Machine Shop 02 | [Poly Haven](https://polyhaven.com/license) | CC0 1.0 | `assets/kits/machinery/test/env/CREDITS.md` |
+
+What the kit makes itself: every machine's shape (pipes, flanges, valves, gauges, robots and their tools, conveyors, cranes, steel, grating, stairs, ladders, trays, ducts, cabinets, lamps, fans, signs, benches), their motion, and their wear.
+
+## Plants kit
+
+The shared plants any place may build from (`src/kits/plants/`, `docs/design/kits/plants.md`): real plants from Poly Haven prepared by `tools/kit-plants-source.mjs` and `tools/model-prep.mjs`, plants grown by `tools/kit-plants-grow.mjs` from photographed bark, leaves, needle sprays, grass blades and moss (Poly Haven and ambientCG), and the test scene's sky, ground and wall.
+
+| What | Source | Licence | Credits |
+| --- | --- | --- | --- |
+| The plants' models and their textures (each grown plant's row names every texture it was grown from), the test scene's ground and wall tiles | Poly Haven, ambientCG | CC0 1.0 | `assets/kits/plants/models/CREDITS.md` |
+| The test scene's sky (an HDR panorama, its sun and sky light) | Poly Haven | CC0 1.0 | `assets/kits/plants/test/env/CREDITS.md` |
+
+## Screens kit
+
+The shared screens, consoles and their live pages any place may build from (`src/kits/screens/`, `docs/design/kits/screens.md`): every display and console drawn in code, its type from an atlas of open fonts made by `tools/kit-screens-fonts.py`, its pages' real data fetched and packed by `tools/kit-screens-data.py`.
+No model, picture or sound is taken from elsewhere except as listed here.
+
+| What | Source | Licence | Credits |
+| --- | --- | --- | --- |
+| The type: one atlas of the glyphs' distance fields (the fonts themselves are not shipped) | IBM Plex Sans, Sans Condensed and Mono (IBM); Open Gorton (Dakota Felder); Routed Gothic (Darren Embry); unscii (Viznut) | SIL OFL 1.1 (Plex, Routed Gothic), MIT (Open Gorton), public domain (unscii); the licences below | `assets/kits/screens/fonts/CREDITS.md` |
+| The pages' data: stars, constellations, the Earth's land, coasts, borders, lakes, rivers and cities, its picture from orbit, a forecast's fields, satellites' elements, a day of grid frequency, a day's seismogram, airports' weather reports | Yale Bright Star Catalogue; d3-celestial (Olaf Frohn); Natural Earth; NASA GIBS; NOAA NCEP GFS via PacIOOS ERDDAP; CelesTrak; NESO; GSN IU.ANMO via EarthScope; NOAA Aviation Weather Center | Public domain, BSD 3-Clause (d3-celestial, its text in the credits), free with credit (CelesTrak), NESO Open Data Licence, open data cited as given | `assets/kits/screens/data/CREDITS.md` |
+
+The kit's housings name makers on some of the test scene's screens (as a badge on a monitor, a terminal or an instrument) only to say what kind of thing each is; a place may give its own badges (`housing.badge`).
+
+### IBM Plex and Routed Gothic: SIL Open Font License 1.1
+
+Copyright © 2017 IBM Corp. with Reserved Font Name "Plex".
+
+Copyright (c) 2017, Darren Embry (<https://webonastick.com/>), with Reserved Font Name Routed Gothic.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+The kit's atlas holds pictures of their glyphs under the kit's own names (`sans`, `sans-bold`, `cond`, `mono`, `mono-bold`, `routed`, `routed-narrow`), not the fonts or their Reserved Font Names.
+
+```
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+```
+
+### Open Gorton: MIT License
+
+```
+MIT License
+
+Copyright (c) 2020 dakotafelder
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+### unscii
+
+unscii (Viznut, http://viznut.fi/unscii/) is in the public domain.
 
 <!-- places: end -->
 
