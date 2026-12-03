@@ -647,17 +647,17 @@ The reference photographs it was judged against (BMW Leipzig's body shop, assemb
 
 ## The Works Under the City
 
-A machine hall under an imagined city, seen from a gallery on its end wall: a trench of generators, a pump hall, a water works, transformer bays and grow rooms, among the piers of the towers overhead.
-Its concrete and floors are photographed surfaces and its sound is recorded; its machines are made in code by the shared machinery kit, on the kit's own photographed surfaces, with a few of the kit's scanned props; the hall, its lamps and its light are worked out by the page.
+The cavern under an imagined city where its power is made and its water is pumped and cleaned: a turbine set on its table under a travelling crane, a house of triple-expansion pumping engines and Lancashire boilers, Archimedes screw pumps, sewage tanks and egg digesters, open grow towers and hydro units.
+Its concrete is photographed and its sound recorded; its machines are made in code at their true sizes with the shared machinery kit, on the kit's photographed surfaces, with a few of the kit's scanned props; its brick, tiles, stainless panels and water, its lamps and its light are worked out by the page.
 
 | Use | Source | Credits |
 |---|---|---|
 | 4 texture layers: two cast concretes, a worn concrete floor, a painted concrete floor | [Poly Haven](https://polyhaven.com/license), CC0 1.0 | `assets/works/tex/CREDITS.md` names each asset, its authors and its link |
-| 12 recordings: a hydroelectric turbine, a treatment plant's room tone, a pump room, fast water, heavy ventilation, a large transformer's hum, an electric actuator, metal struck and shut, steps on steel | [Freesound](https://freesound.org/), CC0 1.0 | `assets/works/audio/CREDITS.md` names each recording, its author and its link |
-| The machines' surfaces and labels, and the props (drums, a tool cart, a welding cart, a sack truck, extinguishers) | the machinery kit: [Poly Haven](https://polyhaven.com/license) and [ambientCG](https://ambientcg.com/), CC0 1.0 | the kit's section; `assets/kits/machinery/tex/CREDITS.md` and `assets/kits/machinery/models/CREDITS.md` |
+| 16 sound files from 14 recordings: a hydroelectric turbine, steam hissing in pipes, a treatment plant's room tone, a pump room, fast water, heavy ventilation, a large transformer's hum, an electric actuator, metal struck and shut, steps on steel and on concrete | [Freesound](https://freesound.org/), CC0 1.0 | `assets/works/audio/CREDITS.md` names each recording, its author and its link |
+| The machines' surfaces and labels, and the props (steel and plastic drums, tool and welding carts, a sack truck, a bench vice, a compressor, extinguishers) | the machinery kit: [Poly Haven](https://polyhaven.com/license) and [ambientCG](https://ambientcg.com/), CC0 1.0 | the kit's section; `assets/kits/machinery/tex/CREDITS.md` and `assets/kits/machinery/models/CREDITS.md` |
 
-The texture layers were made by `tools/works-textures.mjs` (with `tools/works-textures.py`) from `tools/works-textures.json`, the recordings cut and levelled by `tools/place-audio.py` from `tools/works-audio.json`.
-The reference photographs it was judged against (Tokyo's Metropolitan Area Outer Underground Discharge Channel, the turbine rooms of the Haditha, Wilson, Kurobe and Yacyretá dams, the CMS cavern at CERN, a clarifier, a pumping station; Wikimedia Commons) were only looked at and are not part of the page: `tools/works-refs.py` lists the searches.
+The texture layers were made by `tools/works-textures.mjs` (with `tools/works-textures.py`) from `tools/works-textures.json`, the sound files cut and levelled by `tools/place-audio.py` from `tools/works-audio.json`.
+The reference photographs it was judged against (the turbine halls of Iru, Cos Cob and Chester and Westinghouse turbines, the engines of Kempton Park and Brede, the digester eggs of Newtown Creek and Back River, the screw pumps of Tunbridge Wells, Wadebridge and Frankfurt (Oder), steam pipes; Wikimedia Commons, each under its own licence) were only looked at and are not part of the page: `tools/works-refs.py` fetches them and lists each with its licence.
 
 ## The Great Organ
 
@@ -934,21 +934,21 @@ The reference photographs it was judged against (fetched by `tools/ark-refs.py`)
 
 ## Ringworld Control Room
 
-The land and the clouds below the control room are NASA's pictures of the Earth, public domain with credit.
+The land and the clouds below the control room are made from NASA's pictures of the Earth, public domain with credit, cut and laid down reshaped so that no shore or range lies as it does on the Earth.
 The room's surfaces are photographed texture sets and its sound is field recordings, all published under CC0 1.0.
 They are kept as files beside the page, in `assets/ringdeck/`.
 
 | Use | Source | Credits |
 |---|---|---|
-| The land below: Blue Marble Next Generation (land surface, shallow water and shaded topography), July 2004, 500 m | NASA Earth Observatory (Reto Stockli), through NASA's Global Imagery Browse Services (GIBS), public domain | `assets/ringdeck/earth/CREDITS.md` names each file, its source and its credit |
-| The clouds over it: one day's corrected reflectance (2024-02-08) less the cloud-free picture | NASA VIIRS on Suomi NPP, through NASA's GIBS (EOSDIS Worldview), public domain | `assets/ringdeck/earth/CREDITS.md` |
+| The floor below along the line and at its six stops: Blue Marble Next Generation (land surface, shallow water and shaded topography), 500 m | NASA Earth Observatory (Reto Stockli), through NASA's Global Imagery Browse Services (GIBS), public domain | `assets/ringdeck/floor/CREDITS.md` names each file, its source and its credit |
+| The clouds over it: the corrected reflectance of 2021-07-30 less the cloud-free picture, NOAA-20's passes filling Suomi NPP's gaps | NASA VIIRS on Suomi NPP and NOAA-20, through NASA's GIBS (EOSDIS Worldview), public domain | `assets/ringdeck/floor/CREDITS.md` |
 | 7 texture sets: terrazzo, brushed metal, two plastics, a perforated metal sheet, a fabric, leather | [ambientCG](https://ambientcg.com/), CC0 1.0 | `assets/ringdeck/tex/CREDITS.md` names each asset, its authors and its link |
 | 2 texture sets: painted steel plate, a concrete wall | [Poly Haven](https://polyhaven.com/license), CC0 1.0 | `assets/ringdeck/tex/CREDITS.md` |
-| 6 recordings: a machine room's rack fans, a lift's bell, four relay clicks | [Freesound](https://freesound.org/), CC0 1.0 | `assets/ringdeck/audio/CREDITS.md` names each recording, its author and its link |
+| 7 recordings: a machine room's rack fans, a lift's bell, four relay clicks, an electric train's thyristor drive | [Freesound](https://freesound.org/), CC0 1.0 | `assets/ringdeck/audio/CREDITS.md` names each recording, its author and its link |
 
-The Earth's pictures were fetched and resampled onto the ring's grid by `tools/ringdeck-earth.py`, the textures by `tools/place-textures.py` from `tools/ringdeck-textures.json`, the recordings cut and levelled by `tools/place-audio.py` from `tools/ringdeck-audio.json`.
+The floor's pictures were fetched, cut along the Pacific shore of the Americas, laid in a mirror and resampled onto the ring's grid by `tools/ringdeck-floor.py`, the textures by `tools/place-textures.py` from `tools/ringdeck-textures.json`, the recordings cut and levelled by `tools/place-audio.py` from `tools/ringdeck-audio.json`.
 We acknowledge the use of imagery provided by services from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Science Data and Information System (ESDIS).
-What the page makes itself: the room, its stations, seats, plotting tables, frames, lining and window; every screen's picture (the screens kit's pages over live data worked out from the ring's proportions); the rim wall, the far floor and the Arch, the air, the spill pipes and the craft outside, drawn per pixel each frame.
+What the page makes itself: the room, its stations, seats, plotting tables, frames, lining and window, the ring's model and the line's board; every screen's picture (the screens kit's pages over live data worked out from the ring's proportions, and maps of the floor drawn from its pictures); the rim wall, the guideway, the far floor and the Arch, the air, the spill pipes and the craft outside, drawn per pixel each frame.
 The ring is the gallery's own ringworld: a floor 3 million km wide on a radius of 149.6 million km with rim walls 1,600 km high; the idea of such a ring, its shadow squares and its rim walls is Larry Niven's (Ringworld, 1970), and no text or picture of his is used.
 The reference photographs it was judged against (fetched by `tools/ringdeck-refs.py` from Wikimedia Commons: Crew Dragon's and Orion's cabins, an A350's flight deck, a submarine's control room, CERN's control centre, an interior of continuous white surfaces, airframe frames, NASA's and ESA's control rooms, the Earth from the International Space Station) are not shipped.
 
@@ -1818,6 +1818,23 @@ The line of glass cubes is made by the page; its travellers and what they carry,
 The models were reduced and their textures read into their vertices' colours by `tools/procession-people.py`, the sky's ground glow taken off by `tools/procession-sky.py`, the textures resampled by `tools/place-textures.py` from `tools/procession-textures.json`, the recordings cut and levelled by `tools/place-audio.py` from `tools/procession-audio.json`.
 What the page makes itself: the cubes, their glass and the light of every lantern; the sleepers' bedrolls; the shadows on each floor, baked from the models.
 
+## The Salt Flat Where Light Walks
+
+The salt flat is the Bonneville Salt Flats in Utah as an evening there would show it, with light slowed to 8 m/s.
+Its horizon is traced from public elevation data, its close surfaces are photographed texture sets published under CC0 1.0, and its sound is cut from field and foley recordings released into the public domain.
+They are kept as files beside the page, in `assets/slowlight/`.
+
+| Use | Source | Licence | Credits |
+|---|---|---|---|
+| The ranges round the flat: heights at 30 m and 90 m out to 140 km | Copernicus GLO-30 and GLO-90 DEM, (c) DLR e.V. 2010-2014 and (c) Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA | [Copernicus DEM licence](https://spacedata.copernicus.eu/documents/20123/121286/CSCDA_ESA_Mission-specific+Annex_31_Oct_22.pdf), free of charge | `assets/slowlight/terrain/CREDITS.md` |
+| 7 texture sets: the salt, its ridges, the cubes' crust, rust, weathered wood, painted steel, sheet steel | [Poly Haven](https://polyhaven.com/license) | CC0 1.0 | `assets/slowlight/tex/CREDITS.md` names each set, its authors and its link |
+| 13 recordings: the wind over open ground (Globofonia), a wagon rolling slowly on jointed rail and sneakers on sleepers in the desert (felix.blume), a contactor's clicks (tt_runscript), boots breaking an icy crust (AugustSandberg), shoes on stone (kyles) | [Freesound](https://freesound.org/) | CC0 1.0 | `assets/slowlight/audio/CREDITS.md` names each recording, its author and its link |
+| The salt's reflectance, sodium's optical constants, the eye's colour matching | the shared spectral colour model's data (USGS Spectral Library Version 7; refractiveindex.info after N. V. Smith 1969; CIE 1931), credited in its own section | as there | `src/spectral/data/` |
+
+The horizon was traced by `tools/slowlight-terrain.py` from tiles fetched by `tools/slowlight-fetch.py`, the textures resampled by `tools/place-textures.py`, the recordings cut by `tools/place-audio.py` from `tools/slowlight-audio.json`.
+The sky (`assets/slowlight/sky/`) is computed by `tools/slowlight-sky.mjs` from a model of the clear evening air, with no photograph in it (`assets/slowlight/sky/CREDITS.md`).
+What the page makes itself: the salt's polygons and ridges, the cubes of sodium and their labels, the tracks, the carts, the wheel, the pendulum, the masts and their lamps; every surface's light worked a band of wavelengths at a time and seen as special relativity has it, with light at 8 m/s.
+
 ## House Where Time Runs Slow
 
 The House Where Time Runs Slow (`src/places/slowhouse/`) is an imagined place built by the page: its hall, its roof, its furniture, its valley, its forest, its sky and the sun's paths are made in code.
@@ -2047,6 +2064,41 @@ Its sound is recorded; the sea of particles, its field, the light's field, the f
 
 The recording was cut and levelled by `tools/place-audio.py` from `tools/suncore-audio.json`.
 The reference photographs it was judged against (bubble chamber and cloud chamber photographs, plasma globes, a Lichtenberg figure, iron filings, the Sun in X-rays, a tokamak's plasma; Wikimedia Commons) were only looked at and are not part of the page: `tools/suncore-refs.py` lists the searches.
+
+## The Quantum Corral (`src/places/corral/`)
+
+A Cu(111) surface as a scanning tunnelling microscope sees it, inside the 48-atom iron ring built at IBM Almaden in 1993: the surface electrons' standing waves solved exactly (s-wave multiple scattering), the copper's monatomic steps and their waves, and recorded laboratory sound.
+Everything seen is computed in the place's own code from the published physics; it uses no textures or models.
+
+| Source | Licence | What is used | Credits file |
+|---|---|---|---|
+| Freesound recordings by richwise, barryshamir and RutgerMuller | CC0 1.0 Universal | Laboratory room tone, a rotary vacuum pump, muffled metallic footsteps | [assets/corral/audio/CREDITS.md](../../../assets/corral/audio/CREDITS.md) |
+| Crommie, Lutz and Eigler, Science 262, 218 (1993); Heller, Crommie, Lutz and Eigler, Nature 369, 464 (1994); Crommie, Lutz and Eigler, Nature 363, 524 (1993) | Published results and equations | The corral's radius and atom count, the surface state's Fermi wavevector, the black-dot multiple-scattering solution, the step edges' standing waves | none |
+
+## Riding a Cargo Sac Along a Microtubule (the kinesin world)
+
+A vesicle carried by a kinesin motor along a microtubule through a crowded cell, a billion times its size.
+Every molecule's shape is cut by the page from the atoms of a measured structure in the Protein Data Bank; the sound is recorded.
+
+| Use | Source | Credits |
+|---|---|---|
+| Molecular structures and lipids: tubulin, kinesin (its heads, its stalk's coiled coil, its light chain), actin, the ribosome, the proteasome and the cell's common proteins, the V-type proton pump, a Rab GTPase, the mitochondrion's VDAC and TOM, dynein-1 with dynactin and its BICDR1 adaptors (laid on the lattice through dynein's microtubule-binding domain on tubulin), three phospholipids for the head groups | [RCSB Protein Data Bank](https://www.rcsb.org/) (wwPDB data, CC0 1.0) | `assets/kinesin/mol/CREDITS.md` names each entry, its title and its authors' publication |
+| The still water's hiss (`assets/kinesin/audio/still.mp3`): a hydrophone resting in the calm section of a stream | [Freesound 828910](https://freesound.org/people/Sadiquecat/sounds/828910/) by Sadiquecat (CC0 1.0) | `assets/kinesin/audio/CREDITS.md` |
+| The soft steps under the motor (`assets/kinesin/audio/step_1.mp3` to `step_4.mp3`) | [Freesound 386929](https://freesound.org/people/BurghRecords/sounds/386929/) by BurghRecords (CC0 1.0) | `assets/kinesin/audio/CREDITS.md` |
+| The mesh simplifier the page runs on each molecule's surface (`src/places/kinesin/vendor/meshopt_simplifier.js`) | [meshoptimizer](https://github.com/zeux/meshoptimizer), Copyright (c) 2016-2026 Arseny Kapoulkine (MIT License) | `src/places/kinesin/vendor/LICENSE-meshoptimizer.md` |
+
+The structures were fetched and laid in the place's frames by `tools/kinesin-pdb.py`.
+
+## A Capillary
+
+Its sound comes from two recordings their authors released into the public domain (CC0 1.0), kept as files beside the page in `assets/capillary/audio/`.
+
+| Use | Source | Credits |
+|---|---|---|
+| 2 recorded beds: a heart through a stethoscope, blood flow in a heart through a Doppler probe | [Freesound](https://freesound.org/) (CC0 1.0) | `assets/capillary/audio/CREDITS.md` names each recording, its author and its link |
+
+The recordings were trimmed, filtered and levelled by `tools/place-audio.py` from `tools/capillary-audio.json`.
+Everything seen is made by the page: the vessel's wall, the muscle round it, the red cells, the platelets, the white cell and the droplets in the plasma.
 
 ## A Tardigrade on a Moss Leaf
 
