@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FALLHALLA</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4 L44 30 L32 60 L20 30Z' fill='%23e8b04a'/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="./assets/index-DbQpp0aA.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-B0sWAnJ4.css">
+  </head>
+  <body>
+    <canvas id="view"></canvas>
+    <div id="ui">
+      <div id="loading" class="screen">
+        <div class="loading-inner">
+          <div class="logo small">FALLHALLA</div>
+          <div class="loading-text" id="loading-text">Carving the chasm...</div>
+        </div>
+      </div>
+
+      <div id="title" class="screen hidden">
+        <div class="title-inner">
+          <div class="logo">FALLHALLA</div>
+          <div class="tagline">The deepest fall. The finest death.</div>
+          <div class="spacer"></div>
+          <button id="start" class="cta">Click to leap</button>
+          <div class="controls">
+            <div><b>Mouse</b> aim &nbsp;·&nbsp; <b>A / D</b> turn &nbsp;·&nbsp; <b>W</b> dive &nbsp;·&nbsp; <b>S</b> climb</div>
+            <div><b>Space</b> tuck &amp; dive &nbsp;·&nbsp; <b>Shift</b> brake / flare &nbsp;·&nbsp; <b>Click / F</b> flap (wings)</div>
+            <div class="dim">Fly close to rock for Valor. Thread the rings. Fall with honour.</div>
+          </div>
+          <div class="options">
+            <label><input type="checkbox" id="opt-invert" /> Invert pitch</label>
+            <label><input type="checkbox" id="opt-assist" checked /> Flight assist</label>
+            <label>Mouse <input type="range" id="opt-sens" min="0.3" max="2.5" step="0.1" value="1" /></label>
+            <label><input type="checkbox" id="opt-mute" /> Mute</label>
+          </div>
+        </div>
+      </div>
+
+      <div id="hud" class="hidden">
+        <div class="aim-reticle" id="aim-reticle"></div>
+        <div class="hud-realm">
+          <div class="realm-name" id="hud-realm-name">MIDGARD</div>
+          <div class="realm-depth"><span id="hud-depth">0</span><small>m deep</small></div>
+        </div>
+        <div class="hud-valor">
+          <div class="label">VALOR</div>
+          <div class="value" id="hud-valor">0</div>
+          <div class="rank" id="hud-rank">Thrall</div>
+        </div>
+        <div class="hud-speed">
+          <div class="speed-num"><span id="hud-speed">0</span><small>m/s</small></div>
+          <div class="speed-bar"><div id="hud-speed-bar"></div></div>
+          <div class="mode" id="hud-mode">FREEFALL</div>
+          <div class="feathers" id="hud-feathers"></div>
+        </div>
+        <div class="hud-chain" id="hud-chain">
+          <div class="chain-label">WALL-KISSER <span id="hud-chain-mult">x1.0</span></div>
+          <div class="chain-points" id="hud-chain-points">0</div>
+        </div>
+        <div class="popups" id="popups"></div>
+        <div class="progress" id="progress"><div class="marker" id="progress-marker"></div></div>
+        <div class="titlecard" id="titlecard">
+          <div class="tc-name" id="tc-name"></div>
+          <div class="tc-title" id="tc-title"></div>
+          <div class="tc-sub" id="tc-sub"></div>
+          <div class="tc-mode" id="tc-mode"></div>
+        </div>
+        <div class="hint" id="hint"></div>
+        <div class="void-warn" id="void-warn">THE VOID PULLS YOU BACK</div>
+      </div>
+
+      <div id="pause" class="screen hidden">
+        <div class="pause-inner">
+          <div class="logo small">PAUSED</div>
+          <button id="resume" class="cta">Click to resume</button>
+          <div class="dim">Esc to pause · M to mute · H flight assist · I invert pitch</div>
+        </div>
+      </div>
+
+      <div id="ending" class="screen hidden">
+        <div class="ending-inner">
+          <div class="end-kicker">YOU HAVE FALLEN</div>
+          <div class="logo">VALHALLA</div>
+          <div class="end-line" id="end-line"></div>
+          <div class="end-rank"><span class="dim">Rank</span> <span id="end-rank"></span></div>
+          <div class="end-rank-line" id="end-rank-line"></div>
+          <div class="end-valor"><span id="end-valor">0</span> <small>VALOR</small></div>
+          <div class="end-stats" id="end-stats"></div>
+          <button id="again" class="cta">Fall again</button>
+        </div>
+      </div>
+
+      <div id="debug" class="hidden"></div>
+      <div id="error" class="hidden"></div>
+    </div>
+  </body>
+</html>

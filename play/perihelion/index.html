@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0a1924" />
+    <title>Perihelion / Interstellar Works</title>
+    <meta
+      name="description"
+      content="Build humanity's ships. Connect remote worlds. Run an interstellar ship company from a living pixel-art station."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314222b'/%3E%3Cpath d='M14 4h4v10h10v4H18v10h-4V18H4v-4h10z' fill='%2397c8b6'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="company.css" />
+  </head>
+  <body>
+    <canvas id="world" tabindex="0" aria-label="Living station and interactive galaxy map"></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+    <header class="topbar">
+      <a class="brand" href="#station" aria-label="Perihelion station"
+        ><span class="brand-mark">✦</span><span>PERIHELION<small>INTERSTELLAR WORKS</small></span></a
+      >
+      <div class="balance">
+        <small>OPERATING CAPITAL</small><strong id="cash">80,000 <i>cr</i></strong>
+      </div>
+      <div class="top-stat"><small>ACTIVE ORDERS</small><strong id="active-count">0 / 8</strong></div>
+      <div class="top-stat war"><small>HUMANITY FRONT</small><strong id="war-state">Stabilizing</strong></div>
+      <div class="time-controls">
+        <span id="clock">00:00</span
+        ><button id="pause" title="Pause simulation (Space)" aria-label="Pause simulation">Ⅱ</button
+        ><button id="speed" title="Change simulation speed">1×</button
+        ><button id="help" title="Company handbook" aria-label="Company handbook">?</button>
+      </div>
+    </header>
+    <nav class="world-switch" aria-label="World view">
+      <button data-view="station" class="active">◈ Station</button>
+      <button data-view="galaxy">✧ Galaxy</button>
+    </nav>
+    <section id="world-heading" class="world-heading">
+      <div class="eyebrow">SOL SECTOR / ORBITAL INDUSTRY</div>
+      <h1>Your company.<br />A city in orbit.</h1>
+      <p id="world-subtitle">Watch the work happen.</p>
+    </section>
+    <div id="world-controls" class="world-controls">
+      <button data-watch="harbor">Anchorage</button><button data-watch="shipyard">Atlas yards</button
+      ><button data-watch="freight">Freight</button><button data-watch="expansion">Expansion</button
+      ><button data-action="overview">Whole station</button><button data-action="walk">Explore</button
+      ><button data-action="overlay">Cargo lanes</button>
+    </div>
+    <aside id="management-hud" class="management-hud" aria-label="Company management HUD">
+      <div class="hud-top">
+        <span class="eyebrow">COMPANY CONTROL</span
+        ><button data-action="context" id="context-button" class="small subtle">Station overview ↗</button>
+      </div>
+      <nav class="hud-nav" aria-label="Company departments">
+        <button data-tab="orders">▤ Orders<b id="ready-count" hidden>0</b></button>
+        <button data-tab="production">⚒ Shipyard</button>
+        <button data-tab="fleet">➤ Fleet</button>
+        <button data-tab="supply">▥ Supply</button>
+        <button data-tab="research">⌬ Research</button>
+        <button data-tab="company">▧ Company</button>
+      </nav>
+      <div id="hud-context" class="hud-context"></div>
+      <div id="inspector" class="hud-content" tabindex="-1" aria-label="Management panel"></div>
+    </aside>
+    <div id="facility-tooltip" class="facility-tooltip" hidden></div>
+    <aside id="local-chat" class="local-chat" hidden>
+      <div class="eyebrow">PROXIMITY / NEAR YOUR CHARACTER</div>
+      <div id="chat-lines"></div>
+      <form id="chat-form">
+        <input
+          id="chat-input"
+          maxlength="140"
+          placeholder="Say something nearby..."
+          aria-label="Local message"
+        /><button>Send</button>
+      </form>
+    </aside>
+    <footer>
+      <span id="status-line">PERIHELION AUTHORITY / CHARTER 017</span>
+      <div>
+        <span id="save-status">Autosave enabled</span
+        ><button id="sound" aria-label="Enable station ambience">Sound off</button
+        ><button id="save">Save</button>
+      </div>
+    </footer>
+    <div id="toast" class="toast" role="status" hidden></div>
+    <dialog id="handbook">
+      <form method="dialog"><button class="close" aria-label="Close handbook">×</button></form>
+      <div class="eyebrow">COMPANY HANDBOOK / 01</div>
+      <h2>From one hull to an empire.</h2>
+      <p>
+        Accept an order, build a standard ship, then click <strong>Fulfill order</strong> before its deadline.
+        Your available ships are yours until that final click.
+      </p>
+      <ol>
+        <li>
+          <strong>Start with a Mule.</strong> Orders → accept the Port Authority order → Build missing. Your
+          starting materials cover it.
+        </li>
+        <li>
+          <strong>Earn through service.</strong> Accept a repair or inspection. Atlas completes the work; you
+          manually fulfill the order to collect payment.
+        </li>
+        <li>
+          <strong>Open Cinder Belt.</strong> Galaxy → deploy your Prospector → after commissioning assign your
+          Wayfarer. Ore moves home through the port.
+        </li>
+        <li>
+          <strong>Build the network.</strong> Scouts reveal deposits. Research specialized rigs, deploy
+          refineries, and add hauling capacity when output queues up.
+        </li>
+        <li>
+          <strong>Scale the company.</strong> Upgrade Atlas for larger hulls. Set stock targets and budgets in
+          Supply. Passenger services and Navy orders provide different income streams.
+        </li>
+      </ol>
+      <p>
+        Docking, internal freight, loading, crews, and civic construction are automatic. Facility controls,
+        production queues, and transport assignments are yours.
+      </p>
+      <div class="help-controls">
+        <strong>Station controls</strong>
+        <p>
+          Drag to pan · Wheel or + / - to zoom · F to follow yourself · WASD to walk · E to interact · Space
+          to pause · G for galaxy · Esc for the current world overview.
+        </p>
+        <p>
+          Explore at any time. The galaxy map manages remote assets; your character stays at headquarters.
+          Time pauses when this tab is hidden.
+        </p>
+      </div>
+      <input id="save-import" type="file" accept=".json,application/json" hidden />
+      <button data-action="import">Import company save</button>
+      <button data-action="export">Export company save</button
+      ><button data-action="diagnostics">Export diagnostics</button>
+    </dialog>
+    <dialog id="tram">
+      <form method="dialog"><button class="close" aria-label="Close tram destinations">×</button></form>
+      <div class="eyebrow">MERIDIAN TRANSIT</div>
+      <h2>Choose a destination</h2>
+      <div id="tram-options"></div>
+    </dialog>
+    <script type="module" src="src/company-main.js"></script>
+  </body>
+</html>

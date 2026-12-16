@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Expanding Station</title>
+  <link rel="icon" href="data:,">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-zoom="ship">
+  <canvas id="view" aria-label="Game view"></canvas>
+  <div id="labels" aria-hidden="true"></div>
+
+  <div id="hud">
+    <header id="topbar">
+      <div class="brand">
+        <canvas class="brand-mark" width="16" height="16"></canvas>
+        <div>
+          <div class="brand-title" id="ship-name">ESV LANTERN</div>
+          <div class="brand-sub" id="region-line">THE AZURE RIM</div>
+        </div>
+      </div>
+      <div id="resources" class="panel"></div>
+      <div id="controls">
+        <div class="seg" id="speeds">
+          <button class="btn" data-speed="0" data-tip="Pause (Space)">&#10074;&#10074;</button>
+          <button class="btn" data-speed="1" data-tip="Normal speed (1)">1x</button>
+          <button class="btn" data-speed="2" data-tip="Fast (2)">2x</button>
+          <button class="btn" data-speed="4" data-tip="Fastest (3)">4x</button>
+        </div>
+        <div class="seg" id="zooms">
+          <button class="btn" data-zoom="ship" data-tip="The ship up close: build rooms and watch the crew (F, Tab)">SHIP</button>
+          <button class="btn" data-zoom="local" data-tip="The ship among the rocks, lodes and wrecks around it (wheel out)">LOCAL</button>
+          <button class="btn" data-zoom="region" data-tip="The whole Rim: every place you have found (Tab)">REGION</button>
+        </div>
+        <button class="btn" id="btn-command" data-tip="Surveys, charters, industry and supply lines (Z)">COMMAND</button>
+        <button class="btn" id="btn-research" data-tip="Research (J)">RESEARCH</button>
+        <button class="btn" id="btn-menu" data-tip="Menu (Esc)">MENU</button>
+      </div>
+    </header>
+
+    <div id="alert" hidden></div>
+
+    <aside id="left">
+      <section id="objectives" class="panel"></section>
+      <section id="crew" class="panel">
+        <div class="panel-title">CREW <span id="crew-count"></span></div>
+        <div id="crew-list"></div>
+      </section>
+    </aside>
+
+    <aside id="right">
+      <section id="helm" class="panel">
+        <div class="panel-title">HELM</div>
+        <canvas id="scope" data-tip="Scope: the space around the ship, bow to the lower right as in the main view. Click to toggle the region view."></canvas>
+        <div id="helm-status"></div>
+        <div class="seg throttle">
+          <button class="btn" data-helm="slow" data-tip="Slow: 55% speed on 60% of the gas, and half the engine glare moths see">SLOW</button>
+          <button class="btn" data-helm="cruise" data-tip="Cruise: full speed, normal gas burn">CRUISE</button>
+          <button class="btn" data-helm="burn" data-tip="Burn: 145% speed for almost twice the gas, and twice the engine glare">BURN</button>
+        </div>
+        <div class="seg throttle">
+          <button class="btn" data-helm="stop" data-tip="All stop: drop the course and coast to a halt (X)">ALL STOP</button>
+          <button class="btn" data-helm="prospect" data-tip="Prospect: when the lasers run out of rock, creep to the nearest uncut cluster (K)">PROSPECT</button>
+        </div>
+        <div id="helm-info"></div>
+        <div class="panel-title orders-title">LASER ORDERS</div>
+        <div class="seg laser-orders">
+          <button class="btn" data-order="auto" data-tip="Mine normally; defend against moths within 6 cells">AUTO</button>
+          <button class="btn" data-order="harvest" data-tip="Keep mining during combat. Turrets defend the ship.">HARVEST</button>
+          <button class="btn" data-order="guard" data-tip="Stop mining and engage moths at full laser range">GUARD</button>
+        </div>
+        <button class="btn boost-button" data-order="boost" data-tip="Double laser output while active. Heat rises only when firing. Overheat locks boost until cooled. Shift+B">BOOST <span id="laser-heat">0%</span></button>
+        <div class="bar heat-bar"><i id="laser-heat-bar"></i></div>
+        <div id="work-status" aria-live="polite"></div>
+        <div id="defense-status"></div>
+        <button class="btn" id="btn-pulse" data-tip="Repulsor pulse (Space pauses; use COMMAND for requirements)">REPULSOR PULSE</button>
+      </section>
+      <section id="inspector" class="panel" hidden>
+        <div class="insp-static"></div>
+        <div class="insp-dyn"></div>
+      </section>
+    </aside>
+
+    <div id="feed"></div>
+
+    <footer id="buildbar-wrap">
+      <div id="hint"></div>
+      <div id="build-row">
+        <div id="decks" class="panel"></div>
+        <div id="buildbar" class="panel"></div>
+        <aside id="build-info" class="panel" hidden></aside>
+      </div>
+    </footer>
+
+    <div id="modal" hidden></div>
+    <div id="tooltip" class="panel" hidden></div>
+    <div id="toast" hidden></div>
+    <div id="fatal" hidden></div>
+    <div id="loading">ENTERING THE NEBULA&hellip;</div>
+  </div>
+
+  <script src="js/core/log.js"></script>
+  <script src="js/core/util.js"></script>
+  <script src="js/core/pix.js"></script>
+  <script src="js/core/shaders.js"></script>
+  <script src="js/core/pipeline.js"></script>
+  <script src="js/game/defs.js"></script>
+  <script src="js/game/world.js"></script>
+  <script src="js/game/ship.js"></script>
+  <script src="js/game/nav.js"></script>
+  <script src="js/game/crew.js"></script>
+  <script src="js/game/economy.js"></script>
+  <script src="js/game/nebula.js"></script>
+  <script src="js/game/harvest.js"></script>
+  <script src="js/game/outposts.js"></script>
+  <script src="js/game/combat.js"></script>
+  <script src="js/game/research.js"></script>
+  <script src="js/game/recruits.js"></script>
+  <script src="js/game/operations.js"></script>
+  <script src="js/game/expedition.js"></script>
+  <script src="js/game/game.js"></script>
+  <script src="js/render/iso.js"></script>
+  <script src="js/render/props.js"></script>
+  <script src="js/render/sprites.js"></script>
+  <script src="js/render/ship-view.js"></script>
+  <script src="js/render/space-view.js"></script>
+  <script src="js/render/ship-lod.js"></script>
+  <script src="js/render/world-view.js"></script>
+  <script src="js/ui/icons.js"></script>
+  <script src="js/ui/hud.js"></script>
+  <script src="js/ui/command.js"></script>
+  <script src="js/ui/audio.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

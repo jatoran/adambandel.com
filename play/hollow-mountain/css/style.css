@@ -1,0 +1,566 @@
+/* HOLLOW MOUNTAIN - shell styling. UI builder extends this file. */
+:root {
+  --ink: #cfc8b8;
+  --dim: #7a7568;
+  --faint: #4a463d;
+  --warm: #e8c355;
+  --amber: #c98f4a;
+  --bg: #050505;
+  --panel: rgba(10, 10, 14, 0.97); /* near-opaque: the lamp glow must not bleed through panel text */
+  --line: #2a2822;
+  font-size: 16px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: var(--bg); }
+body {
+  font-family: 'Cascadia Mono', 'Consolas', 'Courier New', monospace;
+  color: var(--ink);
+  user-select: none;
+}
+#game { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
+#hud { position: fixed; inset: 0; pointer-events: none; z-index: 10; }
+#overlay { position: fixed; inset: 0; z-index: 20; }
+#overlay:empty { pointer-events: none; }
+#toasts {
+  position: fixed; left: 50%; bottom: 12vh; transform: translateX(-50%);
+  z-index: 15; pointer-events: none; text-align: center;
+}
+.hidden { display: none !important; }
+button {
+  font: inherit; color: var(--ink); background: transparent;
+  border: 1px solid var(--line); padding: 0.4em 1em; cursor: pointer;
+  letter-spacing: 0.08em;
+}
+button:hover { border-color: var(--amber); color: var(--warm); }
+button:disabled { opacity: 0.35; cursor: default; }
+button:disabled:hover { border-color: var(--line); color: var(--ink); }
+
+/* ============================================================
+   ui.js additions - HUD, panels, toasts.
+   Appended by the UI module; do not edit rules above this line.
+   ============================================================ */
+
+/* ---- HUD ---- */
+#hud .hud-top {
+  position: absolute; top: 20px; left: 24px;
+  display: flex; flex-direction: column; gap: 10px;
+  font-size: 0.85rem;
+}
+.hud-row { display: flex; align-items: center; gap: 0.7em; }
+.hud-label {
+  color: var(--dim); letter-spacing: 0.22em; font-size: 0.65rem;
+  min-width: 5.5em;
+}
+.hud-value { color: var(--ink); letter-spacing: 0.06em; }
+.hud-stratum {
+  color: var(--faint); font-size: 0.68rem; letter-spacing: 0.3em;
+  margin: -6px 0 0 0; min-height: 1em;
+}
+.hud-cargo-full { color: var(--warm); font-size: 0.65rem; letter-spacing: 0.25em; }
+
+.bar {
+  width: 150px; height: 8px;
+  border: 1px solid var(--line); background: rgba(0, 0, 0, 0.4);
+}
+.bar-fill {
+  height: 100%; width: 0%;
+  background: var(--amber);
+  transition: width 0.12s linear;
+}
+/* Lamp-low alarm: desaturated ember red, gentle ~2Hz pulse in sync with the
+   lampLow audio heartbeat. */
+.oil-bar.low .bar-fill {
+  background: #c05a45;
+  animation: oil-ember 0.5s ease-in-out infinite;
+}
+@keyframes oil-ember {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+/* Combo floats with the HUD cluster (under CREDITS) so the eye never has to
+   leave the lamp pool to read it during a vein trace. */
+.hud-combo {
+  position: absolute; top: 176px; left: 24px;
+  text-align: left;
+}
+.combo-mult { font-size: 1.35rem; letter-spacing: 0.12em; text-shadow: 0 0 12px rgba(0,0,0,0.8); }
+.combo-drain { width: 96px; height: 2px; margin: 5px 0 0; background: rgba(255,255,255,0.06); }
+.combo-drain-fill { height: 100%; width: 100%; background: var(--warm); }
+
+.hud-splash {
+  position: absolute; top: 24vh; left: 0; width: 100%;
+  text-align: center; pointer-events: none;
+  font-size: 1.4rem; letter-spacing: 0.55em; text-transform: uppercase;
+  color: var(--ink); text-shadow: 0 0 18px rgba(0,0,0,0.9);
+  opacity: 0; transition: opacity 1.4s ease;
+}
+.hud-splash.show { opacity: 0.9; transition: opacity 0.5s ease; }
+
+.hud-return {
+  position: absolute; bottom: 16vh; left: 50%; transform: translateX(-50%);
+  text-align: center;
+}
+.hud-return .hud-label { min-width: 0; }
+.hud-return .bar { width: 180px; margin: 7px auto 0; }
+.hud-return .bar-fill { transition: none; background: var(--warm); }
+
+.hud-hint {
+  position: absolute; bottom: 26px; left: 0; width: 100%;
+  text-align: center;
+  color: var(--dim); font-size: 0.72rem; letter-spacing: 0.14em;
+  opacity: 0.8; transition: opacity 2.5s ease;
+}
+.hud-hint.faded { opacity: 0; }
+
+/* ---- toasts ---- */
+.toast {
+  display: block; margin-top: 8px;
+  padding: 0.4em 1.3em;
+  background: var(--panel); border: 1px solid var(--line);
+  color: var(--ink); font-size: 0.82rem; letter-spacing: 0.1em;
+  animation: toast-fade 4s ease forwards;
+}
+.toast-warn { border-color: #4a3a22; color: var(--amber); }
+.toast-flavor { color: var(--dim); font-style: italic; }
+@keyframes toast-fade {
+  0%   { opacity: 0; transform: translateY(8px); }
+  8%   { opacity: 1; transform: translateY(0); }
+  78%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* ---- panels (shared) ---- */
+.panel {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  background: var(--panel); border: 1px solid var(--line);
+  padding: 2rem 2.4rem;
+  width: min(720px, 92vw);
+  max-height: 86vh; overflow-y: auto;
+  scrollbar-width: thin; scrollbar-color: var(--faint) transparent;
+}
+.panel-title {
+  font-weight: normal; font-size: 1rem;
+  letter-spacing: 0.5em; color: var(--ink);
+}
+.panel-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 1.5rem; flex-wrap: wrap;
+}
+.camp-stats { display: flex; gap: 1.8rem; font-size: 0.85rem; }
+.camp-stat .hud-label { min-width: 0; }
+.camp-stat-val { color: var(--warm); letter-spacing: 0.06em; }
+
+.tabs {
+  display: flex; flex-wrap: wrap;
+  border-bottom: 1px solid var(--line);
+  margin: 1.4rem 0 1.2rem;
+}
+.tab {
+  border: none; border-bottom: 2px solid transparent;
+  background: transparent; padding: 0.55em 1em;
+  color: var(--dim); font-size: 0.72rem; letter-spacing: 0.22em;
+}
+.tab:hover { color: var(--warm); border-color: transparent; }
+.tab.active { color: var(--warm); border-bottom-color: var(--amber); }
+
+.tab-note {
+  color: var(--dim); font-size: 0.78rem; letter-spacing: 0.08em;
+  margin-bottom: 0.9rem;
+}
+
+.list-row {
+  display: flex; align-items: center; gap: 1.1rem;
+  padding: 0.75em 0.2em;
+  border-bottom: 1px solid rgba(42, 40, 34, 0.55);
+}
+.list-row:last-child { border-bottom: none; }
+.row-main { flex: 1; min-width: 0; }
+.row-name { letter-spacing: 0.14em; font-size: 0.9rem; }
+.row-desc {
+  color: var(--dim); font-size: 0.73rem; margin-top: 0.3em;
+  line-height: 1.5; letter-spacing: 0.04em;
+}
+.pips { margin-left: 0.7em; font-size: 0.68rem; letter-spacing: 0.28em; color: var(--faint); }
+.pips .on { color: var(--warm); }
+.price { color: var(--amber); font-size: 0.82rem; min-width: 6.2em; text-align: right; letter-spacing: 0.06em; }
+.price.max { color: var(--faint); }
+.buy-btn { font-size: 0.72rem; letter-spacing: 0.2em; white-space: nowrap; }
+.buy-btn.wide { display: block; margin: 1.6rem auto 0; padding: 0.6em 2.4em; }
+.buy-btn.danger:not(:disabled) { border-color: #5a2a22; color: #d98f7a; }
+.buy-btn.danger:not(:disabled):hover { border-color: #8a3a2a; color: #ffb09a; }
+
+/* ---- codex ---- */
+.codex-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+  gap: 10px;
+}
+.codex-cell {
+  border: 1px solid var(--line); padding: 0.9em 0.5em;
+  text-align: center;
+}
+.codex-cell.unknown { color: var(--faint); }
+.codex-cell.unknown .codex-glyph { color: var(--faint); }
+.codex-cell.unknown .codex-name { color: var(--faint); }
+.codex-glyph { font-size: 1.5rem; line-height: 1.2; text-shadow: 0 0 10px rgba(0,0,0,0.7); }
+.codex-name { font-size: 0.72rem; letter-spacing: 0.16em; margin-top: 0.5em; text-transform: lowercase; }
+.codex-sub { color: var(--dim); font-size: 0.66rem; margin-top: 0.35em; letter-spacing: 0.06em; min-height: 1em; }
+
+/* ---- options ---- */
+.vol-slider {
+  -webkit-appearance: none; appearance: none;
+  width: 160px; height: 2px;
+  background: var(--line); outline: none;
+  accent-color: var(--amber);
+}
+.vol-slider::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 10px; height: 14px; background: var(--amber); cursor: pointer;
+}
+.vol-slider::-moz-range-thumb {
+  width: 10px; height: 14px; background: var(--amber);
+  border: none; border-radius: 0; cursor: pointer;
+}
+.text-input {
+  font: inherit; font-size: 0.8rem;
+  background: transparent; border: 1px solid var(--line);
+  color: var(--ink); padding: 0.4em 0.8em;
+  letter-spacing: 0.14em; width: 8.5em;
+}
+.text-input:focus { outline: none; border-color: var(--amber); }
+.text-input::placeholder { color: var(--faint); }
+
+/* ---- title ---- */
+.title-screen {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 1.6rem;
+}
+.title-name {
+  font-weight: normal; font-size: clamp(1.6rem, 4.5vw, 2.6rem);
+  letter-spacing: 0.85em; margin-left: 0.85em;
+  color: var(--ink); text-shadow: 0 0 26px rgba(232, 195, 85, 0.12);
+}
+.title-sub {
+  color: var(--dim); font-size: 0.85rem; letter-spacing: 0.32em; margin-left: 0.32em;
+}
+.title-press {
+  margin-top: 6.5rem; /* sits in the dark ground band, clear of the horizon + shaft cable */
+  color: var(--faint); font-size: 0.72rem; letter-spacing: 0.3em; margin-left: 0.3em;
+  animation: press-pulse 3.2s ease-in-out infinite;
+}
+@keyframes press-pulse {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.9; }
+}
+
+/* ---- pause ---- */
+.pause-panel {
+  width: auto; min-width: 260px; text-align: center;
+  background: rgba(8, 8, 10, 0.88);
+}
+.pause-sub {
+  color: var(--dim); font-size: 0.78rem; letter-spacing: 0.2em;
+  margin: 1rem 0 1.6rem;
+}
+
+/* ---- expedition summary ---- */
+.summary-panel { width: min(560px, 92vw); }
+.summary-reason {
+  color: var(--dim); font-size: 0.8rem; letter-spacing: 0.1em;
+  font-style: italic; margin: 1rem 0 1.4rem;
+}
+.summary-haul { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 0.4em 0; }
+.summary-row {
+  display: flex; align-items: baseline; gap: 0.9em;
+  padding: 0.42em 0.2em; font-size: 0.85rem;
+}
+.summary-glyph { width: 1.4em; text-align: center; }
+.summary-name { flex: 1; letter-spacing: 0.12em; }
+.summary-qty { color: var(--dim); min-width: 4.5em; text-align: right; }
+.summary-val { color: var(--amber); min-width: 6.5em; text-align: right; }
+.summary-empty { color: var(--faint); font-size: 0.8rem; letter-spacing: 0.1em; padding: 0.8em 0.2em; }
+.summary-stats { display: flex; gap: 2.4rem; margin-top: 1.4rem; }
+.summary-stat .hud-label { min-width: 0; }
+.summary-stat-val { color: var(--warm); margin-top: 0.35em; letter-spacing: 0.08em; }
+
+/* ============================================================
+   v2 additions (appended; do not edit rules above this line).
+   Run HUD: XP bar, heat meter, combo v2, objectives, overdrive.
+   Level-up picker, camp material chips, trade, museum sets,
+   summary sparkline.
+   ============================================================ */
+
+/* ---- HUD v2 ---- */
+.heat-bar .bar-fill { transition: width 0.12s linear, background-color 0.3s linear; }
+
+.hud-xp {
+  position: absolute; bottom: 46px; left: 50%; transform: translateX(-50%);
+  width: min(620px, 72vw); text-align: center; pointer-events: none;
+}
+.xp-bar {
+  width: 100%; height: 4px;
+  border: 1px solid var(--line); background: rgba(0, 0, 0, 0.45);
+}
+.xp-fill { height: 100%; width: 0%; background: var(--warm); transition: width 0.12s linear; }
+.xp-level {
+  margin-top: 5px; font-size: 0.68rem; letter-spacing: 0.3em;
+  color: var(--dim); text-shadow: 0 0 10px rgba(0,0,0,0.8);
+}
+
+/* combo v2: count line + music-tier pips join the chip; the v2 HUD cluster
+   is taller (heat, pods), so nudge the chip down. */
+.hud-combo { top: 236px; }
+.combo-count { color: var(--dim); font-size: 0.64rem; letter-spacing: 0.22em; margin-top: 3px; }
+.combo-pips { margin-top: 4px; font-size: 0.6rem; letter-spacing: 0.45em; color: var(--faint); }
+.combo-pips .on { color: var(--warm); }
+
+.hud-od {
+  position: absolute; top: 316px; left: 24px;
+  display: flex; align-items: center; gap: 0.7em;
+}
+.od-key {
+  display: inline-block; width: 1.8em; height: 1.8em; line-height: 1.7em;
+  text-align: center; border: 1px solid var(--warm); color: var(--warm);
+  font-size: 0.85rem;
+  animation: od-pulse 1.1s ease-in-out infinite;
+}
+.od-label { color: var(--dim); font-size: 0.6rem; letter-spacing: 0.3em; }
+@keyframes od-pulse {
+  0%, 100% { opacity: 0.4; box-shadow: none; }
+  50% { opacity: 1; box-shadow: 0 0 12px rgba(232, 195, 85, 0.35); }
+}
+
+.hud-obj {
+  position: absolute; top: 20px; right: 24px;
+  text-align: right; font-size: 0.7rem; letter-spacing: 0.08em;
+  color: var(--dim); line-height: 2; max-width: 36vw;
+  text-shadow: 0 0 8px rgba(0,0,0,0.8);
+}
+.obj-line { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.obj-line.done { color: var(--faint); }
+.obj-prog { color: var(--faint); margin-left: 0.8em; }
+.obj-line.done .obj-prog { color: var(--warm); }
+
+/* ---- level-up picker ---- */
+.levelup-panel {
+  width: auto; max-width: 94vw; text-align: center;
+  background: rgba(7, 7, 10, 0.96);
+}
+.levelup-sub {
+  color: var(--dim); font-size: 0.68rem; letter-spacing: 0.4em;
+  margin-top: 0.8rem;
+}
+.card-row {
+  display: flex; gap: 14px; justify-content: center;
+  margin-top: 1.7rem; flex-wrap: wrap;
+}
+.cardtile {
+  width: 170px; min-height: 252px;
+  border: 1px solid var(--line); background: rgba(12, 12, 16, 0.92);
+  padding: 1.2em 0.9em 1em; cursor: pointer; position: relative;
+  display: flex; flex-direction: column; align-items: center; gap: 0.75em;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.cardtile:hover { border-color: var(--warm); transform: translateY(-3px); }
+.card-key {
+  position: absolute; top: 8px; left: 10px;
+  color: var(--faint); font-size: 0.62rem; letter-spacing: 0.1em;
+}
+.card-glyph {
+  font-size: 2.2rem; line-height: 1.3; margin-top: 0.8em;
+  color: var(--warm); text-shadow: 0 0 16px rgba(232, 195, 85, 0.18);
+}
+.card-name { font-size: 0.82rem; letter-spacing: 0.18em; }
+.card-desc {
+  color: var(--dim); font-size: 0.68rem; line-height: 1.6;
+  letter-spacing: 0.03em; flex: 1;
+}
+.card-stacks { color: var(--faint); font-size: 0.68rem; letter-spacing: 0.26em; }
+.card-stacks .next { color: var(--warm); }
+.cardtile.evolution { border-color: #6f5fa8; }
+.cardtile.evolution:hover { border-color: #b48fe8; }
+.cardtile.evolution .card-glyph { color: #b48fe8; text-shadow: 0 0 18px rgba(180, 143, 232, 0.3); }
+.evo-tag {
+  position: absolute; top: 8px; right: 10px;
+  color: #b48fe8; font-size: 0.54rem; letter-spacing: 0.32em;
+}
+
+/* ---- material / cost chips ---- */
+.chips { display: flex; flex-wrap: wrap; gap: 5px 14px; align-items: baseline; }
+.chip { font-size: 0.78rem; letter-spacing: 0.05em; white-space: nowrap; }
+.chip-glyph { margin-right: 0.4em; }
+.chip-qty { color: var(--dim); }
+.chip.have .chip-qty { color: var(--ink); }
+.chip.lack .chip-qty { color: #c05a45; }
+.panel-mats { flex-basis: 100%; margin-top: 0.7rem; min-height: 1.2em; }
+.panel-mats .empty { color: var(--faint); font-size: 0.7rem; letter-spacing: 0.2em; }
+.row-cost { margin-top: 0.55em; }
+.row-req { color: #8a6a4a; font-size: 0.66rem; letter-spacing: 0.16em; margin-top: 0.4em; }
+.row-reward { margin-top: 0.5em; }
+.reward-label { color: var(--faint); font-size: 0.64rem; letter-spacing: 0.2em; margin-right: 0.8em; }
+
+/* ---- descend ---- */
+.list-row.best { border-left: 2px solid var(--amber); padding-left: 0.9em; }
+.best-tag { color: var(--warm); font-size: 0.58rem; letter-spacing: 0.32em; margin-left: 1em; }
+
+/* ---- museum sets ---- */
+.set-rows { margin-top: 1.6rem; }
+.set-row {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: 0.5em 0.2em; font-size: 0.78rem;
+  border-bottom: 1px solid rgba(42, 40, 34, 0.4);
+}
+.set-row:last-child { border-bottom: none; }
+.set-name { letter-spacing: 0.16em; }
+.set-state { color: var(--faint); letter-spacing: 0.1em; }
+.set-row.complete .set-state { color: var(--warm); }
+
+/* ---- trade ---- */
+.trade-cols { display: flex; gap: 2.2rem; margin-top: 0.6rem; flex-wrap: wrap; }
+.trade-col { flex: 1; min-width: 200px; }
+.trade-col-title { color: var(--faint); font-size: 0.64rem; letter-spacing: 0.3em; margin-bottom: 0.7em; }
+.ore-pick { display: flex; flex-wrap: wrap; gap: 8px; }
+.ore-btn {
+  border: 1px solid var(--line); background: transparent;
+  padding: 0.35em 0.75em; font-size: 0.76rem; letter-spacing: 0.06em;
+  cursor: pointer; color: var(--ink);
+}
+.ore-btn:hover { border-color: var(--amber); color: var(--ink); }
+.ore-btn.sel { border-color: var(--warm); color: var(--warm); }
+.ore-btn:disabled { opacity: 0.35; cursor: default; }
+.trade-rate {
+  text-align: center; margin-top: 1.4rem;
+  color: var(--dim); font-size: 0.8rem; letter-spacing: 0.24em;
+}
+
+/* ---- run summary v2 ---- */
+.summary-spark-label { color: var(--faint); font-size: 0.6rem; letter-spacing: 0.3em; margin-top: 1.4rem; }
+.summary-spark {
+  margin-top: 0.4em; color: var(--amber); font-size: 0.9rem;
+  letter-spacing: 0; line-height: 1.1; white-space: nowrap; overflow: hidden;
+}
+.summary-stat-val.record { color: #ffd97a; text-shadow: 0 0 10px rgba(232, 195, 85, 0.3); }
+.summary-note { color: var(--faint); font-size: 0.7rem; letter-spacing: 0.14em; margin-top: 1.1rem; }
+
+/* ============================================================
+   Polish pass (appended; do not edit rules above this line).
+   HUD anchoring, XP-track legibility, title prompt exposure,
+   splash placement.
+   ============================================================ */
+
+/* The HUD reads as three corners + bottom bar: combo chip and overdrive
+   indicator anchor bottom-left, stacked above the XP bar baseline, instead
+   of floating in the empty mid-left darkness. */
+.hud-combo { top: auto; bottom: 112px; left: 24px; }
+.hud-od { top: auto; bottom: 56px; left: 24px; }
+
+/* The empty XP track stays readable at a glance: a faint gold bed instead of
+   a near-invisible hairline. The filling gold is untouched. */
+.xp-bar {
+  height: 5px;
+  background: rgba(200, 160, 90, 0.15);
+  border-color: #3a3426;
+}
+
+/* Title prompt: one more stop of exposure, and lifted into the sky gradient
+   above the near-black soil band. */
+.title-press {
+  color: var(--dim);
+  margin-top: 3.4rem;
+}
+
+/* Stratum splash sits clear of the level-up panel's top edge. */
+.hud-splash { top: 16vh; }
+
+/* ---- walkable camp ------------------------------------------------------- */
+/* Interaction prompt while walking the settlement: "[E] FORGE". */
+.camp-prompt {
+  position: fixed; left: 50%; bottom: 26vh; transform: translateX(-50%);
+  z-index: 12; pointer-events: none;
+  letter-spacing: 0.14em; font-size: 0.85rem; color: var(--ink);
+  transition: opacity 0.25s ease;
+}
+.camp-prompt.empty { opacity: 0; }
+.camp-prompt .prompt-key {
+  color: var(--warm); border: 1px solid var(--line);
+  padding: 0.1em 0.45em; margin-right: 0.5em;
+}
+.camp-prompt .prompt-label { color: var(--dim); }
+
+/* One-time walk controls hint, low and quiet. */
+.camp-hint {
+  position: fixed; left: 50%; bottom: 7vh; transform: translateX(-50%);
+  z-index: 12; pointer-events: none;
+  font-size: 0.72rem; letter-spacing: 0.12em; color: var(--faint);
+  transition: opacity 2.5s ease;
+}
+.camp-hint.faded { opacity: 0; }
+
+/* The building you walked up to, spotlit in the BUILD tab. */
+.list-row.highlight {
+  border-color: var(--amber);
+  background: rgba(201, 143, 74, 0.07);
+}
+
+/* ---- camp panel: fixed height so switching tabs never shifts the frame ---- */
+.camp-panel {
+  height: min(76vh, 680px);
+  display: flex;
+  flex-direction: column;
+  overflow-y: hidden;            /* the tab body scrolls, not the panel */
+}
+.camp-panel .tab-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--faint) transparent;
+  padding-right: 0.4rem;
+}
+
+/* ---- cargo contents chips (interactive) ---- */
+.hud-cargo-list {
+  pointer-events: auto;
+  display: flex; flex-wrap: wrap; gap: 4px;
+  max-width: 240px;
+  margin-top: 4px;
+}
+.cargo-chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  border: 1px solid var(--line); background: rgba(8, 8, 10, 0.55);
+  padding: 1px 6px; font-size: 0.72rem; letter-spacing: 0.05em;
+  cursor: pointer;
+}
+.cargo-chip:hover { border-color: var(--amber); }
+.cargo-chip .chip-qty { color: var(--dim); }
+
+/* ---- ability chips: unlocked actives with key + cooldown, bottom right ---- */
+.hud-abilities {
+  position: absolute; right: 24px; bottom: 56px;
+  display: flex; flex-direction: column; gap: 6px; align-items: flex-end;
+}
+.abil-chip {
+  position: relative; overflow: hidden;
+  display: inline-flex; align-items: center; gap: 8px;
+  border: 1px solid var(--line); background: rgba(8, 8, 10, 0.55);
+  padding: 3px 9px; font-size: 0.72rem; letter-spacing: 0.1em;
+  color: var(--faint);
+}
+.abil-chip.ready { color: var(--dim); }
+.abil-chip.ready .abil-key { color: var(--warm); border-color: var(--faint); }
+.abil-chip .abil-key {
+  color: var(--faint); border: 1px solid var(--line);
+  padding: 0 5px; font-size: 0.68rem;
+}
+.abil-chip .abil-cd {
+  position: absolute; left: 0; bottom: 0; height: 2px;
+  background: var(--amber); opacity: 0.7;
+}
+.row-desc.heat-warn-line { color: #c05a45; }
+.abil-chip.pulse { animation: odpulse 1.6s ease-in-out infinite; border-color: var(--amber); }
+@keyframes odpulse {
+  0%, 100% { box-shadow: 0 0 0 rgba(232, 195, 85, 0); }
+  50% { box-shadow: 0 0 10px rgba(232, 195, 85, 0.35); }
+}

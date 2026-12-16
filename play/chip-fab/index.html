@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chip Fab — Pixel Silicon Empire</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect x='3' y='3' width='10' height='10' fill='%235ac8e8'/><rect x='5' y='5' width='6' height='6' fill='%2314151f'/></svg>">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div id="hud-top">
+  <div class="hud-chip" id="hud-power" title="Power: supply / demand">
+    <span class="hud-label">PWR</span>
+    <div id="power-bar"><div id="power-fill"></div></div>
+    <span id="power-text">0 / 0</span>
+  </div>
+  <div class="hud-chip" id="hud-compute" title="Compute — earned by data centers, spent on research and upgrades">
+    <span class="hud-label">CPU</span>
+    <span id="compute-text">0</span>
+    <span id="compute-rate"></span>
+  </div>
+  <div class="hud-chip hud-buttons">
+    <button data-panel="build" title="Build menu (B)">Build</button>
+    <button data-panel="research" title="Research (T)">Research</button>
+    <button data-panel="inventory" title="Inventory (I)">Items</button>
+    <button data-panel="stats" title="Production stats (P)">Stats</button>
+    <button data-panel="map" title="Map (M)">Map</button>
+    <button data-panel="help" title="Help (H)">?</button>
+  </div>
+</div>
+
+<div id="hint-bar"></div>
+<div id="toasts"></div>
+<div id="hotbar"></div>
+
+<div id="panel-build" class="panel hidden"><div class="panel-title">Build <span class="kbd">B</span></div><div class="panel-body"></div></div>
+<div id="panel-research" class="panel hidden"><div class="panel-title">Research <span class="kbd">T</span></div><div class="panel-body"></div></div>
+<div id="panel-inventory" class="panel hidden"><div class="panel-title">Inventory <span class="kbd">I</span></div><div class="panel-body"></div></div>
+<div id="panel-stats" class="panel hidden"><div class="panel-title">Production <span class="kbd">P</span></div><div class="panel-body"></div></div>
+<div id="panel-entity" class="panel hidden"><div class="panel-title">Machine</div><div class="panel-body"></div></div>
+<div id="panel-help" class="panel hidden"><div class="panel-title">Chip Fab <span class="kbd">H</span></div><div class="panel-body"></div></div>
+<div id="panel-map" class="panel hidden"><div class="panel-title">Map <span class="kbd">M</span></div><div class="panel-body"><canvas id="minimap" width="256" height="256"></canvas></div></div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

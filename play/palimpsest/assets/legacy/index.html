@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142629">
+  <meta name="description" content="Build tomorrow beneath the world of 1990. A pixel-art research arcology simulation.">
+  <title>Palimpsest · The future has a foundation</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <button class="brand" data-action="intro" aria-label="Palimpsest game menu"><span class="brand-mark">P<span>＋</span></span><span>PALIMPSEST<small>RESEARCH INSTITUTE</small></span></button>
+      <div class="resources" aria-label="Campus resources">
+        <button class="resource" data-action="tab" data-tab="institute"><span class="resource-label">CAPITAL <span class="resource-symbol">$</span></span><strong id="capital">$98,000</strong><small id="cash-flow">+$223 / day</small></button>
+        <button class="resource" data-action="tab" data-tab="people"><span class="resource-label">RESIDENTS <span class="resource-symbol">♙</span></span><strong id="population">14 <i>/ 18</i></strong><small id="morale">82% wellbeing</small></button>
+        <button class="resource" data-action="utility" data-utility="power"><span class="resource-label">POWER <span class="resource-symbol">ϟ</span></span><strong id="power">31 <i>/ 55 MW</i></strong><small id="cooling">Cooling nominal</small></button>
+        <button class="resource prestige-resource" data-action="tab" data-tab="institute"><span class="resource-label">PRESTIGE <span class="resource-symbol">✧</span></span><strong id="prestige">12</strong><small id="reputation">An unknown institute</small></button>
+      </div>
+      <div class="calendar"><span class="date-eyebrow"><span class="status-dot"></span> ALTERNATE TIMELINE</span><strong id="date">01 JAN 1990</strong><span id="timeline">36 years of foreknowledge</span></div>
+    </header>
+    <div class="workspace">
+      <nav class="rail" aria-label="Institute navigation">
+        <div class="rail-primary">
+          <button class="nav-button active" data-action="tab" data-tab="overview" title="Overview (O)" aria-label="Overview"><span data-icon="overview"></span><small>Observe</small></button>
+          <button class="nav-button" data-action="tab" data-tab="build" title="Construction (B)" aria-label="Construction"><span data-icon="build"></span><small>Build</small></button>
+          <button class="nav-button" data-action="tab" data-tab="research" title="Research (R)" aria-label="Research"><span data-icon="research"></span><small>Research</small><span class="nav-badge" id="research-badge" hidden></span></button>
+          <button class="nav-button" data-action="tab" data-tab="people" title="Residents (C)" aria-label="Residents"><span data-icon="people"></span><small>People</small></button>
+          <button class="nav-button" data-action="tab" data-tab="institute" title="Institute policies (I)" aria-label="Institute policies"><span data-icon="institute"></span><small>Institute</small></button>
+          <button class="nav-button" data-action="tab" data-tab="journal" title="Activity journal (J)" aria-label="Activity journal"><span data-icon="journal"></span><small>Journal</small><span class="nav-badge" id="event-badge" hidden></span></button>
+        </div>
+        <div class="rail-secondary">
+          <button class="nav-button" data-action="save" title="Save (Ctrl+S)" aria-label="Save game"><span data-icon="save"></span></button>
+          <button class="nav-button" data-action="help" title="Field guide (?)" aria-label="Field guide"><span data-icon="help"></span></button>
+          <button class="nav-button" data-action="settings" title="Settings and saves" aria-label="Settings"><span data-icon="settings"></span></button>
+        </div>
+      </nav>
+      <main class="world" id="world">
+        <canvas id="facility" aria-label="Interactive isometric research facility. Select a room to inspect it. Use the construction panel to place rooms and E to excavate." tabindex="0"></canvas>
+        <div class="world-heading"><div class="eyebrow">NORTH RIDGE CAMPUS <span>/</span> SECTOR 01</div><h1 id="floor-title">The foundation<span>48 m below the surface</span></h1></div>
+        <div class="view-tools" aria-label="View controls"><button data-action="labels" title="Toggle room labels (L)" aria-label="Toggle room labels" class="small-icon active" data-icon="labels"></button><button data-action="section" title="View campus section" aria-label="View campus section" class="small-icon" data-icon="layers"></button><button data-action="home" title="Center camera (H)" aria-label="Center camera" class="small-icon" data-icon="center"></button></div>
+        <div class="floor-selector" id="floors" aria-label="Campus levels"></div>
+        <div class="world-callout" id="world-callout"><span class="status-dot"></span><span>KNOWLEDGE HAS ARRIVED. THE FUTURE IS UNDER CONSTRUCTION.</span></div>
+        <div class="tool-hint" id="tool-hint" hidden></div>
+        <div class="zoom-control"><button data-action="zoom-out" aria-label="Zoom out">−</button><span id="zoom-label">100%</span><button data-action="zoom-in" aria-label="Zoom in">+</button></div>
+        <div class="viewport-footer"><span id="map-coordinate">30 × 26 · SURVEY GRID</span><span>DRAG TO PAN <b>·</b> SCROLL TO ZOOM</span></div>
+      </main>
+      <aside class="side-panel" aria-label="Management panel"><div id="panel"></div></aside>
+    </div>
+    <footer class="bottom-bar"><div class="operation-status"><span class="status-dot" id="operation-dot"></span><span id="operation-text">All systems operational</span></div><div class="time-controls" aria-label="Simulation speed"><button data-action="speed" data-speed="0" aria-label="Pause simulation" title="Pause (Space)">Ⅱ</button><button data-action="speed" data-speed="1" aria-label="Normal speed" class="active">1×</button><button data-action="speed" data-speed="3" aria-label="Fast speed">3×</button><button data-action="speed" data-speed="10" aria-label="Very fast speed">10×</button></div><span class="save-status" id="save-status">LOCAL SIMULATION · AUTOSAVE ON</span></footer>
+  </div>
+  <div id="toasts" aria-live="polite" aria-atomic="false"></div>
+  <dialog id="modal"><div id="modal-content"></div></dialog>
+  <input id="import-file" type="file" accept=".json,application/json" hidden>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
+

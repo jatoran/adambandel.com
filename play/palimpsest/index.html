@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#16282b">
+  <meta name="description" content="Start in 1990 with nothing but future intelligence. Build industries, reinvent education, and grow self-contained research cities.">
+  <title>Palimpsest · Build a different civilization</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/v2/style.css">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <button class="brand" data-action="intro" aria-label="Palimpsest menu"><span class="brand-mark">P<span>+</span></span><span>PALIMPSEST<small>A DIFFERENT CIVILIZATION</small></span></button>
+      <div class="resource-group">
+        <button class="resource" data-action="tab" data-tab="enterprise"><span>LIQUID CAPITAL</span><strong id="capital">$0</strong><small id="balance">$0 / month</small></button>
+        <button class="resource" data-action="tab" data-tab="campuses"><span>RESIDENT POPULATION</span><strong id="population">0</strong><small id="people-sub">0 campuses · 1 founding team</small></button>
+        <button class="resource learning-resource" data-action="tab" data-tab="education"><span>PEOPLE LEARNING</span><strong id="learning">0</strong><small>Across your institutions</small></button>
+        <button class="resource influence-resource" data-action="tab" data-tab="world"><span>GLOBAL INFLUENCE</span><strong id="influence">0<i>/100</i></strong><small id="foreknowledge">98% forecast confidence</small></button>
+      </div>
+      <div class="date-block"><span class="live-dot"></span><span>ALTERNATE TIMELINE</span><strong id="date">01 JAN 1990</strong><small id="stage">A SECOND BEGINNING</small></div>
+    </header>
+    <div class="workspace">
+      <nav class="rail" aria-label="Management navigation">
+        <div class="nav-main">
+          <button class="nav active" data-action="tab" data-tab="overview" aria-label="Overview"><span data-icon="overview"></span><small>Overview</small></button>
+          <button class="nav" data-action="tab" data-tab="enterprise" aria-label="Enterprises"><span data-icon="enterprise"></span><small>Enterprise</small></button>
+          <button class="nav" data-action="tab" data-tab="build" aria-label="Construction"><span data-icon="build"></span><small>Build</small></button>
+          <button class="nav" data-action="tab" data-tab="campuses" aria-label="Campus network"><span data-icon="campuses"></span><small>Network</small></button>
+          <button class="nav" data-action="tab" data-tab="education" aria-label="Education and civic life"><span data-icon="education"></span><small>Institution</small></button>
+          <button class="nav" data-action="tab" data-tab="research" aria-label="Research"><span data-icon="research"></span><small>Research</small><span id="research-badge" class="badge" hidden></span></button>
+          <button class="nav" data-action="tab" data-tab="world" aria-label="World economy"><span data-icon="world"></span><small>World</small></button>
+          <button class="nav" data-action="tab" data-tab="directors" aria-label="Directors and objectives"><span data-icon="directors"></span><small>Directors</small></button>
+        </div>
+        <div class="nav-bottom"><button class="nav" data-action="tab" data-tab="journal" aria-label="Journal"><span data-icon="journal"></span></button><button class="nav" data-action="save" aria-label="Save game"><span data-icon="save"></span></button><button class="nav" data-action="help" aria-label="Field guide"><span data-icon="help"></span></button><button class="nav" data-action="settings" aria-label="Settings"><span data-icon="settings"></span></button></div>
+      </nav>
+      <main class="world-viewport">
+        <canvas id="world-canvas" tabindex="0" aria-label="Interactive isometric game map. Use the Build panel to select a room or district, then click a parcel. Drag to pan and scroll to zoom."></canvas>
+        <div class="view-heading"><div class="eyebrow">INSTITUTIONAL ATLAS <span>/</span> <span id="view-context">1990 ONWARD</span></div><h1 id="view-title">A borrowed desk</h1><p id="view-subtitle">FOUNDING WORKSPACE · INDIVIDUAL ROOMS</p></div>
+        <div class="view-switcher" aria-label="Management scale"><button data-action="view" data-view="studio" class="active">Workspace</button><button data-action="view" data-view="campus" disabled>Districts</button><button data-action="view" data-view="section" disabled>Arcology</button><button data-action="view" data-view="world">World</button></div>
+        <select id="campus-select" class="campus-selector" data-action="campus-select" aria-label="Active campus"><option value="studio">Founding workspace</option></select>
+        <div id="deck-list" class="deck-list" aria-label="Structural decks"></div>
+        <div id="placement-hint" class="placement-hint" hidden></div>
+        <div class="map-tools"><button data-action="home" data-icon="center" aria-label="Center camera"></button><button data-action="zoom-out" aria-label="Zoom out">−</button><span id="zoom-label">100%</span><button data-action="zoom-in" aria-label="Zoom in">+</button></div>
+        <div class="vision-caption"><span class="live-dot"></span><span id="vision-caption">FROM A BORROWED DESK TO CITIES OF YOUR OWN.</span></div>
+      </main>
+      <aside class="management" aria-label="Management panel"><div id="panel"></div></aside>
+    </div>
+    <footer class="timeline-bar"><div class="clock"><strong id="year">1990</strong><span id="era-label">The desktop decade</span></div><div class="timeline-track"><div class="timeline-years"><span>1990</span><span>2000</span><span>2010</span><span>2026</span><span>2036+</span></div><div class="timeline-line"><span id="timeline-fill"></span></div></div><div class="time-controls" aria-label="Simulation speed"><button data-action="speed" data-speed="0" aria-label="Pause simulation">Ⅱ</button><button class="active" data-action="speed" data-speed="1" aria-label="Normal speed">1×</button><button data-action="speed" data-speed="12" aria-label="Fast speed">12×</button><button data-action="speed" data-speed="60" aria-label="Very fast speed">60×</button></div></footer>
+    <div class="status-bar"><span id="status">Choose your first commission.</span><span id="save-status">LOCAL SIMULATION · AUTOSAVE ON</span><button data-action="settings" aria-label="Settings and saves">Settings & saves</button></div>
+  </div>
+  <div id="toasts" aria-live="polite"></div>
+  <dialog id="modal"><div id="modal-content"></div></dialog>
+  <input type="file" id="import-file" accept=".json,application/json" hidden>
+  <script type="module" src="src/v2/main.js"></script>
+</body>
+</html>
