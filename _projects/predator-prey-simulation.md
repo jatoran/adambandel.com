@@ -4,7 +4,6 @@ summary: A simulation of predators and prey whose behavior comes from small neur
 started: 2025-05-19
 updated: 2025-05-21
 type: game
-github: https://github.com/jatoran/predprey-neuralnet
 stack:
   - Python
   - PyGame

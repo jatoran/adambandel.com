@@ -4,7 +4,6 @@ summary: A space strategy simulation that plays itself, with AI factions coloniz
 started: 2025-05-19
 updated: 2026-01-05
 type: game
-github: https://github.com/jatoran/galaxy-sim
 stack:
   - Python
   - Pygame
