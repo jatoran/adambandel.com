@@ -83,7 +83,7 @@ The orchestrator drops what the faction can't afford, resolves conflicts between
 
 - Coordinating the modules. At first they proposed conflicting actions, for example the economic AI building farms while the military AI needed ships. The fix was a priority queue in the orchestrator with resource reservation, so higher-priority actions claim resources first.
 - Combat balance. Early combat was deterministic and boring. I added synergy (scouts raise destroyer damage), force-ratio multipliers (a much larger force deals bonus damage) and siege-style attrition over several rounds, so battles don't all go the same way.
-- Performance. Checking the distance between every fleet and every system is O(n²), and it stuttered with 40+ systems. Sector-based spatial indexing in `SpatialManager` made proximity lookups O(1).
+- Performance. Checking the distance between every fleet and every system is O(n²), and it stuttered as the galaxy grew. Sector-based spatial indexing in `SpatialManager` made proximity lookups O(1).
 - Telling factions apart. Ten factions needed more than ten colors. Each one has personality traits (aggressiveness from 0 to 1.0, defensiveness, expansion_desire), economic modifiers (extraction multiplier, population growth) and preferred research paths, and those change how it behaves.
 
 ## Outcomes

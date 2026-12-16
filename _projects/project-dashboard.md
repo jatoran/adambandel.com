@@ -67,7 +67,7 @@ The launchers and their keys are set in a JSON config.
 
 ### Challenges
 
-- Hotkey response. Creating the Tkinter window on each press was too slow (about 500 ms). The window is now created once, off-screen, and shown and hidden instead of created and destroyed, which gets it from keypress to visible in under 50 ms.
+- Hotkey response. Creating the Tkinter window on each press was too slow. The window is now created once, off-screen, and shown and hidden instead of created and destroyed.
 - Focus. Windows works hard to stop apps from taking focus, and focusing the palette reliably took `AttachThreadInput` and `SetForegroundWindow` through ctypes.
 - Scan timeouts. Large monorepos with deep node_modules trees made the scanner hang. Scans now run in a ThreadPoolExecutor with a 10-second timeout, and only descend into known subdirectories.
 

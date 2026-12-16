@@ -84,7 +84,6 @@ The goal was a way to pull in perspectives from anywhere (quantum physics, indig
 Every pair of chosen lenses is at least the minimum separation apart, and a pairwise similarity heatmap shows how much any two of them overlap.
 
 The taxonomy is embedded once and cached to disk, and composite lenses are averaged from cached vectors instead of being embedded, so after that first pass a new problem needs one embedding call.
-The cache cuts API cost by more than 95%.
 
 The drawback is that working from lenses that far apart makes the model less focused.
 But when I want it to think outside the box or take several approaches to something, I've found it a great tool for brainstorming and coming up with new ideas.

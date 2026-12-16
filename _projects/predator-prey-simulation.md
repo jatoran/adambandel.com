@@ -75,7 +75,6 @@ Prey populations develop faster movement genes when predator pressure is high.
 Predators evolve better perception when prey get harder to catch.
 The networks are small, 4-5 inputs and 5 outputs, and evolution alone still gets them to survival strategies that work.
 
-It holds 60 FPS with more than 300 active entities.
 Entity classes use `__slots__` to save memory.
 Simulation, rendering and AI are separate modules, and there are more than 30 test modules.
 
