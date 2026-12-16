@@ -27,14 +27,7 @@ Everything that happens comes from the factions' own decisions, so it is closer 
 
 ## Screenshots
 
-<!-- SCREENSHOT: Galaxy overview showing spiral arm distribution with multiple colored faction territories, fleet icons in transit, and the sidebar UI panel -->
-![Galaxy Overview](/images/projects/galaxy-sim/screenshot-1.png)
-
-<!-- SCREENSHOT: Close-up of a contested border region showing fleet combat, system ownership changes, and defense structure icons -->
-![Combat and Expansion](/images/projects/galaxy-sim/screenshot-2.png)
-
-<!-- SCREENSHOT: Late-game state showing dominant faction expansion with eliminated factions and remaining contested territories -->
-![Late-Game Dominance](/images/projects/galaxy-sim/screenshot-3.png)
+![Star systems and fleets in their factions' colors, with the ten factions ranked by strength on the right](/images/projects/galaxy-sim/galaxy.png)
 
 ## Problem
 

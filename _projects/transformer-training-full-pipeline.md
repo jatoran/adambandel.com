@@ -41,17 +41,6 @@ It's a learning project.
 The model isn't meant for production; the point is to work through each stage of building one, from data curation to alignment, on modest hardware.
 The target persona is what the project calls a "Clinical Assistant": direct, precise and truthful, with a special `[REFUSE]` token for saying it doesn't know instead of making something up.
 
-## Screenshots
-
-<!-- SCREENSHOT: Streamlit curation dashboard showing the pipeline funnel view with filter rates per stage -->
-![Pipeline Funnel Dashboard](/images/projects/llm-curation-pipeline/screenshot-1.png)
-
-<!-- SCREENSHOT: DuckDB manifest query showing document metadata with quality signals and validity flags -->
-![Manifest Database Query](/images/projects/llm-curation-pipeline/screenshot-2.png)
-
-<!-- SCREENSHOT: Sample of final MDS shard inspection showing tokenized ChatML-formatted training data -->
-![MDS Shard Inspector](/images/projects/llm-curation-pipeline/screenshot-3.png)
-
 ## Problem
 
 Raw volume isn't enough to train a good language model.

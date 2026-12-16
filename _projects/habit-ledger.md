@@ -37,20 +37,6 @@ There are five tracker types: quantity, counter, event, note and choice.
 Entries can be tagged, each tracker can have its own customizable home screen widget, and reminders run on a schedule.
 Data exports to JSON, and an incremental backup mirrors it to NDJSON.
 
-## Screenshots
-
-<!-- SCREENSHOT: Main tracker list showing multiple habit trackers with different types (counter showing calories, quantity showing weight, event showing checkmarks) -->
-![Main tracker list](/images/projects/habit-ledger/screenshot-1.png)
-
-<!-- SCREENSHOT: Quick entry bottom sheet for logging a quantity entry with value input, note field, and tag selection chips -->
-![Quick entry interface](/images/projects/habit-ledger/screenshot-2.png)
-
-<!-- SCREENSHOT: Home screen widget showing a counter tracker with split-tap controls for adding/subtracting values -->
-![Home screen widget](/images/projects/habit-ledger/screenshot-3.png)
-
-<!-- SCREENSHOT: Tracker history view showing logged entries over time with timestamps, values, and tags -->
-![Entry history](/images/projects/habit-ledger/screenshot-4.png)
-
 ## Problem
 
 I've been part of the quantified self movement for over a decade, and I love tracking information about myself.

@@ -46,17 +46,6 @@ On 8 November 2026 the pipeline had 271 Dagster assets, 159 ClickHouse tables an
 The code is private.
 This page describes it; there is no repository to link.
 
-## Screenshots
-
-<!-- SCREENSHOT: Dagster UI showing the asset graph with Bronze/Silver/Gold tier groups and their dependency relationships -->
-![Asset Graph](/images/projects/augur-engine/screenshot-1.png)
-
-<!-- SCREENSHOT: Frontend dashboard Market Overview page showing market pulse indicators (S&P 500, VIX, Treasury yields) and sector performance -->
-![Market Dashboard](/images/projects/augur-engine/screenshot-2.png)
-
-<!-- SCREENSHOT: Query Explorer interface with a sample SQL query and results table -->
-![Query Explorer](/images/projects/augur-engine/screenshot-3.png)
-
 ## Problem
 
 Building a quantitative trading strategy takes a wide range of financial data that can be trusted.

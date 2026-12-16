@@ -43,17 +43,6 @@ Gemini now listens to every finished song and has the final say on genre, instru
 DeepSeek V4 Pro, which replaced Gemini as the writer, builds the prompt from Gemini's read plus the measured tempo, key and section timings.
 Both calls go through my [Generative Gateway](/projects/generative-gateway/).
 
-## Screenshots
-
-<!-- SCREENSHOT: Main dashboard showing real-time analysis with BPM/Key/Chord metrics, frequency balance bars, and AST predictions while music is playing -->
-![Real-time Analysis Dashboard](/images/projects/music-analyzer/screenshot-1.png)
-
-<!-- SCREENSHOT: Export modal showing generated Suno v5 prompts with Style Prompt, Lyrics Prompt sections, and Gemini audio analysis results -->
-![AI Prompt Export Modal](/images/projects/music-analyzer/screenshot-2.png)
-
-<!-- SCREENSHOT: Charts view showing temporal BPM, key detection, and pitch tracking graphs with 60-second history -->
-![Temporal Analysis Charts](/images/projects/music-analyzer/screenshot-3.png)
-
 ## Problem
 
 A good prompt for an AI music generator has to describe a song's genre, instruments, tempo, key, production style and emotional arc.

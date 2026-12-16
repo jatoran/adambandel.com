@@ -1,8 +1,9 @@
 ---
 title: Project Dashboard
-summary: A Windows project launcher where a global hotkey brings up a search box and one keypress opens the project in VS Code, a terminal or Claude Code
+summary: A Windows project launcher where a global hotkey brings up a search box and one shortcut opens the project in VS Code, a terminal or Claude Code
 started: 2025-11-29
-updated: 2026-01-31
+updated: 2026-11-16
+github: https://github.com/jatoran/project-dashboard
 type: desktop
 stack:
   - Python
@@ -16,8 +17,8 @@ tags:
   - developer-tools
   - automation
   - desktop
-loc: 3500
-files: 26
+loc: 4840
+files: 37
 architecture:
   auth: none
   database: none
@@ -38,14 +39,7 @@ It runs in the system tray.
 
 ## Screenshots
 
-<!-- SCREENSHOT: Command palette overlay showing project search results with fuzzy matching, keyboard hints at bottom -->
-![Command Palette](/images/projects/project-dashboard/screenshot-1.png)
-
-<!-- SCREENSHOT: Web dashboard grid view with project cards showing status indicators, drag handles, and quick-launch buttons -->
-![Web Dashboard](/images/projects/project-dashboard/screenshot-2.png)
-
-<!-- SCREENSHOT: Project detail modal showing detected docs, custom links, and port configuration options -->
-![Project Details](/images/projects/project-dashboard/screenshot-3.png)
+![The web dashboard with example projects, each card showing its path, its launch buttons and a dot that is green when the project's site is running](/images/projects/project-dashboard/dashboard.png)
 
 ## Problem
 
@@ -54,7 +48,7 @@ Across many projects, that adds up.
 
 ## Approach
 
-A global hotkey opens a search box over the project list, and each launcher has its own key: Enter opens VS Code, Ctrl+Enter a terminal, Ctrl+C Claude Code.
+A global hotkey opens a search box over the project list, and each launcher has its own key: Alt+C opens VS Code, Alt+T a terminal, Ctrl+C Claude Code.
 The launchers and their keys are set in a JSON config.
 
 ### Stack
@@ -73,7 +67,7 @@ The launchers and their keys are set in a JSON config.
 
 ## Outcomes
 
-The palette opens a project in under 100 ms from any application.
+The palette opens over any application, and it starts VS Code or a terminal directly, without going through the web server.
 Scanning picks up each project's framework (React, Next.js, FastAPI and others) and its documentation files.
 The drag-and-drop order of projects is kept between sessions.
 
@@ -101,12 +95,12 @@ def _launch_project(self, project: Dict, launch_type: str):
     threading.Thread(target=do_launch, daemon=True).start()
 ```
 
-Scanning has a timeout and a cap on directory entries so it can't hang:
+Scanning has a timeout and a cap on directory entries:
 
 ```python
 SCAN_TIMEOUT = 10  # seconds
 MAX_DIR_ENTRIES = 200
-KNOWN_SUBDIRS = ['frontend', 'client', 'backend', 'server', 'src', 'docs']
+KNOWN_SUBDIRS = ['frontend', 'client', 'web', 'ui', 'app', 'backend', 'server', 'api', 'src', 'docs']
 
 def scan(self, path_str: str) -> Project:
     with ThreadPoolExecutor(max_workers=1) as executor:
@@ -122,8 +116,8 @@ Launchers are either built-in commands or any CLI tool defined in the config:
 ```json
 {
   "launchers": [
-    {"id": "vscode", "command": "__vscode__", "hotkey": "enter", "builtin": true},
-    {"id": "terminal", "command": "__terminal__", "hotkey": "ctrl+enter", "builtin": true},
+    {"id": "vscode", "command": "__vscode__", "hotkey": "alt+c", "builtin": true},
+    {"id": "terminal", "command": "__terminal__", "hotkey": "alt+t", "builtin": true},
     {"id": "claude", "command": "claude", "hotkey": "ctrl+c", "builtin": false}
   ]
 }

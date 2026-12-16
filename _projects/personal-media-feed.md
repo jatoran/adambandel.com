@@ -47,17 +47,6 @@ Collections are checked for new entries on a schedule, weekly by default, unless
 A New Releases page lists the newest entries across all collections, and each one can be added to the library, marked as consumed or ignored.
 A chat panel answers questions using the saved items, and a graph view links items by embedding similarity and shared tags.
 
-## Screenshots
-
-<!-- SCREENSHOT: Main feed view showing media cards with thumbnails, AI-generated summaries, and facet filters in the left sidebar -->
-![Feed View](/images/projects/personal-media-feed/screenshot-1.png)
-
-<!-- SCREENSHOT: Collection detail page showing a YouTube channel or podcast with episode entries and consumption tracking -->
-![Collection Detail](/images/projects/personal-media-feed/screenshot-2.png)
-
-<!-- SCREENSHOT: Bulk import interface with preview mode showing URL resolution and metadata matching -->
-![Bulk Import](/images/projects/personal-media-feed/screenshot-3.png)
-
 ## Problem
 
 Media is spread across YouTube, Spotify, Goodreads, Steam, Crunchyroll and dozens of other platforms, each with its own interface, recommendations and tracking.

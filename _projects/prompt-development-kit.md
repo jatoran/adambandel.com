@@ -35,17 +35,6 @@ Each prompt is a node on a canvas, and you connect nodes into sequences, use var
 I never released it, and I stopped using it.
 The code context part outlived it as its own app, [Code Context Builder](/projects/code-context-builder/).
 
-## Screenshots
-
-<!-- SCREENSHOT: Main flow canvas showing connected nodes with prompt content, the sidebar folder tree visible on the left, and the variables panel on the right -->
-![Flow Canvas](/images/projects/prompt-development-kit/screenshot-1.png)
-
-<!-- SCREENSHOT: Node editor modal open with content area, system message field, and variable insertion dropdown visible -->
-![Node Editor](/images/projects/prompt-development-kit/screenshot-2.png)
-
-<!-- SCREENSHOT: Code Context Builder panel showing file tree with checkboxes, pattern filters, and aggregated output preview -->
-![Code Context Builder](/images/projects/prompt-development-kit/screenshot-3.png)
-
 ## Problem
 
 Working with LLM prompts means keeping several variations and versions of a prompt, reusing the same patterns across prompts, and pasting code and documentation into them.

@@ -32,17 +32,6 @@ Other apps can share to it as well, so a link, a photo or any other file goes st
 
 It signs in with Google and sends through the Gmail API, attachments included, to your own address, so the inbox is where the notes end up.
 
-## Screenshots
-
-<!-- SCREENSHOT: Main screen showing the notes list with toolbar and floating action button -->
-![Notes List](/images/projects/instanote/screenshot-1.png)
-
-<!-- SCREENSHOT: Note entry dialog showing the text input and action buttons (discard, share, attach, email) -->
-![Note Entry](/images/projects/instanote/screenshot-2.png)
-
-<!-- SCREENSHOT: Home screen widget placed on the Android launcher -->
-![Home Screen Widget](/images/projects/instanote/screenshot-3.png)
-
 ## Problem
 
 A normal notes app takes several steps before you can type: unlock the phone, find the app, wait for it to load, tap new note.

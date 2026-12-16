@@ -41,17 +41,6 @@ Since July 2026 it runs in Docker on my home server, reachable only on my own ne
 A separate Browse tab is a read-only explorer for an existing media library on the same server.
 It shares the interface but none of the gallery's data.
 
-## Screenshots
-
-<!-- SCREENSHOT: Main catalog view showing a grid of media thumbnails from mixed sources (4chan, Reddit, Booru) with the sidebar showing available sources -->
-![Catalog View](/images/projects/media-feed-gallery/screenshot-1.png)
-
-<!-- SCREENSHOT: Lightbox/fullscreen viewer showing a single image with navigation controls and post metadata visible -->
-![Lightbox Viewer](/images/projects/media-feed-gallery/screenshot-2.png)
-
-<!-- SCREENSHOT: Overview/status page showing sync queue state, cache statistics, and system health metrics -->
-![Overview Dashboard](/images/projects/media-feed-gallery/screenshot-3.png)
-
 ## Problem
 
 Browsing media across 4chan, Reddit and various booru sites means switching between tabs and interfaces and losing track of things.

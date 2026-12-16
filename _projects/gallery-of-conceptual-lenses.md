@@ -39,17 +39,6 @@ The chosen lenses go into a prompt template, so a model can work the problem fro
 The lenses come from a taxonomy of more than 1,000 concepts in 12 categories, among them disciplines, epistemic schools, rhetorical styles, value frameworks, formal structures, cognitive bias probes, time horizons and scales.
 A greedy MaxMin selection then picks lenses that clear a relevance threshold and sit as far as possible from the ones already chosen.
 
-## Screenshots
-
-<!-- SCREENSHOT: Streamlit UI showing the main "Lens Discovery" tab with a problem statement entered and the diversity-relevance parameter sliders visible -->
-![Lens Discovery Interface](/images/projects/gallery-of-conceptual-lenses/screenshot-1.png)
-
-<!-- SCREENSHOT: UMAP 2D visualization showing the problem (pink), selected lenses (green), and candidate pool (blue/gray) with clear separation between chosen lenses -->
-![UMAP Diversity Visualization](/images/projects/gallery-of-conceptual-lenses/screenshot-2.png)
-
-<!-- SCREENSHOT: Pairwise similarity heatmap of the final selected lenses demonstrating low inter-lens correlation -->
-![Lens Diversity Heatmap](/images/projects/gallery-of-conceptual-lenses/screenshot-3.png)
-
 ## Problem
 
 One day I spent a long time researching prompt engineering and current work on latent space, and went down a side rabbit hole: how do you extend a model's horizon?

@@ -43,17 +43,6 @@ On 8 November 2026 that table covered 4,822 days, from August 2013 to that day, 
 The code is private.
 This page describes it; there is no repository to link.
 
-## Screenshots
-
-<!-- SCREENSHOT: Pipeline Status Dashboard showing ingestion status with processed files count and source availability matrix -->
-![Pipeline Status](/images/projects/metrics_dashboard/screenshot-1.png)
-
-<!-- SCREENSHOT: Daily Wide Metrics Viewer showing multi-metric time series chart with date filtering and aggregation controls -->
-![Metrics Visualization](/images/projects/metrics_dashboard/screenshot-2.png)
-
-<!-- SCREENSHOT: Correlation heatmap showing pairwise relationships between metrics like sleep, heart rate, and productivity -->
-![Correlation Analysis](/images/projects/metrics_dashboard/screenshot-3.png)
-
 ## Problem
 
 Health and productivity data is spread across dozens of apps and devices, each with its own export format.

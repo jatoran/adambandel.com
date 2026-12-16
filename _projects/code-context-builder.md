@@ -34,17 +34,6 @@ Code Context Builder is a keyboard-driven desktop app for building prompts out o
 You scan and index a project folder, pick files from the tree, and copy them out as one formatted prompt in one of several output formats, with a token count.
 Optional compression uses tree-sitter to parse the code and cut the token count while keeping its structure: function bodies collapse, and signatures stay.
 
-## Screenshots
-
-<!-- SCREENSHOT: Main interface with a project loaded showing the file tree on the left with checkboxes, token counts per file, and the aggregator panel on the right with pre/post prompt fields -->
-![Main Interface](/images/projects/code_context_builder/screenshot-1.png)
-
-<!-- SCREENSHOT: Settings modal showing theme options, global ignore patterns configuration, and format instruction settings -->
-![Settings Modal](/images/projects/code_context_builder/screenshot-2.png)
-
-<!-- SCREENSHOT: File viewer modal displaying syntax-highlighted code preview of a selected source file -->
-![File Viewer](/images/projects/code_context_builder/screenshot-3.png)
-
 ## Problem
 
 Once models could write several hundred lines of code across multiple files, getting accurate output out of them meant feeding them a lot of your codebase.

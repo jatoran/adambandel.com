@@ -37,14 +37,7 @@ Population cycles and evolutionary pressure come out of that on their own.
 
 ## Screenshots
 
-<!-- SCREENSHOT: Main simulation view showing prey (blue), predators (red), and plants (green) interacting on procedurally generated terrain with the HUD displaying population counts and weather state -->
-![Simulation Overview](/images/projects/predprey-neuralnet/screenshot-1.png)
-
-<!-- SCREENSHOT: Close-up of creatures with visible species coloring variations showing genetic drift, during active hunting/fleeing behavior -->
-![Creature Interactions](/images/projects/predprey-neuralnet/screenshot-2.png)
-
-<!-- SCREENSHOT: Night cycle view showing reduced visibility and the day/night lighting effect on the ecosystem -->
-![Day/Night Cycle](/images/projects/predprey-neuralnet/screenshot-3.png)
+![Prey in blue, predators in red and scavengers in white among green plants, with the population counts in the corner](/images/projects/predator-prey-simulation/simulation.png)
 
 ## Problem
 

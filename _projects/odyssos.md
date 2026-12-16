@@ -41,17 +41,6 @@ Automation, which you earn through upgrades and rebirths, takes over the buying,
 Upgrades all go through one modifier system, so a single upgrade can affect one training, a whole realm, or every feature of a kind.
 It is written in plain JavaScript with no framework and no server: the game and its save both live in the browser.
 
-## Screenshots
-
-<!-- SCREENSHOT: Main training tab showing Force realm trainings with levels, production rates, and upgrade costs -->
-![Training Tab](/images/projects/odyssos/screenshot-1.png)
-
-<!-- SCREENSHOT: Exploration map view with conquered zones, region progress, and zone conquest timer -->
-![Exploration Map](/images/projects/odyssos/screenshot-2.png)
-
-<!-- SCREENSHOT: Skill tree or Essence upgrade tree showing unlocked nodes and available paths -->
-![Skill Tree](/images/projects/odyssos/screenshot-3.png)
-
 ## Problem
 
 The plan from the start was a game that unfolds gradually.

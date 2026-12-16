@@ -36,17 +36,6 @@ Running the pipeline handles deduplication and fuzzy record matching, and it sto
 The frontend is React and TypeScript running in Tauri, and the heavy data processing happens in a Python sidecar using Polars.
 The two talk JSON-RPC over stdio, which avoids the overhead of HTTP.
 
-## Screenshots
-
-<!-- SCREENSHOT: Main plan canvas with connected nodes showing a dataset flowing through transform, filter, and export nodes -->
-![Plan Canvas](/images/projects/list-import-studio/screenshot-1.png)
-
-<!-- SCREENSHOT: Dataset mapping editor showing source columns mapped to reference schema fields with type indicators -->
-![Dataset Mapping](/images/projects/list-import-studio/screenshot-2.png)
-
-<!-- SCREENSHOT: Transform node editor with phone normalization suite selected and preview table showing before/after values -->
-![Transform Editor](/images/projects/list-import-studio/screenshot-3.png)
-
 ## Problem
 
 For my work, I do a lot of list cleaning and importing of contacts and companies into our database.

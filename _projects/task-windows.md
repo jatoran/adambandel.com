@@ -34,17 +34,6 @@ Tasks that take longer can span several windows.
 Each window has a point budget, and a capacity bar shows how much of it is already committed.
 Everything moves by drag and drop, and holding Shift, Ctrl or Alt during a drag sets a task's points, context or project instead of moving it.
 
-## Screenshots
-
-<!-- SCREENSHOT: Main dashboard showing multiple window columns with tasks, the capacity bars, and the current window highlighted -->
-![Main Dashboard](/images/projects/task-windows/screenshot-1.png)
-
-<!-- SCREENSHOT: Drag-and-drop in action with the Shift modifier overlay showing point assignment zones -->
-![Point Assignment Overlay](/images/projects/task-windows/screenshot-2.png)
-
-<!-- SCREENSHOT: Sidebar panel open showing the inbox/backlog, heatmap calendar, and project hierarchy -->
-![Sidebar with Heatmap](/images/projects/task-windows/screenshot-3.png)
-
 ## Problem
 
 Calendar-style task managers make you put every task on a specific day.
