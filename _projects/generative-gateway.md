@@ -1,8 +1,11 @@
 ---
 title: Generative Gateway
-summary: An HTTP service that puts one API in front of every kind of model OpenRouter serves, from chat to video, and logs what each request actually cost
+summary: A self-hosted HTTP server that puts one API in front of the models on OpenRouter, from chat to video, and logs what each request cost
+status: Active
+date: 2025-11-07
 started: 2025-11-07
-updated: 2026-11-07
+updated: 2026-12-16
+github: https://github.com/jatoran/generative-gateway
 type: api
 stack:
   - Python
@@ -17,8 +20,6 @@ tags:
   - ai
   - developer-tools
   - api
-loc: 16505
-files: 74
 architecture:
   auth: project ID, optional API key and HMAC signature
   database: SQLite
@@ -31,26 +32,20 @@ architecture:
 
 ## Overview
 
-Generative Gateway is an HTTP service that sits between my apps and the models they call.
-Everything goes upstream through OpenRouter, and the gateway puts one API over all of it: chat with images, PDFs or audio as input, plus embeddings, reranking, speech, transcription, image and video generation, and structured decision models.
-That came to about 600 models when the catalog sync was fixed in September 2026.
-On top of that it records the cost of every request, keeps conversation sessions, streams responses, enforces per-project budgets and rate limits, and exports metrics and traces.
+Generative Gateway is an HTTP server that sits between my apps and the models they call.
+Everything goes upstream through OpenRouter, and the gateway puts one API over it: chat with images, PDFs or audio as input, plus embeddings, reranking, speech, transcription, image and video generation, and structured decision models.
+It also records the cost of every request, keeps conversation sessions, streams responses, enforces per-project budgets and rate limits, and exports metrics and traces.
 
 Because apps call the gateway instead of a provider, switching models or vendors is a change to the model name, not to how the app makes the call.
-Every request is logged with its token counts, latency and the cost OpenRouter actually charged for it.
+Every request is logged with its token counts, its latency and the cost OpenRouter reported for it.
 My own apps and the coding agents I run call models through it instead of calling a provider directly; [Music Analyzer](/projects/music-analyzer/) and [Personal Media Feed](/projects/personal-media-feed/) are two of them.
-It has run on my home server as a Docker Compose stack, the API plus a Next.js dashboard, since July 2026.
+
+The code is on [GitHub](https://github.com/jatoran/generative-gateway) under the MIT license.
+It starts in a mock mode that needs no key, so you can try the chat API before connecting it to OpenRouter.
 
 ## Screenshots
 
-<!-- SCREENSHOT: Main chat interface showing multi-turn conversation with streaming response, model selector dropdown, and system prompt field -->
-![Chat Interface](/images/projects/generative-gateway/screenshot-1.png)
-
-<!-- SCREENSHOT: Models catalog page with searchable/sortable table showing model names, pricing per million tokens, context windows, and capability badges -->
-![Model Catalog](/images/projects/generative-gateway/screenshot-2.png)
-
-<!-- SCREENSHOT: Usage dashboard with charts showing daily token consumption, cost breakdown by model, and request counts over time -->
-![Usage Dashboard](/images/projects/generative-gateway/screenshot-3.png)
+![The dashboard's chart of daily cost by model, filled with example data](/images/projects/generative-gateway/dashboard.png)
 
 ## Problem
 
@@ -81,31 +76,33 @@ OpenRouter still leaves plenty of differences in place, and those are what the a
 
 - FastAPI, for its async support, automatic OpenAPI docs and Pydantic request validation
 - Next.js 16 and React 19 for the dashboard, with React Query for data fetching and Recharts for the charts
-- SQLite, so there is no database server to deploy; the live database holds about 2.3 GB of usage, pricing and session history
+- SQLite, so there is no database server to deploy
 - httpx as the async HTTP client for upstream requests, including streaming
 - Server-Sent Events to stream token deltas, reasoning output, tool calls and generated images
 - Prometheus metrics, structured JSON logs rolled to files, and OpenTelemetry traces when an OTLP endpoint is configured
-- Docker Compose on my home server, deployed from my PC
+- Docker Compose for the server and the dashboard together
 
 ### Challenges
 
-- Providers each handle extended reasoning differently: DeepSeek uses a `:thinking` suffix, Claude uses `budget_tokens`, Gemini uses `effort` levels. The gateway takes one `thinking` setting, and the adapter layer maps it to each provider's version. An effort level now resolves to a share of the request's output budget, and the output budget is raised when needed, because Anthropic rejects a thinking budget that is not smaller than `max_tokens`.
+- Providers each handle extended reasoning differently: DeepSeek uses a `:thinking` suffix, Claude uses `budget_tokens`, Gemini uses `effort` levels. The gateway takes one `thinking` setting, and the adapter layer maps it to each provider's version. An effort level resolves to a share of the request's output budget, and the output budget is raised when needed, because Anthropic rejects a thinking budget that is not smaller than `max_tokens`.
 
 - Text, images (base64 or URL), PDFs and audio all fit in one message format through a `ContentPart` union type, and attachments are checked against what the model accepts before anything is sent upstream.
 
-- Until June 2026 the logged cost was a price-table estimate, and it came out 1.5 to 3.7 times lower than what OpenRouter actually charged. The parser read a cost field that does not exist, so it always fell back to the estimate, and one model name can be served by several upstream providers at very different prices. The gateway now records the `usage.cost` OpenRouter returns with each response and estimates only when no cost comes back.
+- The logged cost used to be an estimate from a price table, and it came out lower than what OpenRouter actually charged. The parser read a cost field that does not exist, so it always fell back to the estimate, and one model name can be served by several upstream providers at very different prices. The gateway now records the `usage.cost` OpenRouter returns with each response and estimates only when no cost comes back.
 
 - The model sync asked OpenRouter for its default listing, which only has text models, so every image, embedding, speech, transcription and video model was missing from the catalog, and a call to one was logged at zero cost. The sync now asks for every output type.
 
 - A reasoning model that spent its whole output budget thinking sent back no answer text, which crashed the gateway after the paid round trip: the caller was charged, got an error, and the spend never reached the ledger. That reply now comes back normally, flagged as truncated with the reason `reasoning_budget_exhausted`, so the caller can retry with a bigger budget.
 
+- The daily budget was checked only after a call, when its cost is known, so a project over its budget kept paying for calls that came back as errors. The gateway now refuses a request before sending it once the day's spending has reached the budget.
+
 ## Outcomes
 
-- One API across every kind of model OpenRouter serves
+- One API across the kinds of models OpenRouter serves
 - Every request logged with its tokens, latency and cost in one ledger shared by all routes, including the unit behind the cost for images, audio and video
-- Per-project budgets and a per-minute rate limit
+- Per-project daily budgets and a per-minute rate limit
 - Retries with exponential backoff, optional hedged requests and fallback models, and a per-model circuit breaker that only counts provider faults, so one caller's bad requests cannot take a model offline for every other app
-- A dashboard with cost by model, project or API key, daily or hourly in Central time, a page per project, the credit balance of each OpenRouter account, and an estimate of what those accounts spent outside the gateway
+- A dashboard with cost by model, project or API key, daily or hourly, a page per project, the credit balance of each OpenRouter account, and an estimate of what those accounts spent outside the gateway
 
 The adapters handled the differences between provider APIs well.
 Most of the complexity was in normalizing responses, because providers return reasoning, tool calls and multi-modal content in wildly different structures.
@@ -113,12 +110,15 @@ Several of the fixes since January have been to the cost accounting, and those b
 
 ## Limits
 
+- It belongs on your own machine or a private network. The admin and usage routes have no authentication, and the server accepts requests from any web page open in a browser that can reach it.
 - OpenRouter is the only upstream. There is no adapter that calls a model vendor directly.
+- SQLite is the only database.
+- The call that crosses a daily budget is still paid for, because its cost is known only once it finishes.
 - Sessions replay text only. Generated images and attachments are stored and shown in the session history, but a continued session does not send them back to the model.
 - Rate limiting is a fixed one-minute window per project, kept in memory unless Redis is configured.
 - The OpenAI-compatible route skips retries, budgets and the circuit breaker on purpose, because it forwards requests as they are.
+- The dashboard shows times in US Central time.
 - The realtime route is still a stub that returns 501.
-- It runs on my own network, not the open internet.
 
 ## Implementation Notes
 

@@ -1,154 +1,105 @@
 ---
 title: Search Gateway
-summary: One API for web search and fetching page content through many providers, with fallbacks, caching and cost tracking
+summary: A self-hosted API for web search and reading pages through many providers, with fallbacks, caching and cost tracking
+status: Active
+date: 2025-11-07
 started: 2025-11-07
-updated: 2025-12-15
+updated: 2026-12-16
+github: https://github.com/jatoran/search-gateway
 type: api
 stack:
   - Python
   - FastAPI
   - SQLite
-  - Redis
   - Playwright
-  - Prometheus
+  - Next.js
 tags:
   - developer-tools
   - ai
   - data
   - automation
-loc: 19941
-files: 107
 architecture:
-  auth: API key
+  auth: API key per client
   database: SQLite
   api: REST
   realtime: none
-  background: none
-  cache: SQLite + Redis
+  background: in-process job workers
+  cache: SQLite
   search: none
 ---
 
 ## Overview
 
-Search Gateway is a REST API that puts 27+ search and content extraction providers behind one interface.
-Applications query Brave, Tavily, DuckDuckGo, arXiv, GitHub, Reddit, YouTube, Wikipedia and the rest with the same request and response schemas, and when a provider fails, the request falls back along a chain to the next one.
+Search Gateway is a self-hosted HTTP API that puts web search, page extraction and specialized content sources behind one set of endpoints.
+An application sends it a query or a URL.
+The gateway picks a provider, falls back to another when that one fails, caches the answer, and records what the call cost.
 
-The gateway holds the API keys and handles rate limits, cost tracking and caching, so the applications that call it only deal with their own search logic.
-It is meant for AI agents, developer tools and other applications that need web search and page content with the costs kept under control.
+It reaches 26 outside services, among them Brave, Tavily, DuckDuckGo, arXiv, GitHub, Reddit, YouTube and Wikipedia.
+The keys for all of them live in the gateway, so an application only needs its address and a client name.
 My News Aggregator gets its Reddit posts and article text through it.
 
 ## Screenshots
 
-<!-- SCREENSHOT: Swagger UI documentation page showing the /v1/search endpoint with request/response schemas -->
-![API Documentation](/images/projects/search-gateway/screenshot-1.png)
+![The dashboard: requests by provider over the last week, and the latest requests with their app, query, time and cost](/images/projects/search-gateway/screenshot-1.png)
 
-<!-- SCREENSHOT: Prometheus metrics dashboard showing request rates, latencies, and cache hit ratios per provider -->
-![Metrics Dashboard](/images/projects/search-gateway/screenshot-2.png)
+![The interactive API documentation the gateway serves](/images/projects/search-gateway/screenshot-2.png)
 
 ## Problem
 
-Applications that search the web, fetch articles, query academic papers or extract content from URLs end up integrating several providers, and each one (Brave, Tavily, DuckDuckGo and so on) has its own API, rate limits, pricing and capabilities.
-Maintaining 10+ of those integrations is a lot of upkeep.
-Each has its own authentication and schema and needs its own throttling, there is no common fallback when one fails or rate-limits, costs are hard to track across pay-per-use services, and every integration repeats the same caching logic.
-
-Search Gateway handles all of that in one place, with routing by operation, automatic retries, metrics and tracing.
+An application that searches the web, reads articles and looks up papers ends up integrating several providers.
+Each has its own authentication, response format, rate limits and pricing.
+Every integration repeats the same retry and caching code, nothing takes over when one provider fails, and the spending is spread across several dashboards.
 
 ## Approach
 
-### Stack
+### Fallbacks
 
-- FastAPI: async, so calls to several providers run concurrently.
-- SQLite: response cache, usage tracking and idempotency, with no external database to run.
-- Redis, optional: coordinates rate limits across replicas when the gateway runs more than one.
-- Playwright: a headless browser for extracting JavaScript-heavy pages that block ordinary crawlers.
-- Prometheus and OpenTelemetry: metrics export and distributed tracing.
+Each kind of search has an ordered list of providers, and the first one with results answers.
+A provider that keeps failing is skipped for a while by a circuit breaker, and one whose monthly quota is used up is skipped until it resets.
+Every response carries a `routing` list that shows which providers were tried and what each one answered.
 
-### Challenges
+### Reading pages
 
-- Provider abstraction: each of the 27+ providers has its own quirks. A `BaseAdapter` class holds the shared retry logic, exponential backoff and capability declarations, and each adapter implements the same interface while handling its provider's transformations internally.
+The gateway fetches a page itself first, and opens a headless browser when the page needs JavaScript or the plain fetch fails.
+Paid readers come last, and a client can turn them off.
+PDFs, Word and Excel files are read as text too.
+A blocked page or a 404 comes back marked as that, never as if it were the article.
 
-- Fallback routing: not every provider supports every operation. A `ProviderSelector` maps each operation (search:web, search:news, extract:web, search:academic) to the providers that can do it, in priority order, and skips any provider whose circuit breaker is open.
+### Cost tracking
 
-- Cost tracking: providers charge per request, per credit or by tiered plan. A cost estimation engine reads the provider catalog YAML and calculates spend as requests happen, taking the plan tier into account.
+Prices and quotas sit in one YAML file, per provider and per plan.
+The gateway estimates each call's cost from it, keeps the history per application, and stops an application that has reached its daily budget.
 
-- Stale-while-revalidate caching: some cache modes serve a stale result immediately and refresh it in the background, which cuts the wait for requests that don't need the freshest data.
+### Background jobs
+
+Large batches of pages run as background jobs.
+The workers are shared between applications, so one app's thousand pages don't hold up another app's two.
 
 ## Outcomes
 
-All 27+ providers answer through the same schemas, fallbacks route around failing providers automatically, and costs are tracked per client, so each client can have its own spending budget.
+With no API keys at all it searches through DuckDuckGo, reads pages, and reaches Reddit, GitHub, arXiv, Wikipedia and a few others.
+Keys add the rest.
 
-Providers change their schemas, rate limits and behavior without notice, so the adapters have to be written defensively.
-The circuit breakers are what let the gateway keep working when a provider goes down.
+Providers change their formats and limits without notice, and the sources read from public web pages break the most.
+The fallbacks are what keep the applications working when that happens.
 
-## Implementation Notes
+## Running it
 
-### Provider Adapter Pattern
-
-Each provider extends `BaseAdapter` with standardized retry logic:
-
-```python
-class BraveAdapter(BaseAdapter):
-    name = "brave"
-    base_url = "https://api.search.brave.com/res/v1"
-    
-    def capabilities(self) -> Dict[str, Any]:
-        return {
-            "ops": ["search:web", "search:news", "ai:grounding"],
-            "filters_supported": ["include_domains", "freshness_days"],
-            "options_supported": ["max_results", "safesearch"],
-        }
-    
-    async def search(self, req: SearchRequestModel) -> List[SearchResult]:
-        response = await self._request_with_retry(
-            "GET", f"{self.base_url}/web/search",
-            params={"q": req.query, "count": req.options.max_results}
-        )
-        return self._transform_results(response.json())
+```
+git clone https://github.com/jatoran/search-gateway
+cd search-gateway
+docker compose up -d --build
 ```
 
-### Operation-Based Routing
+The API answers on port 7083 and the dashboard on port 4000.
 
-The selector routes by operation category, not just provider name:
+## Limits
 
-```python
-selection = selector.select(
-    operation="search:academic",  # Routes to arXiv, Semantic Scholar, OpenAlex
-    client_id=x_client_id,
-    fallback=True,
-)
-# Returns prioritized list: ["arxiv", "semantic_scholar", "openalex"]
-```
+It is meant for a private network.
+A client listed with a key has to send it, but a client name that isn't listed is let in without one.
 
-### Rate Limiting with Token Bucket
+It runs as a single process on SQLite.
+Answering questions about a page with a language model, and reading scanned PDFs, need a separate LLM gateway that isn't included.
+DuckDuckGo, Reddit and X are read from their public pages, so check their terms before relying on them.
 
-Per-client, per-provider rate limiting with burst allowance:
-
-```python
-class TokenBucket:
-    def allow(self) -> bool:
-        now = time.monotonic()
-        self.tokens = min(self.capacity, self.tokens + elapsed * self.rate)
-        if self.tokens >= 1:
-            self.tokens -= 1
-            return True
-        return False
-```
-
-### Provider Catalog Configuration
-
-All provider metadata lives in `provider-catalog.yaml`:
-
-```yaml
-providers:
-  brave:
-    ops: ["search:web", "search:news", "ai:grounding"]
-    limits: { rps: 1, monthly_cap: 2000 }
-    pricing_usd:
-      "search:web": 0.003
-    plans:
-      free:
-        limits: { rps: 1, monthly_cap: 2000 }
-      pro_ai:
-        limits: { rps: 50 }
-        pricing_usd: { "search:web": 0.009 }
-```
+MIT licensed.
