@@ -222,6 +222,32 @@ The grass and the dead wood on the flat are the shared plants kit's models, cred
 The textures were resampled by `tools/place-textures.py` from `tools/morningglory-textures.json`, the recordings cut and levelled by `tools/place-audio.py` from `tools/morningglory-audio.json`.
 The roll clouds, the sky, the air and the light are made by the page with the shared clouds kit, from the place's own description of the rolls; the woodland's edge on the horizon is made by the page.
 
+## Lava Fountains at Night, Iceland
+
+| Use | Source | Credits |
+|---|---|---|
+| The ground, the lava, the crater and their photograph from the air, 10 May 2021 | Pedersen and others (2022), [doi 10.5281/zenodo.7866738](https://doi.org/10.5281/zenodo.7866738), CC BY 4.0; ArcticDEM v4.1 (Porter and others 2023), CC BY 4.0 | `assets/fagradalsfjall/terrain/CREDITS.md` |
+| The photographed ground surfaces, rocks and stones | [Poly Haven](https://polyhaven.com/license), CC0 1.0 | `assets/fagradalsfjall/models/CREDITS.md` |
+| The lava's skins | made for this page | `assets/fagradalsfjall/skin/CREDITS.md` |
+| The roar of a lava fountain at Kilauea, near and far (M. Patrick, L. Gallant, D. Downs), and bursts of spatter at its fissure 20 | [U.S. Geological Survey](https://www.usgs.gov/media/videos/april-9-2026-video-episode-44-lava-fountaining-summit-kilauea), public domain | `assets/fagradalsfjall/audio/CREDITS.md` |
+| Lava crackling as it cools (e__), wind over open ground (Globofonia), steps on gravel (PotatokingXII) | [Freesound](https://freesound.org/), CC0 1.0 | `assets/fagradalsfjall/audio/CREDITS.md` |
+
+## Darvaza Gas Crater, Turkmenistan
+
+The burning crater in the Karakum Desert on the evening of 30 September 2011.
+Its crater, its flames and their light on the rock are worked out by the project's own tools; its ground, rock, stones and bushes are photographed and scanned, its land measured by satellite, its sounds recorded.
+
+| Use | Source | Credits |
+|---|---|---|
+| 7 ground and rock surfaces, 6 scanned stones, 3 scanned dry bushes, the rust of the old pipes | [Poly Haven](https://polyhaven.com/license), CC0 1.0 | `assets/darvaza/models/CREDITS.md` names each asset, its authors and its link |
+| The land's heights within 8 km | Copernicus DEM GLO-30: (c) DLR e.V. 2010-2014 and (c) Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA; all rights reserved | `assets/darvaza/crater/CREDITS.md` |
+| The ground's colour within 1.8 km | Contains modified Copernicus Sentinel-2 data 2017 (one scene, 25 August 2017) | `assets/darvaza/crater/CREDITS.md` |
+| The roar of the pit: a refinery's gas flare, recorded by SoundLover16 | [Freesound 428607](https://freesound.org/people/SoundLover16/sounds/428607/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); cut, made mono, filtered and levelled | `assets/darvaza/audio/CREDITS.md` |
+| 15 more recordings: a gas forge, a petrol fire, desert wind, steps on gravel, rubble and sand | [Freesound](https://freesound.org/), CC0 1.0 | `assets/darvaza/audio/CREDITS.md` names each recording, its author and its link |
+
+The surfaces and models were packed by `tools/model-prep.mjs` from `tools/darvaza-models.json` (the stones first reduced in Blender, `tools/darvaza-models.py`), the recordings cut and levelled by `tools/place-audio.py` from `tools/darvaza-audio.json`.
+The photographs it was judged against (Wikimedia Commons, 2010 to 2019) were only looked at and are not part of the page: `tools/darvaza-refs.py` lists them.
+
 ## The Hani rice terraces
 
 The mountains of the Hani terraces are the real slopes of Duoyishu, Yuanyang, Yunnan: their heights come from the Copernicus programme's open data, and which land is terraced, wooded or built from ESA WorldCover.
@@ -360,6 +386,19 @@ They are kept as files beside the page, in `assets/himalaya/`.
 The heights were resampled by `tools/himalaya-terrain.py`, the textures by `tools/place-textures.py` from `tools/himalaya-textures.json`, the recordings cut and levelled by `tools/place-audio.py` from `tools/himalaya-audio.json`.
 What the page makes itself: the knife edge of the crest and its cornice, the rocks, the rope and the flags, the cloud sea, the sky, the blown snow.
 Photographs of the real mountains (Wikimedia Commons) were looked at to judge the picture and are not part of the page.
+
+## Mount Roraima, Venezuela
+
+The western prow of the Roraima table mountain, with Kukenan across the gap and the savanna below.
+The rock's surfaces are photographed, the mountain's outline, heights and the land's colour are measured from space; the rock's forms are worked out in code on them.
+
+| Use | Source | Credits |
+|---|---|---|
+| 8 surfaces prepared as compressed tiles: lichen-crusted, cracked, pitted, pink and smooth rock, a bare cliff, quartz sand, a litter of twigs and leaves | [Poly Haven](https://polyhaven.com/license), CC0 1.0 | `assets/roraima/models/CREDITS.md` names each asset, its authors and its link |
+| Heights of the two mesas and the land about them | Copernicus GLO-30 DEM (ESA, DLR, Airbus) and AW3D30 (JAXA) | `assets/roraima/rock/CREDITS.md` |
+| The land's colour | Copernicus Sentinel-2 | `assets/roraima/terrain/CREDITS.md` |
+
+The reference photographs it was judged against (Wikimedia Commons) were only looked at and are not part of the page: `tools/roraima-refs.py` lists the searches.
 
 ## Socotra's Dragon Trees, Yemen
 
@@ -630,6 +669,30 @@ Its stone, moss, leaf litter, bark and leaves are photographed surfaces, its sou
 The textures were resampled by `tools/place-textures.py` from `tools/atlas-textures.json`, the recordings cut and levelled by `tools/place-audio.py` from `tools/atlas-audio.json`.
 The reference photographs it was judged against (Ta Prohm in Cambodia, the Stone of the Pregnant Woman at Baalbek in Lebanon, the forest at Tikal in Guatemala; Wikimedia Commons) were only looked at and are not part of the page: `tools/atlas-refs.py` lists the searches.
 
+## Chip Factory
+
+A bay of a semiconductor factory in its amber light, with its overhead carriers, its sealed pods of wafers and its people.
+The machines, the pods, the carriers and their tracks, the hall, everything printed on them and the light were made for this place by the scripts in `tools/chipfab-blender-*.py` and by `tools/chipfab-labels.py`; the light was traced in Blender's Cycles.
+
+| Use | Source | Credits |
+|---|---|---|
+| The people's bodies: the realistic male and female of the Human Base Meshes bundle v1.4.1 | [Blender Studio and contributors](https://www.blender.org/download/demo-files/), CC0 1.0 | `assets/chipfab/CREDITS.md` |
+| The people's walking and standing: two takes of the 100STYLE dataset, cut to loops and fitted to the bodies' joints | [The 100STYLE Dataset - Ian Mason](https://zenodo.org/records/8127870), CC BY 4.0 | `assets/chipfab/CREDITS.md` |
+| 10 sound files from 5 recordings: rack fans in a machine room, a dry scroll pump, a gantry table, a linear actuator, steps in soft shoes | [Freesound](https://freesound.org/), CC0 1.0 | `assets/chipfab/audio/CREDITS.md` names each recording, its author and its link |
+| The text on the labels: DejaVu Sans | [DejaVu Fonts](https://dejavu-fonts.github.io/License.html), Bitstream Vera Fonts licence | `assets/chipfab/CREDITS.md` |
+
+The bodies were dressed in a suit, hood, mask, glasses, gloves and boots made by `tools/chipfab-blender-people.py`, the suit simulated as cloth in Blender.
+The sound files were cut and levelled by `tools/place-audio.py` from `tools/chipfab-audio.json`.
+The pods and load ports follow published figures after the SEMI standards for 300 mm wafers (E47.1, E15.1), the carriers makers' figures for overhead hoist vehicles; the big machines' sizes are estimates held against the photographs, and the makers' names on them are invented.
+The photographs it was judged against were only looked at and are not part of the page: Niklas Goldbach's series [ISO 5](https://niklasgoldbach.de/_WORKS/ISO5.html), taken in GlobalFoundries' cleanrooms in Dresden; Intel's press photographs of its Fab 34 in Ireland; CNET's pictures of Intel's factory in Arizona; and, on Wikimedia Commons, photolithography rooms and suited workers, each under its own licence (`tools/chipfab-refs.py` fetches those and lists them).
+
+## Inside an EUV Lithography Machine (`euv`)
+
+- The machine was modelled for this page (`tools/euv-blender-*.py`) and its light traced with Blender 5.3's Cycles; no model, texture or drawing of any maker was used.
+- The projection optics' six mirrors are the first worked example of DE 10 2024 205 913 A1 (Carl Zeiss SMT GmbH), their published surface data traced again (`tools/euv-optics.py`).
+- Sizes, speeds and the order of events follow published talks and papers: M. Purvis and others (2020), I. Fomenkov (Source Workshop 2017), O. Versolato (Plasma Sources Sci. Technol. 28, 083001, 2019), Carl Zeiss SMT's talks at the EUVL Workshop (2017, 2019) and ASML's published talks and figures; `docs/design/euv.md` lists them.
+- The recordings: `assets/euv/audio/CREDITS.md`.
+
 ## Automated Car Factory
 
 The main hall of an imagined car plant: a body shop of welding robots, a paint shop, final assembly, a press line, logistics and the end of the line, with a platform that moves beside the line and a yard outside its far door.
@@ -644,6 +707,21 @@ Its floors, walls and steel are photographed surfaces, its cars are cut from an 
 
 The texture layers were made by `tools/carfactory-textures.mjs` from `tools/carfactory-textures.json`, the car's parts by `tools/carfactory-car.py` and `tools/model-prep.mjs` from `tools/carfactory-models.json`, the recordings cut and levelled by `tools/place-audio.py` from `tools/carfactory-audio.json`.
 The reference photographs it was judged against (BMW Leipzig's body shop, assembly and paint shop, the Mercedes-Benz press shop at Bremen, a five-press tandem line, and Commons' categories of assembly lines, paint and welding robots, stamping presses and steel coils; Wikimedia Commons) were only looked at and are not part of the page: `tools/carfactory-refs.py` lists the searches.
+
+## The Steelworks
+
+A steelworks at night at its true size: the cast house of a blast furnace being tapped, a melt shop with its converter, ladles and slab caster, and a hot strip mill from the reheat furnaces to the coilers.
+Its sand, clay, concrete, sheeting, plate and brick are photographed; its machines are made in code at their true sizes with the shared machinery kit, on the kit's photographed surfaces; its metal, its light, its sparks, fume and steam are worked out by the page.
+
+| Use | Source | Credits |
+|---|---|---|
+| 6 texture layers: sand, burnt ground, a damaged concrete floor, worn corrugated iron, metal plate, factory brick | [Poly Haven](https://polyhaven.com/license), CC0 1.0 | `assets/steelworks/tex/CREDITS.md` names each asset, its authors and its link |
+| The light of the metal and the lamps through the halls | baked from the place's own geometry | `assets/steelworks/light/CREDITS.md` |
+| The sound: a steel factory, an electric arc furnace, burners, a cutting torch, a bridge crane, struck metal and steps | fourteen recordings from [Freesound](https://freesound.org/), CC0 1.0 | `assets/steelworks/audio/CREDITS.md` names each, its author and its link |
+| The machines' surfaces and labels | the machinery kit: [Poly Haven](https://polyhaven.com/license) and [ambientCG](https://ambientcg.com/), CC0 1.0 | the kit's section; `assets/kits/machinery/tex/CREDITS.md` |
+
+The texture layers were made by `tools/steelworks-textures.mjs` (with `tools/steelworks-textures.py`) from `tools/steelworks-textures.json`, the light by `tools/steelworks-light.mjs` (with `tools/steelworks-light.rs`), the sound by `tools/place-audio.py` from `tools/steelworks-audio.json`.
+The reference photographs it was judged against (cast houses, converters, casters, rolling mills and torpedo cars; Wikimedia Commons, each under its own licence) were only looked at and are not part of the page: `tools/steelworks-refs.py` fetches them and lists each with its licence.
 
 ## The Works Under the City
 
@@ -1001,6 +1079,26 @@ They are kept as files beside the page, in `assets/dysonswarm/`.
 The textures were resampled by `tools/place-textures.py` from `tools/dysonswarm-textures.json`, the recordings cut and levelled by `tools/place-audio.py` from `tools/dysonswarm-audio.json`.
 The star, the swarm and its orbits, the collectors, the deck, the light and its shadows are made by the page.
 The reference photographs it was judged against (Wikimedia Commons, fetched by `tools/dysonswarm-refs.py`) are not shipped.
+
+## Inside a Dyson Sphere
+
+The hardware and its markings are original geometry, made with the machinery kit's mesh tools.
+NASA's [solar farm](https://images.nasa.gov/details/KSC-20210405-PH-NAS01_0001), [station](https://images.nasa.gov/details/iss064e041634) and [Sun](https://sdo.gsfc.nasa.gov/data/) photographs were visual references.
+
+The pattern of the far shell is made from satellite pictures of planned land.
+Contains modified Copernicus Sentinel data 2021 to 2023, processed by ESA.
+
+| Material or recording | Source | Licence |
+| --- | --- | --- |
+| The far shell's districts | Copernicus Sentinel-2 Level-2A scenes, from the [open archive on AWS](https://registry.opendata.aws/sentinel-2-l2a-cogs/) | Free, full and open, with notice ([terms](https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice)) |
+| Painted metal and tread | Rob Tuytel, Poly Haven, [Blue Metal Plate](https://polyhaven.com/a/blue_metal_plate) and [Metal Plate](https://polyhaven.com/a/metal_plate) | CC0 1.0 |
+| Cloth | Rico Cilliers and colormass, Poly Haven, [Rough Linen](https://polyhaven.com/a/rough_linen) | CC0 1.0 |
+| Brushed metal and thermal blankets | ambientCG, [Metal009](https://ambientcg.com/a/Metal009) and [Foil002](https://ambientcg.com/a/Foil002) | CC0 1.0 |
+| Air circulator | Chris Hadfield, [US Lab background](https://freesound.org/people/ColChrisHadfield/sounds/172547/) | CC0 1.0 |
+| Breathing | thomasXkiteXforXlife, [Long single breath through nose](https://freesound.org/people/thomasXkiteXforXlife/sounds/410864/) | CC0 1.0 |
+| Boots | IENBA, [Footsteps on Metal](https://freesound.org/people/IENBA/sounds/698697/) | CC0 1.0 |
+
+The exact files and processing are listed in `assets/dysonshell/shell/CREDITS.md`, `assets/dysonshell/tex/CREDITS.md` and `assets/dysonshell/audio/CREDITS.md`.
 
 ## Star-Pushing Mirror
 
@@ -1835,6 +1933,58 @@ The horizon was traced by `tools/slowlight-terrain.py` from tiles fetched by `to
 The sky (`assets/slowlight/sky/`) is computed by `tools/slowlight-sky.mjs` from a model of the clear evening air, with no photograph in it (`assets/slowlight/sky/CREDITS.md`).
 What the page makes itself: the salt's polygons and ridges, the cubes of sodium and their labels, the tracks, the carts, the wheel, the pendulum, the masts and their lamps; every surface's light worked a band of wavelengths at a time and seen as special relativity has it, with light at 8 m/s.
 
+## Hyperbolic Salt Flat
+
+The salt flat is the Bonneville Salt Flats in Utah as an evening there would show it, in a space of constant negative curvature 30 m in radius.
+Its photographed surfaces are texture sets published under CC0 1.0, and its sound is cut from field and foley recordings released into the public domain.
+They are kept as files beside the page, in `assets/hyperflat/`.
+
+| Use | Source | Licence | Credits |
+|---|---|---|---|
+| 6 texture sets: the cubes' crust, weathered timber, sheet steel, painted steel, rust, concrete | [Poly Haven](https://polyhaven.com/license) | CC0 1.0 | `assets/hyperflat/tex/CREDITS.md` names each set, its authors and its link |
+| 16 recordings cut from 6: the wind over open ground (Globofonia), a transformer's hum (keithpeter), boots breaking an icy crust (AugustSandberg), steps on a boardwalk (kbeezy88), on metal grating (SoftDistortionFX), on stone (kyles) | [Freesound](https://freesound.org/) | CC0 1.0 | `assets/hyperflat/audio/CREDITS.md` names each recording, its author and its link |
+| The salt's reflectance, sodium's optical constants, the eye's colour matching | USGS Spectral Library Version 7 (public domain); refractiveindex.info after N. V. Smith 1969 (CC0 1.0); CIE 1931 standard observer | as there | `assets/hyperflat/sky/CREDITS.md`, and the shared spectral colour model's own section |
+
+The textures were resampled by `tools/place-textures.py` from `tools/hyperflat-textures.json`, the recordings cut by `tools/place-audio.py` from `tools/hyperflat-audio.json`.
+The sky (`assets/hyperflat/sky/`) is computed by `tools/hyperflat-sky.mjs` from a model of the clear evening air, and the salt's relief (`assets/hyperflat/salt/`) is built by `tools/hyperflat-salt.py`; no photograph is in either.
+The geometry's references are Remi Coulon, Elisabetta A. Matsumoto, Henry Segerman and Steve Trettel, "Ray-marching Thurston geometries" (2020), and Jeffrey Weeks, "The Shape of Space"; no code of theirs is used.
+What the page makes itself: the flat's polygons and ridges, the cubes of sodium and their labels, the boardwalk, the tower, the masts and their lamps, the plates and the engraved table, each built, lit, seen and walked in hyperbolic space.
+
+## A Black Hole Where Light Walks
+
+The salt flat is the Bonneville Salt Flats in Utah as an evening there would show it, with light slowed to 8 m/s and a black hole twenty metres across held over it.
+Its horizon is traced from public elevation data, its photographed surfaces are texture sets published under CC0 1.0, and its sound is cut from field and foley recordings released into the public domain.
+They are kept as files beside the page, in `assets/slowhole/`.
+
+| Use | Source | Licence | Credits |
+|---|---|---|---|
+| The ranges round the flat: heights at 30 m and 90 m out to 140 km | Copernicus GLO-30 and GLO-90 DEM, (c) DLR e.V. 2010-2014 and (c) Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA | [Copernicus DEM licence](https://spacedata.copernicus.eu/documents/20123/121286/CSCDA_ESA_Mission-specific+Annex_31_Oct_22.pdf), free of charge | `assets/slowhole/terrain/CREDITS.md` |
+| 7 texture sets: the cubes' crust, weathered timber, sheet steel, painted steel, rust, concrete, the bowl's mud | [Poly Haven](https://polyhaven.com/license) | CC0 1.0 | `assets/slowhole/tex/CREDITS.md` names each set, its authors and its link |
+| 18 recordings cut from 8: the wind over open ground (Globofonia), a transformer's hum (keithpeter), a roller coaster's lift chain (Robo9418), heavy metal dragged over a floor (kyles), boots breaking an icy crust (AugustSandberg), steps in mud (Vrymaa), on metal grating (SoftDistortionFX), on stone (kyles) | [Freesound](https://freesound.org/) | CC0 1.0 | `assets/slowhole/audio/CREDITS.md` names each recording, its author and its link |
+| The salt's reflectance, sodium's optical constants, the eye's colour matching | the shared spectral colour model's data (USGS Spectral Library Version 7; refractiveindex.info after N. V. Smith 1969; CIE 1931), credited in its own section | as there | `src/spectral/data/` |
+
+The textures were resampled by `tools/place-textures.py` from `tools/slowhole-textures.json`, the recordings cut by `tools/place-audio.py` from `tools/slowhole-audio.json`.
+The sky (`assets/slowhole/sky/`) and the horizon are those of the sister world 159, the salt's relief (`assets/slowhole/salt/`) that of world 160, made by those worlds' own tools; no photograph is in the sky or the relief.
+The hole's references are Oliver James, Eugenie von Tunzelmann, Paul Franklin and Kip S. Thorne, "Gravitational lensing by spinning black holes in astrophysics, and in the movie Interstellar" (2015), and Alain Riazuelo's image of a black hole before the Magellanic Clouds; no code or picture of theirs is used.
+What the page makes itself: the flat's polygons and ridges, the bowl and its slabs, the cubes of sodium and their labels, the slide, the walk, the tower and its stair, the shed, the clocks, the masts and their lamps, the dust; each seen along the bent lines light takes in Schwarzschild's space.
+
+## The Wrap-Around Universe
+
+The salt flat is the Bonneville Salt Flats in Utah by night, in a flat space 40 m wide that closes on itself in every direction.
+Its photographed surfaces are texture sets and the visitor's own figure is a model, all published under CC0 1.0, and its sound is cut from field and foley recordings released into the public domain.
+They are kept as files beside the page, in `assets/wraparound/`.
+
+| Use | Source | Licence | Credits |
+|---|---|---|---|
+| 5 texture sets: the cubes' crust, pale pitted rock, sheet steel, rust, concrete | [Poly Haven](https://polyhaven.com/license) | CC0 1.0 | `assets/wraparound/tex/CREDITS.md` names each set, its authors and its link |
+| The visitor's figure: "Runner character in hoodie, idle A-pose" | [Innerscene Corp](https://www.innerscene.com/tools/library/3d-parts/runner-character-in-hoodie-idle-a-pose-40f1fd41) | CC0 1.0 | `assets/wraparound/visitor/CREDITS.md` |
+| 11 recordings cut from 5: the wind over open ground and the rush of a fall (Globofonia), a transformer's hum (keithpeter), boots breaking an icy crust (AugustSandberg), steps on stone (kyles), a contactor (tt_runscript) | [Freesound](https://freesound.org/) | CC0 1.0 | `assets/wraparound/audio/CREDITS.md` names each recording, its author and its link |
+
+The textures were resampled by `tools/place-textures.py` from `tools/wraparound-textures.json`, the recordings cut by `tools/place-audio.py` from `tools/wraparound-audio.json`, and the figure given its bones and its levels of detail by `tools/wraparound-visitor.py`.
+The light (`assets/wraparound/light/`) is worked by `tools/wraparound-light.mjs`, the bed's broken sides and its underside (`assets/wraparound/bed/`) by `tools/wraparound-rims.py` and `tools/wraparound-under.py`, and the salt's relief (`assets/wraparound/salt/`) is the Hyperbolic Salt Flat's, built by `tools/hyperflat-salt.py`; no photograph is in any of them.
+The geometry's references are Jeffrey Weeks, "The Shape of Space", and Neil Cornish, David Spergel and Glenn Starkman, "Circles in the Sky" (1998); no code of theirs is used.
+What the page makes itself: the flat's polygons and ridges, the openings, the hanging salt, the cubes of sodium and their labels, the masts and their lamps, the line of lamps, and every copy of them all with the light on it.
+
 ## House Where Time Runs Slow
 
 The House Where Time Runs Slow (`src/places/slowhouse/`) is an imagined place built by the page: its hall, its roof, its furniture, its valley, its forest, its sky and the sun's paths are made in code.
@@ -1874,6 +2024,23 @@ The ridge between three worlds (`src/places/threeworlds/`) is drawn from three p
 
 The textures were resampled by `tools/place-textures.py` from `tools/threeworlds-textures.json`; the worlds' faces were cut by `tools/threeworlds-worlds.py` from the page's own mosaic of the Earth (`assets/orbit/earth/`, made by `tools/orbit-earth.py`); the recordings were cut and levelled by `tools/place-audio.py` from `tools/threeworlds-audio.json`.
 What the page makes itself: the mountains, the air and the sky, the spheres of the three worlds and their light, the ring of cloud, the pull underfoot, and the carving over the portal.
+
+## A Civilization Under Glass
+
+A Civilization Under Glass (`src/places/terrarium/`) is an imagined place built by the page: its land, its history, every building, road and field on it, its trees and the laboratory round it are made by its own code and tools.
+Many of the things standing about in the laboratory are photographed models, its floors, walls and wood photographed surfaces, the evening outside its windows a photographed panorama, and its sound recordings.
+
+| Use | Source | Credits |
+|---|---|---|
+| 15 models: a microscope, glassware, a field radio, a meter, a mantel clock, a stool, books, a notebook, a tea set, a plant, a bust, field glasses, a ship, a burner, an armchair | [Poly Haven](https://polyhaven.com/license), CC0 1.0 | `assets/terrarium/models/CREDITS.md` names each, its authors and its link |
+| 5 photographed surfaces: herringbone parquet, terrazzo, plaster, oak, leather | [Poly Haven](https://polyhaven.com/license), CC0 1.0 | `assets/terrarium/models/CREDITS.md` names each, its authors and its link |
+| 3 photographs of ground from above: grass and rock, bare rock, a beach | [Poly Haven](https://polyhaven.com/license), CC0 1.0 | `assets/terrarium/tex/CREDITS.md` |
+| The evening outside the windows | [Poly Haven](https://polyhaven.com/a/kloppenheim_07), CC0 1.0 | `assets/terrarium/sky/CREDITS.md` |
+| 12 recordings: a laboratory's ventilation, a mantel clock, two switches, steps on boards and on stone | [Freesound](https://freesound.org/), CC0 1.0 and, for the ventilation, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | `assets/terrarium/audio/CREDITS.md` names each recording, its author and its link |
+
+The land (`assets/terrarium/land/CREDITS.md`), the trees (`assets/terrarium/trees/CREDITS.md`) and the laboratory's light, dials and prints (`assets/terrarium/lab/CREDITS.md`) were made for this place by its own tools.
+The entry in the list of worlds names Theodore Sturgeon's story "Microcosmic God" as the idea's ancestor; nothing of the story itself is in the place.
+The reference photographs it was judged against (Wikimedia Commons: model cities, real towns from above, cities by night, laboratories and consoles of the 1950s) were only looked at and are not shipped; `tools/terrarium-refs.py` fetches them.
 
 ## The Tower of Babel
 
@@ -2013,6 +2180,24 @@ They are kept as files beside the page, in `assets/maelstrom/`.
 The terrain was cropped, resampled and given its rock's joints and its sea floor by `tools/maelstrom-terrain.py`, the models and textures prepared by `tools/model-prep.mjs` from `tools/maelstrom-models.json`, the foam by `tools/maelstrom-foam.py`, the recordings by `tools/place-audio.py` from `tools/maelstrom-audio.json`.
 The vortex, the waves, the spray, the mist and the sky are made by the page.
 
+## The Instant the Mountain Gave Way
+
+The ground is real terrain from the U.S. Geological Survey, public domain: the mountain as it was before the eruption of 18 May 1980, and the land round it.
+Its close surfaces are photographed texture sets published under CC0 1.0, and its sounds are recordings under CC0 1.0.
+Its blast cloud, its landslide and every stone, block of ice and root plate are made for the page, offline and in code.
+They are kept as files beside the page, in `assets/mountainfall/`.
+
+| Use | Source | Credits |
+|---|---|---|
+| The mountain's shape before the eruption and the land about it to 120 km | U.S. Geological Survey, 7.5-minute DEM of the Mount Saint Helens quadrangle and the 3D Elevation Program (3DEP), public domain, as prepared for Mount St. Helens, 18 May 1980 | `assets/mountainfall/land/CREDITS.md`, which names the terrain's own credits |
+| The blast cloud | The project's own simulation over that ground | `assets/mountainfall/cloud/CREDITS.md` |
+| The slide, its stones and what hangs in the air | The project's own | `assets/mountainfall/near/CREDITS.md` |
+| 4 surfaces: Seaside Rock, Rock Boulder Dry, Rock Ground, Snow 02 | [Poly Haven](https://polyhaven.com/license), CC0 1.0 | `assets/mountainfall/models/CREDITS.md` names each asset, its authors and its link |
+| Wind on a mountain top (felix.blume), footsteps on snow (xkeril), footsteps on broken stone (FabrizioRecchi) | [Freesound](https://freesound.org/), CC0 1.0 | `assets/mountainfall/audio/CREDITS.md` names each recording, its author and its link |
+
+The firs, the snags and the saplings are the shared plants kit's, credited once in the kit.
+The slip surfaces, the blocks and the course of those seconds follow the U.S. Geological Survey's studies of the landslide and the blast (`docs/design/mountainfall.md`, Sources).
+
 ## Hyperbolic City
 
 A stone town on a hyperbolic plane, its streets along the edges of the order-3 heptagonal tiling, under a noon sun.
@@ -2089,6 +2274,34 @@ Every molecule's shape is cut by the page from the atoms of a measured structure
 
 The structures were fetched and laid in the place's frames by `tools/kinesin-pdb.py`.
 
+## A Ribosome Building a Protein (the ribosome world)
+
+A human ribosome making the beta chain of haemoglobin from its messenger RNA, a billion times its size.
+Every molecule's shape is cut from the atoms of a measured structure in the Protein Data Bank; the sound is recorded.
+
+| Use | Source | Credits |
+|---|---|---|
+| The human ribosome, its transfer RNAs, elongation and release factors and messenger in each state of the cycle, the chain in the tunnel, haemoglobin and a red cell's other proteins | [RCSB Protein Data Bank](https://www.rcsb.org/) (wwPDB data, CC0 1.0) | `assets/ribosome/mol/CREDITS.md` names each entry, its title and its authors' publication |
+| The message: human beta-globin's messenger RNA, NM_000518.5 | [NCBI Reference Sequence](https://www.ncbi.nlm.nih.gov/nuccore/NM_000518.5) (public domain) | `assets/ribosome/mol/CREDITS.md` |
+| The decoder of the packed surfaces | [meshoptimizer](https://github.com/zeux/meshoptimizer), Copyright (c) 2016-2026 Arseny Kapoulkine (MIT License) | `src/models/vendor/LICENSE-meshoptimizer.md` |
+
+The structures were laid on one another, cut to surfaces and lit by the tools named `tools/ribosome-*`.
+
+## A Bacterial City (the biofilm world)
+
+A living film of bacteria on a wet stone in a stream, a million times its size.
+Its cells, its towers and its light are grown by this project's own tool from published measurements of real films; the stone, the sky over the stream and the sound are from others.
+
+| Use | Source | Credits |
+|---|---|---|
+| The stone's crystal face (`assets/biofilm/tex/crystal_c.webp`, `crystal_n.jpg`) | [Marble Rock 02](https://polyhaven.com/a/marble_rock_02) by Amal Kumar, Poly Haven (CC0 1.0) | `assets/biofilm/tex/CREDITS.md` |
+| The stone's grain (`assets/biofilm/tex/grain_c.webp`, `grain_n.jpg`) | [Rock Boulder Dry](https://polyhaven.com/a/rock_boulder_dry) by Dimitrios Savva and Rico Cilliers, Poly Haven (CC0 1.0) | `assets/biofilm/tex/CREDITS.md` |
+| The sky and the trees over the stream, seen through the water (`assets/biofilm/sky/sky.webp`) | [Stream](https://polyhaven.com/a/stream) by Greg Zaal, Poly Haven (CC0 1.0) | `assets/biofilm/sky/CREDITS.md` |
+| The stream (`assets/biofilm/audio/stream.mp3`): a hydrophone held under a few stones in a riffle of a brook | [Freesound 828912](https://freesound.org/people/Sadiquecat/sounds/828912/) by Sadiquecat (CC0 1.0) | `assets/biofilm/audio/CREDITS.md` |
+| The soft steps on the cells (`assets/biofilm/audio/step_1.mp3` to `step_4.mp3`) | [Freesound 770095](https://freesound.org/people/Vrymaa/sounds/770095/) by Vrymaa (CC0 1.0) | `assets/biofilm/audio/CREDITS.md` |
+
+The city's files (`assets/biofilm/city/`) are this project's own, made by `tools/biofilm-grow.mjs`.
+
 ## A Capillary
 
 Its sound comes from two recordings their authors released into the public domain (CC0 1.0), kept as files beside the page in `assets/capillary/audio/`.
@@ -2111,6 +2324,34 @@ Its sound is recorded; the leaf, its cells and chloroplasts, the water bear, the
 
 The recordings were cut and levelled by `tools/place-audio.py` from `tools/tardigrade-audio.json`.
 The light micrographs, the electron micrographs and the photograph it was judged against (a woodland moss's leaf cells and margin, living and fixed tardigrades, drops on moss; Wikimedia Commons) were only looked at and are not part of the page: `tools/tardigrade-refs.py` lists the searches.
+
+## A Diatom Ocean
+
+Sunlit seawater in a spring bloom, seen by a visitor shrunk until one micrometre is two centimetres: diatoms, marine snow and a copepod.
+Its sound is recorded; the diatoms and the lace of their shells, the copepod, the marine snow, the water and its light are worked out by the page.
+
+| Use | Source | Credits |
+|---|---|---|
+| 2 recordings: the sea under water through a hydrophone, water moved past a hydrophone | [Freesound](https://freesound.org/), CC0 1.0 | `assets/diatoms/audio/CREDITS.md` names each recording, its author and its link |
+
+The recordings were cut and levelled by `tools/place-audio.py` from `tools/diatoms-audio.json`.
+The shells' plans follow Ernst Haeckel's plate of diatoms in Kunstformen der Natur (1904, public domain) and light and electron micrographs of each kind.
+Those micrographs, the photographs of living plankton and the plates (Wikimedia Commons and iNaturalist) were only looked at and are not part of the page: `tools/diatoms-refs.py` and `tools/diatoms-refs-inat.py` list the searches.
+
+## A Butterfly's Wing
+
+The wing's outline, veins and worn places are read from a museum's photograph of a Morpho didius, and the light of the forest round it from a photographed environment.
+They are kept as files beside the page, in `assets/morpho/`.
+
+| Use | Source | Credits |
+|---|---|---|
+| The wing's outline, its veins, its lost scales and the folds of its membrane | [Auckland Museum Collections](https://commons.wikimedia.org/wiki/File:Morpho_grasseia_godartii_didius_(48723592371).jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), adapted | `assets/morpho/wing/CREDITS.md` |
+| The forest round it and its light | [Rainforest Trail](https://polyhaven.com/a/rainforest_trail), Poly Haven, CC0 | `assets/morpho/env/CREDITS.md` |
+
+| The air, the beat, the steps | Recordings by felix.blume, Cultureshock007 and devy32 on [Freesound](https://freesound.org), CC0 | `assets/morpho/audio/CREDITS.md` |
+
+The maps were made by `tools/morpho-wing.py` and the forest spread out of focus by `tools/morpho-env.py`.
+The scales, their ridges, their colour and how they move are made by the page, from published measurements (`docs/design/morpho.md`).
 
 ## A Snow Crystal Growing
 
