@@ -1,8 +1,8 @@
 ---
 title: News Aggregator
-summary: A self-hosted news reader that merges Reddit and RSS into one feed, ranked so no source buries the rest, with an LLM layer for neutral headlines that is currently switched off
+summary: A self-hosted news reader that merges Reddit, RSS and Twitter into one feed, ranked so no source buries the rest, with an LLM layer for neutral headlines that is currently switched off
 started: 2024-11-10
-updated: 2026-11-07
+updated: 2026-12-16
 type: web-app
 stack:
   - Python
@@ -27,9 +27,9 @@ architecture:
 
 ## Overview
 
-News Aggregator pulls Reddit, RSS and a few other kinds of source into one feed that I read instead of the sites themselves.
+News Aggregator pulls Reddit, RSS and a few other kinds of source into one feed of my own.
 It runs on my home server as a Docker Compose stack: six Python services, an nginx front end and Postgres 16.
-On 8 November 2026 it was following 225 sources and holding 56,233 items from the last 30 days, 9,517 from Reddit and 46,716 from RSS, so about 1,900 new items a day.
+On 16 December 2026 it was following about 255 sources and holding about 57,000 items from the last 30 days, nearly all of them from RSS and Reddit, so about 1,900 new items a day.
 
 The code is private.
 This page describes it; there is no repository to link.
@@ -60,8 +60,8 @@ The early versions of this one were mostly fresh Reddit posts with a score of 1.
 
 - Reddit goes through my Search Gateway, so this app holds no Reddit credentials. Listings default to hot, 25 posts a subreddit, one subreddit at a time.
 - RSS and Atom are parsed directly, and article bodies are extracted through the gateway. Hacker News items get their comments from the Algolia API.
-- Twitter/X profiles and arbitrary web pages also go through the gateway, but neither is producing items right now (see Limits).
-- A scheduler service owns the cadence: Reddit and Twitter every 30 minutes, RSS hourly, custom web sources every 70 minutes, with per-source overrides. An hourly job settles each Reddit post's score once it is about 36 hours old. Items older than 30 days are deleted nightly.
+- Twitter/X profiles go through the gateway too, and so do sites that have no feed, whose listing pages it reads.
+- A scheduler service owns the cadence: Reddit and Twitter every 30 minutes, RSS hourly, sites without a feed every 70 minutes, with per-source overrides. An hourly job settles each Reddit post's score once it is about 36 hours old. Items older than 30 days are deleted nightly.
 
 ### Ranking
 
@@ -72,8 +72,8 @@ A source that falls behind its share gets a bounded catch-up bonus, so it surfac
 
 The version before this one buried slow sources completely.
 The first tweet sat at position 62 and five followed accounts were nowhere in the top 200, because a recency handicap cost a nine-hour-old tweet more than any engagement could earn back, and the only anti-dominance rule never fired.
-With fair share, all 19 sources in the test pool appear by about position 67 and the first tweet lands at 8.
-The median age of the top 30 moved from 8.5 hours to 8.6.
+The first fair-share version still let Reddit take 48 of the first 100 places, because it enforced the shares source by source and never for the type as a whole.
+Since 6 December 2026 it does both, and on 16 December the first 100 items were 35 from RSS, 31 from Reddit, 22 from Twitter and 12 from sites without a feed, with the first tweet in third place.
 
 ### The LLM layer
 
@@ -102,9 +102,8 @@ Much of the recent work has been upkeep on a stack that runs around the clock.
 
 ## Limits
 
-- The LLM layer is switched off. Enrichment is off by default for new sources, and none of the 56,233 items in the current 30-day window has a rewritten headline, so the de-sensationalizing described above is built but not running.
-- Twitter/X is not producing anything. Its sources show no items in the current window; it depends on a nitter provider that keeps breaking.
+- The LLM layer is switched off. Enrichment is off for every source and by default for new ones, and no item in the current 30-day window has a rewritten headline, so the de-sensationalizing described above is built but not running.
+- The same story from two sources shows up twice: duplicates are only caught within one source.
 - RSS descriptions sometimes show raw HTML in the card views.
-- About 54% of recent Reddit posts trip the low-engagement penalty, so Reddit fills about 29% of the feed against its 35% target.
 - It is single-user, with no authentication, and only reachable on my own network.
 - Two goals from the original notes were never built: fact-checking, and a user prompt that sets the rewriting style.
