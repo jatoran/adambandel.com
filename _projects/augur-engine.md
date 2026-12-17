@@ -36,7 +36,7 @@ Augur Engine is a financial data pipeline built on Dagster.
 It pulls market prices, SEC filings, government records and economic data from more than 30 sources, none of them paid, and refines them through Bronze, Silver and Gold tiers (the Medallion Architecture) into ClickHouse tables for quantitative analysis.
 
 On top of the data sits a strategy lab.
-LLM agents write investment strategies as JSON, backtest them without seeing the future, and paper-trade them forward as new data lands.
+LLM agents write investment strategies as JSON, backtest them without seeing the future, and paper-trade them forward on newer data each time they are re-run.
 Four paper firms, each with its own $1M paper book and allocation rules, decide which of those strategies to fund.
 The data is broad on purpose, covering SEC filings, Congressional bills, lobbying records, institutional holdings and macro indicators, so that the agents can look for trading signals beyond price.
 
