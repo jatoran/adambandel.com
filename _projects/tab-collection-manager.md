@@ -39,11 +39,11 @@ The data lives in IndexedDB, and every change goes through the service worker, w
 
 ## Screenshots
 
-![The new tab page, with libraries on the left, saved collections in the middle and the open windows on the right](/images/projects/tab-collection-manager/screenshot-1.png){: style="max-width: 100%; height: auto;"}
+![The new tab page, with libraries on the left, saved collections in the middle and the open windows on the right](/images/projects/tab-collection-manager/screenshot-1.png)
 
-![Dragging an open tab from the right pane into a collection](/images/projects/tab-collection-manager/screenshot-2.png){: style="max-width: 100%; height: auto;"}
+![Dragging an open tab from the right pane into a collection](/images/projects/tab-collection-manager/screenshot-2.png)
 
-![The toolbar popup, which saves the whole window or the current tab](/images/projects/tab-collection-manager/screenshot-3.png){: style="width: 400px; max-width: 100%; height: auto;"}
+![The toolbar popup, which saves the whole window or the current tab](/images/projects/tab-collection-manager/screenshot-3.png){: style="width: 400px;"}
 
 ## Problem
 
