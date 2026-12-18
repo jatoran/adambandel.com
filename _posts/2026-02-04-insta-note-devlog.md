@@ -1,7 +1,7 @@
 ---
 title: "Devlog: InstaNote"
 date: 2026-02-04
-project: instanote
+project: inboxit
 ---
 
 InstaNote is a quick capture app. Tap the widget, the keyboard is already up, type, send. It goes straight to my own email.
