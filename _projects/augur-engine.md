@@ -63,7 +63,7 @@ The firms draw on that one pool with different styles:
 - Cascade Capital: a thematic book built around bottlenecks in the AI supply chain
 
 Each firm session is a Claude Code session that is told to read only its own firm's books.
-The agent makes the judgment calls, like retiring a strategy.
+The agent makes the judgment calls, like retiring a strategy for its firm.
 A deterministic allocator decides how much paper money moves and logs every trade.
 
 The books start on 6 July 2026, and the firms ran 25 sessions from 9 July through 14 August.
@@ -101,7 +101,7 @@ Of the first 33 strategies, 26 were written in July 2026 with start dates weeks 
 Since 10 July, a strategy with a past start date has to be written by a separate subagent that gets only a locked spec and the cutoff date, with no web access.
 None has been added since, so the rule has not been used yet.
 
-### News tone that predicted nothing
+### News tone with no link to returns
 
 GDELT, a global news feed, came out of the pipeline on 8 November 2026.
 It took about a third of the stack's disk, and its daily tone showed no relationship with same-day, 1-, 5- or 21-day returns over 182 days.

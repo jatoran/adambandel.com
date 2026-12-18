@@ -29,7 +29,7 @@ I wanted something I could give a URL to that would do the rest.
 ## How it works
 
 - Bulk add takes one link or title per line. Links from sites like YouTube, IMDb, Spotify, Goodreads and Steam are recognized, and plain titles are searched for and ranked.
-- Details come from the service that fits the type: TMDB for movies and shows, IGDB for games, Open Library for books, MusicBrainz for music, AniList for anime, MangaDex for manga, iTunes and PodcastIndex for podcasts.
+- Details come from services that fit the type, such as TMDB and TVMaze for shows, IGDB for games, Open Library for books, MusicBrainz for music, AniList for anime, MangaDex for manga, and iTunes and PodcastIndex for podcasts.
 - A model reads each item, including a video's transcript when there is one, and fills in the summary, keywords, moods and entities.
 - Search works by words and by meaning, so "find me something like that documentary about space" can find an item without its title.
 - Channels, shows and feeds are checked for new entries, weekly by default, and a New Releases page lists them.

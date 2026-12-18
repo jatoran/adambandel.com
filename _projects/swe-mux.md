@@ -32,7 +32,7 @@ Finding the one sitting on a question was, and so was answering it away from the
 
 ## What it does
 
-- The same keys and controls work in every agent: Shift+Enter for a new line, Ctrl+Backspace to delete a word, the same submit, the same paste (images too), and the same text selection and click-to-place-the-cursor.
+- The same keys and controls work in Claude Code, Codex, opencode, pi and oh-my-pi: Shift+Enter for a new line, Ctrl+Backspace to delete a word, the same submit, the same paste (images too), and the same text selection and click-to-place-the-cursor.
 - A compact sidebar lists every project and its sessions with each one's state: working, idle, or waiting on you and why.
 - The phone has git diff review, files, notes, a row of extra keys, and a push notification when an agent needs a decision. It can also open a dev server running on the host.
 - Hands-free voice control sends a message, interrupts an agent, reads the last reply aloud or starts a new agent. I use it while jogging and driving without looking at my phone.
@@ -53,7 +53,7 @@ That logic is tested against 71 recordings of real sessions.
 
 A separate process owns the terminals, so the daemon, the server behind the app, can restart and the app can update underneath them.
 My own daemon started 619 times in the 104 days its log covered up to 6 November.
-A reboot or a power loss still ends the live processes; what survives is the transcript and enough state to resume each agent.
+A reboot, a power loss or that process dying still ends the live processes; what survives is the transcript and enough state to resume each agent.
 
 ### Agents land their own branches
 

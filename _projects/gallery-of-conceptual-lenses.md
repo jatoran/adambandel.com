@@ -33,7 +33,7 @@ But if you want the model to be more creative, you want it searching through thi
 2. Lenses that aren't relevant enough to the problem are dropped.
 3. It starts from the lens most similar to the problem, then keeps adding whichever remaining one is farthest from its nearest already-chosen lens. Any two lenses have to be at least 0.15 cosine distance apart.
 
-A heatmap and a 2D plot show how far apart the picks are.
+A heatmap shows how much any two picks overlap, and a 2D plot lays them out around the problem.
 It runs as a Streamlit page, or from the command line for batch runs.
 
 ## Problems and fixes

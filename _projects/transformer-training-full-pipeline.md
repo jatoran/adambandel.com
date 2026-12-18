@@ -20,7 +20,7 @@ The point is to work through each stage of building a model, on modest hardware.
 ## Where it stands
 
 - A 350M-parameter trial model was pretrained and instruction-tuned in June and July 2025, on a single rented GPU. The first run failed partway; the second ran to its final step, 20,100 steps of about a million tokens each.
-- The curation pipeline passes an end-to-end test on small samples. The full run hasn't started.
+- As of October 2025, the curation pipeline passes an end-to-end smoke test on small samples. The full run hasn't started.
 - The plan is a 1B-parameter model trained on 40 billion curated tokens. It has not been trained.
 
 ## Curating the data
@@ -35,7 +35,7 @@ Changing a filter means editing YAML and re-running only the stages it affects.
 The stages run from cheapest to most expensive:
 
 1. Convert more than 20 datasets to one schema, clean the text, and replace personal information
-2. Filter out exact duplicates and anything that isn't English
+2. Filter out exact duplicates, then filter by language
 3. Score quality, and filter out benchmark test data
 4. Filter out near-duplicates
 5. Score perplexity with GPT-Neo and Phi-2, and tag toxicity

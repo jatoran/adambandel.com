@@ -20,11 +20,12 @@ The code context part outlived it as its own app, [Code Context Builder](/projec
 
 ## Why I built it
 
-I wanted to string predefined prompts together and reuse them by changing only the variables, instead of keeping several versions of each one and pasting code into them.
+Working with prompts means keeping several versions of each one and pasting code into them.
+I wanted to string predefined prompts together and reuse them by changing only the variables.
 
 ## How it works
 
-- Variables come in three scopes: global, per flow, and code context. They can contain other variables, with a check for loops.
+- Variables come in three scopes: global, per flow, and code context. Most can contain other variables, with a check for loops.
 - Code context variables update when the source files change.
 - Several flows can be open side by side.
 - Flows and nodes keep their earlier versions.

@@ -28,6 +28,7 @@ Imageboard content also doesn't last: threads get pruned, and their media disapp
 
 ## How it works
 
+- It syncs a source when asked, or once a day when automatic refresh is switched on.
 - It is built to be a polite client: rate limits per site, backoff that respects `Retry-After`, and by default at most one automatic refresh per source a day.
 - Refresh jobs sit in a queue in SQLite, so they survive a restart. Each source gets its own time of day, and a source that is plainly gone, like a banned subreddit, is switched off instead of retried.
 - Reddit and gallery-dl go through my [Search Gateway](/projects/search-gateway/), so this app holds no Reddit credentials.

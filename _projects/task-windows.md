@@ -27,7 +27,7 @@ Most of them also have no sense of capacity, so it's easy to overcommit without 
 - Everything moves by drag and drop. Holding Shift, Ctrl or Alt during a drag sets a task's points, context or project instead of moving it, which keeps those controls off the screen.
 - A task that spans several windows shows as a faded copy in each later one. The copies are drawn from the one stored task.
 - Capacity is also added up over three windows in a row, so a heavy stretch shows even when no single window looks overloaded.
-- The day changes at 4 AM instead of midnight, so late work counts toward the day before.
+- The day changes at 4 AM Central time instead of midnight, so late work counts toward the day before.
 - Edits show immediately and roll back if the save fails.
 
 The data is a JSON file.

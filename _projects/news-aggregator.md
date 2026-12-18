@@ -33,7 +33,7 @@ The early versions were mostly fresh Reddit posts with a score of 1.
 
 ### Sources
 
-Reddit and Twitter refresh every 30 minutes, RSS every hour, and sites without a feed every 70 minutes.
+By default, Reddit and Twitter refresh every 30 minutes, RSS every hour, and sites without a feed every 70 minutes.
 Reddit, Twitter, article text and the sites without a feed come through my [Search Gateway](/projects/search-gateway/).
 Items older than 30 days are deleted.
 
@@ -48,6 +48,7 @@ A source that falls behind its share gets a limited bonus, so it surfaces withou
 ### Preference rules
 
 Rules boost or bury items by category, keyword, title, source, concept or sentiment.
+They feed the preference score, which is one of the sort orders.
 
 ### Neutral headlines
 
@@ -65,7 +66,7 @@ On 16 December the first 100 items were 35 from RSS, 31 from Reddit, 22 from Twi
 
 ### A table that grew on every refresh
 
-Reddit comment counts were inserted on every refresh instead of updated: 3.98 million rows for 2,800 comments.
+Reddit comment metrics were inserted on every refresh instead of updated: 3.98 million rows for 2,800 comments.
 Fixing that took the database from 1.5 GB to 120 MB.
 
 ### Slow scoring

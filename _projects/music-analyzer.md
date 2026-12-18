@@ -26,7 +26,7 @@ The existing tools either did one thing, like beat detection, or only worked off
 
 ## How it works
 
-1. Live analysis always runs AST, a model that recognizes sounds, and measures the spectrum. More can be switched on: CLAP for genre and instruments, CREPE for pitch, Demucs for separating the instruments, emotion2vec for mood, and beat and chord tracking.
+1. Live analysis always runs AST, a model that recognizes sounds, and measures the spectrum. More can be switched on: CLAP for matching the sound to 306 plain-language labels, such as genres, CREPE for pitch, Demucs for separating the instruments, emotion2vec for mood, and beat and chord tracking.
 2. When the recording stops, a pass over the whole file measures tempo, key, stem balance and loudness once.
 3. Gemini 3 Flash listens to the audio and returns the genres, instruments, drums, vocals and structure. It gets the whole track up to 200 seconds, and otherwise the first 90 seconds plus a minute from the middle and a minute from the end.
 4. Where the sources disagree, they are trusted in a fixed order: any guidance you gave before the analysis, then Gemini, then the measured numbers, then the local models. Each field records which source won.
@@ -50,7 +50,7 @@ The first excerpt it gets is now 90 seconds instead of 60, and its instructions 
 
 ### Short, generic lyrics
 
-The first version wrote the whole prompt in one 2,048-token call, and the lyrics ran out of room.
+The first LLM version wrote the whole prompt in one 2,048-token call, and the lyrics ran out of room.
 Splitting it into two calls, each with its own budget, fixed that.
 
 ### Recordings cut short
@@ -68,5 +68,5 @@ Models load only when switched on, and the heavier ones run on every third or fi
 - No real tracks have been labeled for the test script yet, so its accuracy on real music has not been measured. The whole-file measurements were checked on synthetic audio, like a click track and a drone.
 - Windows only, and the local models are set up for an NVIDIA GPU.
 - Without my Generative Gateway running, a simpler rule-based builder writes the prompt, with no Gemini listening behind it.
-- Recordings are capped at about 12 minutes and uploads at 50 MB.
+- The audio kept from a recording is capped at about 12 minutes, and uploads at 50 MB.
 - It is single-user and runs on localhost.

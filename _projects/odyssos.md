@@ -14,7 +14,7 @@ stack:
 
 You train in four realms (Force, Wisdom, Energy and Divine), conquer zones across a series of worlds, climb a ladder of tournament fighters, and collect artifacts, all to raise one number: your power level.
 A rebirth resets your run for a permanent multiplier, and there are three tiers of it, each resetting more than the last.
-Automation, which you earn along the way, takes over the buying, the zones, the tournament and eventually the rebirths themselves.
+Automation, which you earn along the way, takes over the buying, the zones, the tournament and, under conditions you set, the rebirths themselves.
 
 It is at version 0.9.4, still marked beta.
 The same build is on itch.io and Game Jolt, and galaxy.click and IncrementalDB list it.
@@ -30,7 +30,7 @@ I had also never released a game, and I wanted this one published and in front o
 
 It took the better part of a year, and I released it in March 2024.
 Reviews were mixed, and the negative ones were almost all about balancing.
-The praise was for the gameplay: by November 2026 galaxy.click alone counted about 18,000 plays and 16,000 hours.
+The praise was for the gameplay, and players logged a lot of hours: by November 2026 galaxy.click alone counted about 18,000 plays and 16,000 hours.
 
 Version 0.9.0, in October 2026, was the first update since July 2024.
 It included a full balancing pass, added the second and third rebirth tiers and the Divine realm, and gave Worlds 4 to 13 real costs.

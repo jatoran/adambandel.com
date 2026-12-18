@@ -24,7 +24,7 @@ I wanted to see whether survival strategies could come out of neural networks sh
 
 ## What happens
 
-- Prey evolve to move faster when there are a lot of predators.
+- Prey evolve to move faster when predator pressure is high.
 - Predators evolve better perception when prey get harder to catch.
 - Rain makes plants spawn 1.5 times as fast, and that abundance drives population cycles.
 

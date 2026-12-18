@@ -22,7 +22,7 @@ Phone numbers come in inconsistent formats, emails need validating, company name
 There are lots of tools for this, and probably some better ones, but I wanted a node-based flow.
 
 I also wanted to save a workflow that comes up often and run it again.
-Trade show leads are an example: the import comes up constantly, and the lead scanner formats, the reps' notes and the amount of data are different each time.
+Trade show leads are an example: if a company does several shows a month, the import comes up constantly, and the lead scanner formats, the reps' notes and the amount of data are different each time.
 
 I use it consistently, and it saves me hours on each list I have to upload.
 
