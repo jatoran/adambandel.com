@@ -5,83 +5,38 @@ permalink: /projects/
 ---
 
 <style>
-.project-title {
-    color: #073642;
-    text-decoration: none;
+.project-list {
+    list-style: none;
+    border-top: 1px solid var(--border);
 }
-.project-title:hover {
-    text-decoration: underline;
+.project-list li {
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--border);
 }
-.project-header {
-    display: flex;
-    align-items: baseline;
-    gap: 0.75rem;
-    margin-bottom: 1.25rem;
+.project-list a {
+    font-size: 1.02rem;
+    font-weight: 600;
+    color: var(--ink);
+    border-bottom: 0;
 }
-.project-header h2 {
-    margin-bottom: 0;
+.project-list a:hover {
+    color: var(--accent);
 }
-.project-date {
-    color: #93a1a1;
-    font-size: 0.9rem;
-    font-weight: normal;
-}
-.related-posts {
-    margin-top: 1rem;
-    padding-left: 0;
-}
-.related-posts li {
-    margin-bottom: 0.5rem;
-}
-.pagination-nav {
-    margin-top: 3rem;
-    padding-top: 2rem;
-    border-top: 1px solid #eee8d5;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-.pagination-nav a {
-    color: #657b83;
-    text-decoration: none;
-    border-bottom: 1px dotted #93a1a1;
-}
-.pagination-nav a:hover {
-    color: #268bd2;
-    border-bottom: 1px solid #268bd2;
-}
-.page-info {
-    color: #93a1a1;
-    font-size: 0.9rem;
+.project-list p {
+    font-size: 0.93rem;
+    line-height: 1.5;
+    margin: 0.1rem 0 0;
 }
 </style>
 
 <h1>Projects</h1>
 
 {% assign sorted_projects = site.projects | sort: "updated" | reverse %}
+<ul class="project-list">
 {% for project in sorted_projects %}
-<section style="margin-bottom: 3rem;">
-    <div class="project-header">
-        <h2><a href="{{ project.url }}" class="project-title">{{ project.title }}</a></h2>
-        {% if project.updated %}<span class="project-date">{{ project.updated | date: "%b %Y" }}</span>{% endif %}
-    </div>
-    <p>{{ project.summary }}</p>
-
-    {% assign project_slug = project.url | split: "/" | last %}
-    {% assign related = site.posts | where: "project", project_slug | sort: "date" | reverse %}
-
-    {% if related.size > 0 %}
-    <div style="margin-top: 1rem; font-size: 0.9rem;">
-        <strong>Related posts:</strong>
-        <ul class="list related-posts">
-        {% for post in related %}
-            <li>
-                <span class="date">{{ post.date | date: "%b %d, %Y" }}</span>
-                <a href="{{ post.url }}">{{ post.title }}</a>
-            </li>
-        {% endfor %}
-        </ul>
-    </div>
-    {% endif %}
-</section>
+    <li>
+        <a href="{{ project.url }}">{{ project.title }}</a>
+        <p>{{ project.summary }}</p>
+    </li>
 {% endfor %}
+</ul>

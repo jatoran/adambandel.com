@@ -2,52 +2,24 @@
 layout: default
 ---
 
-<style>
-.discussions {
-    margin-top: 3rem;
-    padding-top: 2rem;
-    border-top: 1px solid #eee8d5;
-}
-.discussions h3 {
-    font-size: 1rem;
-    margin-bottom: 0.75rem;
-    color: #93a1a1;
-}
-.discussions ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    gap: 1.5rem;
-    flex-wrap: wrap;
-}
-.discussions li {
-    margin: 0;
-}
-</style>
-
 <article>
     <h1>{{ page.title }}</h1>
-    <div class="meta">
+    <p class="meta">
         {{ page.date | date: "%B %d, %Y" }}
         {% if page.project %}
             {% assign project = site.projects | where_exp: "p", "p.url contains page.project" | first %}
             {% if project %}
-                • Related to <a href="{{ project.url }}">{{ project.title }}</a>
+                &middot; Related to <a href="{{ project.url }}">{{ project.title }}</a>
             {% endif %}
         {% endif %}
-    </div>
+    </p>
 
+    <div class="prose">
     {{ content }}
+    </div>
 
     {% if page.discussions %}
-    <div class="discussions">
-        <h3>Discuss:</h3>
-        <ul>
-        {% for discussion in page.discussions %}
-            <li><a href="{{ discussion.url }}" target="_blank" rel="noopener noreferrer">{{ discussion.name }}</a></li>
-        {% endfor %}
-        </ul>
-    </div>
+    <hr>
+    <p class="meta">Discussion: {% for discussion in page.discussions %}<a href="{{ discussion.url }}" target="_blank" rel="noopener noreferrer">{{ discussion.name }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
     {% endif %}
 </article>

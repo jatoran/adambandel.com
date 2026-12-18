@@ -5,6 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% if page.title %}{{ page.title }} - {% endif %}Adam Bandel</title>
     <style>
+        /* Colors, header and list styles match the home page (index.html), which has its own copy. */
+        :root {
+            --bg: #fdf6e3;
+            --surface: #f8f1dc;
+            --border: #e5dec8;
+            --border-hover: #cbbfa0;
+            --ink: #073642;
+            --body: #586e75;
+            --muted: #657b83;
+            --faint: #839496;
+            --accent: #268bd2;
+            --accent-hover: #2aa198;
+            --page: 960px;      /* pictures, code and tables */
+            --measure: 46rem;   /* text, 75 to 90 characters a line */
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -13,122 +29,134 @@
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            line-height: 1.7;
-            color: #657b83;
-            background: #fdf6e3;
-            max-width: 760px;
+            line-height: 1.6;
+            color: var(--body);
+            background: var(--bg);
+            max-width: var(--page);
             margin: 0 auto;
-            padding: 3rem 2rem;
+            padding: 2.5rem 1.5rem 3.5rem;
+            overflow-wrap: break-word;
+            -webkit-font-smoothing: antialiased;
         }
 
-        header {
-            margin-bottom: 2rem;
+        /* Header */
+        .site-header {
+            padding-bottom: 1rem;
+            margin-bottom: 2.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .site-header nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem 1.25rem;
+            font-size: 0.95rem;
+        }
+
+        .site-header a {
+            color: var(--muted);
+            border-bottom: 1px solid transparent;
+            padding-bottom: 1px;
+        }
+
+        .site-header .nav-home {
+            margin-right: auto;
+            font-weight: 600;
+        }
+
+        .site-header .nav-home,
+        .site-header a[aria-current] {
+            color: var(--ink);
+        }
+
+        .site-header a:hover {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+        }
+
+        /* Text */
+        h1, h2, h3, h4 {
+            color: var(--ink);
+            font-weight: 600;
+            line-height: 1.3;
         }
 
         h1 {
-            font-size: 1.75rem;
-            font-weight: 600;
+            font-size: 1.9rem;
+            letter-spacing: -0.01em;
             margin-bottom: 1rem;
-            color: #073642;
-        }
-
-        nav {
-            margin-bottom: 1.5rem;
-        }
-
-        nav a {
-            color: #657b83;
-            text-decoration: none;
-            margin-right: 1.25rem;
-            font-size: 0.95rem;
-            border-bottom: 1px dotted #93a1a1;
-        }
-
-        nav a:hover {
-            color: #268bd2;
-            border-bottom: 1px solid #268bd2;
-        }
-
-        .separator {
-            border: 0;
-            border-top: 2px dotted #eee8d5;
-            margin: 2rem 0 3rem 0;
-        }
-
-        main {
-            margin-bottom: 4rem;
         }
 
         h2 {
-            font-size: 1.5rem;
-            font-weight: 600;
-            margin-bottom: 1.25rem;
-            color: #073642;
+            font-size: 1.35rem;
+            margin: 2.5rem 0 0.75rem;
         }
 
         h3 {
-            font-size: 1.2rem;
-            font-weight: 600;
-            margin-bottom: 1rem;
-            margin-top: 2rem;
-            color: #073642;
+            font-size: 1.08rem;
+            margin: 1.6rem 0 0.35rem;
         }
 
         p {
             margin-bottom: 1rem;
-            line-height: 1.7;
-            color: #657b83;
         }
 
         a {
-            color: #268bd2;
+            color: var(--accent);
             text-decoration: none;
-            border-bottom: 1px dotted #93a1a1;
+            border-bottom: 1px dotted var(--faint);
         }
 
         a:hover {
-            color: #2aa198;
-            border-bottom: 1px solid #2aa198;
+            color: var(--accent-hover);
+            border-bottom: 1px solid var(--accent-hover);
         }
 
-        .list {
-            list-style: none;
+        main ul:not([class]),
+        main ol:not([class]) {
+            margin: 0 0 1rem 1.4rem;
         }
 
-        .list li {
-            margin-bottom: 0.75rem;
-            display: flex;
-            gap: 1.5rem;
-        }
-
-        .date {
-            color: #93a1a1;
-            flex-shrink: 0;
-            width: 105px;
-            font-size: 0.9rem;
-        }
-
-        .list a {
-            color: #657b83;
-            text-decoration: none;
-            border-bottom: 1px dotted #93a1a1;
-        }
-
-        .list a:hover {
-            color: #268bd2;
-            border-bottom: 1px solid #268bd2;
-        }
-
-        main ul:not(.list),
-        main ol {
-            margin-left: 2rem;
-            margin-bottom: 1rem;
-            padding-left: 0;
-        }
-
-        main ul:not(.list) li,
-        main ol li {
+        main ul:not([class]) li,
+        main ol:not([class]) li {
             margin-bottom: 0.5rem;
+        }
+
+        main hr {
+            border: 0;
+            border-top: 1px solid var(--border);
+            margin: 2.5rem 0;
+        }
+
+        blockquote {
+            border-left: 3px solid var(--border-hover);
+            padding-left: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Text keeps to --measure; pictures, code and tables use the whole page. */
+        main > p,
+        main > ul:not([class]),
+        main > ol:not([class]) {
+            max-width: var(--measure);
+        }
+
+        .prose {
+            font-size: 1.08rem;
+            line-height: 1.7;
+        }
+
+        .prose > p,
+        .prose > ul,
+        .prose > ol,
+        .prose > blockquote,
+        .prose > h2,
+        .prose > h3 {
+            max-width: var(--measure);
+        }
+
+        .prose > :first-child {
+            margin-top: 0;
         }
 
         main img {
@@ -136,58 +164,173 @@
             height: auto;
         }
 
-        main pre {
-            overflow-x: auto;
+        a:has(> img) {
+            border-bottom: 0;
         }
 
-        footer {
-            margin-top: 6rem;
-            color: #93a1a1;
-            font-size: 0.85rem;
+        .prose img {
+            display: block;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+        }
+
+        .prose > p:has(> img:only-child) {
+            max-width: none;
+            margin: 1.5rem 0;
+        }
+
+        code {
+            font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+            font-size: 0.88em;
+            line-height: 1;
+            background: var(--surface);
+            border-radius: 3px;
+            padding: 0.1em 0.3em;
+        }
+
+        main pre {
+            overflow-x: auto;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 0.9rem 1.1rem;
+            margin: 0 0 1.25rem;
+            font-size: 0.86rem;
+            line-height: 1.55;
+        }
+
+        main pre code {
+            font-size: inherit;
+            line-height: inherit;
+            background: none;
+            padding: 0;
+            overflow-wrap: normal;
+        }
+
+        main table {
+            display: block;
+            max-width: 100%;
+            overflow-x: auto;
+            border-collapse: collapse;
+            margin-bottom: 1.25rem;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        main th,
+        main td {
+            text-align: left;
+            vertical-align: top;
+            padding: 0.45rem 1.25rem 0.45rem 0;
+            border-bottom: 1px solid var(--border);
+            overflow-wrap: normal;
+        }
+
+        main th {
+            color: var(--ink);
+            font-weight: 600;
         }
 
         .meta {
-            color: #93a1a1;
-            font-size: 0.9rem;
-            margin-bottom: 1.5rem;
+            color: var(--muted);
+            font-size: 0.92rem;
+            margin-bottom: 1.75rem;
         }
 
-        @media (max-width: 600px) {
+        /* Lists of posts */
+        .post-list {
+            list-style: none;
+        }
+
+        .post-list li {
+            display: flex;
+            align-items: baseline;
+            gap: 1.1rem;
+            padding: 0.35rem 0;
+        }
+
+        .post-date {
+            color: var(--muted);
+            flex-shrink: 0;
+            width: 98px;
+            font-size: 0.85rem;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .post-list a {
+            color: var(--body);
+            border-bottom-color: var(--border-hover);
+        }
+
+        .post-list a:hover {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+        }
+
+        .site-footer {
+            margin-top: 4rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border);
+            color: var(--faint);
+            font-size: 0.82rem;
+        }
+
+        @media (max-width: 680px) {
             body {
-                padding: 2rem 1rem;
+                padding: 1.25rem 1rem 2.5rem;
             }
 
-            .list li {
+            .site-header {
+                padding-bottom: 0.85rem;
+                margin-bottom: 1.75rem;
+            }
+
+            .site-header nav {
+                gap: 0.5rem 1rem;
+            }
+
+            h1 {
+                font-size: 1.6rem;
+            }
+
+            .prose {
+                font-size: 1.03rem;
+                line-height: 1.65;
+            }
+
+            main pre {
+                padding: 0.75rem 0.85rem;
+            }
+
+            .post-list li {
                 flex-direction: column;
-                gap: 0.25rem;
+                gap: 0.1rem;
+                padding: 0.45rem 0;
             }
 
-            .date {
+            .post-date {
                 width: auto;
             }
         }
     </style>
 </head>
 <body>
-    <header>
-        <h1>Adam Bandel</h1>
-        <nav>
-            <a href="/">Home</a>
-            <a href="/projects/">Projects</a>
-            <a href="/posts/">Posts</a>
+    <header class="site-header">
+        <nav aria-label="Primary">
+            <a href="/" class="nav-home">Home</a>
+            <a href="/projects/"{% if page.url contains '/projects/' %} aria-current="true"{% endif %}>Projects</a>
+            <a href="/posts/"{% if page.url contains '/posts/' %} aria-current="true"{% endif %}>Posts</a>
             <a href="https://github.com/jatoran" target="_blank" rel="noopener noreferrer">GitHub</a>
             <a href="https://www.linkedin.com/in/adam-bandel/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </nav>
     </header>
 
-    <hr class="separator">
-
     <main>
         {{ content }}
     </main>
 
-    <footer>
-        © 2026 Adam Bandel
+    <footer class="site-footer">
+        &copy; 2026 Adam Bandel
     </footer>
 </body>
 </html>
