@@ -1,6 +1,6 @@
 ---
 title: Odyssos
-summary: A browser incremental game where you train, explore and fight tournaments to raise your power level, then reset for permanent bonuses
+summary: A browser incremental game where you train, explore and fight tournaments, then reset for permanent bonuses
 updated: 2026-11-06
 demo: https://odyssos.io
 demo_label: Play

@@ -1,6 +1,6 @@
 ---
 title: Prompt Development Kit
-summary: A desktop app for building chains of AI prompts as connected nodes, with reusable variables and project code pulled into the prompts
+summary: A desktop app for building chains of AI prompts as connected nodes, with reusable variables and code from your projects
 started: 2025-05-04
 updated: 2025-05-04
 stack:

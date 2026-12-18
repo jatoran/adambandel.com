@@ -1,6 +1,6 @@
 ---
 title: Augur Engine
-summary: A pipeline that collects market, SEC, government and economic data, and a lab where LLM agents write, backtest and paper-trade strategies on it
+summary: A pipeline for market, SEC, government and economic data, and a lab where LLM agents write, backtest and paper-trade strategies
 started: 2025-12-02
 updated: 2026-12-16
 private: true

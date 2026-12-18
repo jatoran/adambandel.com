@@ -1,6 +1,6 @@
 ---
 title: Project Dashboard
-summary: A Windows project launcher where a hotkey brings up a search box and one shortcut opens a project in VS Code, a terminal or Claude Code
+summary: A Windows launcher where a hotkey brings up a search box and one shortcut opens a project in VS Code or Claude Code
 started: 2025-11-29
 updated: 2026-11-16
 github: https://github.com/jatoran/project-dashboard

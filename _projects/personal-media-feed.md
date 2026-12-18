@@ -1,6 +1,6 @@
 ---
 title: Personal Media Feed
-summary: A self-hosted library for videos, articles, books, shows, games and music that works out what a pasted link is and fills in its details
+summary: A self-hosted library for videos, articles, books, shows, games and music that fills in the details from a pasted link
 started: 2025-04-15
 updated: 2026-07-03
 stack:

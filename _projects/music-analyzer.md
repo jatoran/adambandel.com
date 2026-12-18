@@ -1,6 +1,6 @@
 ---
 title: Music Analyzer
-summary: Listens to whatever is playing on a Windows PC, or an uploaded file, and turns the whole song into a prompt for the AI music generator Suno
+summary: Turns a song playing on a Windows PC, or an uploaded file, into a prompt for the AI music generator Suno
 started: 2026-01-02
 updated: 2026-06-20
 stack:
