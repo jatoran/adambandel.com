@@ -3,7 +3,6 @@ title: Prompt Development Kit
 summary: A desktop app for building chains of AI prompts as connected nodes, with reusable variables and project code pulled into the prompts
 started: 2025-05-04
 updated: 2025-05-04
-type: desktop
 stack:
   - TypeScript
   - React
@@ -11,102 +10,32 @@ stack:
   - Rust
   - SQLite
   - ReactFlow
-tags:
-  - ai
-  - developer-tools
-  - automation
-loc: 33493
-files: 241
-architecture:
-  auth: none
-  database: SQLite
-  api: none
-  realtime: none
-  background: none
-  cache: in-memory
-  search: none
 ---
 
-## Overview
-
-Prompt Development Kit (PDK) is a cross-platform desktop app for building and organizing chains of AI prompts.
-Each prompt is a node on a canvas, and you connect nodes into sequences, use variables at several scopes, and pull code from your own projects straight into the prompts.
+Each prompt is a node on a canvas, and you connect nodes into sequences.
+Variables fill in the parts that change, and code from your own projects can go straight into a prompt.
 
 I never released it, and I stopped using it.
 The code context part outlived it as its own app, [Code Context Builder](/projects/code-context-builder/).
 
-## Problem
+## Why I built it
 
-Working with LLM prompts means keeping several variations and versions of a prompt, reusing the same patterns across prompts, and pasting code and documentation into them.
-I built PDK so I could string predefined prompts together as nodes and reuse them by changing only the variables, with global or locally scoped variables holding the context.
+I wanted to string predefined prompts together and reuse them by changing only the variables, instead of keeping several versions of each one and pasting code into them.
 
-## Approach
+## How it works
 
-### Stack
+- Variables come in three scopes: global, per flow, and code context. They can contain other variables, with a check for loops.
+- Code context variables update when the source files change.
+- Several flows can be open side by side.
+- Flows and nodes keep their earlier versions.
+- It uses an embedded SQLite database, so there is nothing else to install.
 
-- React and TypeScript for the interface
-- ReactFlow for the node canvas
-- Tauri and Rust for the desktop app. PDK was the first thing I built with Tauri, because I wanted something cross-platform that I could share easily.
-- SQLite as an embedded database, so there is nothing external to install
-- Zustand for state such as the multi-pane layout
+It was the first thing I built with Tauri, because I wanted something cross-platform that I could share easily.
 
-### Challenges
+## Why I stopped using it
 
-- Variable resolution order. Variables expand recursively with cycle detection. Content variables expand recursively, and response variables are substituted literally.
-- Multi-pane layout. Pane splits are stored as a recursive tree and persisted in localStorage, so several flows can be open side by side.
-- Keeping code context current. The `notify` crate watches the source files, and code context variables update when those files change.
+It was good for managing prompts I wanted to remember, and for building chains of them, some quite complex, mostly for coding and for generating documentation.
+Overall, though, defining prompt workflows in it was too cumbersome.
 
-## Outcomes
-
-Connecting nodes on the canvas defines a prompt sequence.
-Variables come in three scopes (global, flow and code context), which covers the common kinds of reuse.
-Version history keeps earlier versions of flows and nodes, so you can experiment without losing previous work.
-Token counting is built in, though it ended up switched off in the flow and node views for performance and stays on in the code context builder.
-File scanning runs in parallel with Rayon.
-
-It was good for managing a collection of prompts I wanted to remember, and for building hierarchical prompt chains, some of them quite complex, mostly for coding and for generating documentation.
-Overall, though, defining prompt workflows in it was too cumbersome, and I stopped using it.
 Once you code a lot, you find you don't use the same prompts over and over: every project is different, every day is different, and different models need different prompting.
 What I kept using was the code context builder inside it, so I took that out and made it a standalone app.
-
-## Implementation Notes
-
-The variable system uses a `{% raw %}{{variable_name}}{% endraw %}` syntax with three scopes:
-
-```typescript
-// Variable resolution priority
-1. Code context variables (auto-generated from file scans)
-2. Flow-specific variables (scoped to current flow)
-3. Global variables (available everywhere)
-```
-
-The database schema has 19 tables, covering flows, nodes, variables, versions and soft-deleted items:
-
-```sql
--- Core tables for flow/node versioning
-CREATE TABLE flow_versions (
-  id INTEGER PRIMARY KEY,
-  flow_id INTEGER,
-  version TEXT,
-  snapshot TEXT,  -- JSON snapshot of flow state
-  created_at TEXT
-);
-
-CREATE TABLE node_versions (
-  id INTEGER PRIMARY KEY,
-  node_id INTEGER,
-  version TEXT,
-  snapshot TEXT,
-  created_at TEXT
-);
-```
-
-The code context builder scans project directories and generates variables:
-
-```rust
-// Parallel file scanning with Rayon
-files.par_iter()
-    .filter(|f| matches_patterns(f, &include_patterns, &exclude_patterns))
-    .map(|f| read_and_tokenize(f))
-    .collect()
-```

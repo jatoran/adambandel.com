@@ -1,9 +1,8 @@
 ---
 title: Transformer Training Full Pipeline
-summary: A small English language model built end to end, in two parts - a pipeline that curates public text, code and math into training data, and the code that pretrains and fine-tunes the model
+summary: A small English language model built end to end, from curating public text, code and math to pretraining and fine-tuning
 started: 2025-06-11
 updated: 2025-10-28
-type: machine-learning
 stack:
   - Python
   - DuckDB
@@ -13,119 +12,44 @@ stack:
   - Accelerate
   - TRL
   - MosaicML Streaming
-tags:
-  - ai
-  - data
-  - machine-learning
-loc: 28783
-files: 232
-architecture:
-  auth: none
-  database: DuckDB
-  api: none
-  realtime: none
-  background: none
-  cache: none
-  search: none
 ---
 
-## Overview
+It's a learning project in two parts: a pipeline that turns public datasets into training data, and the code that pretrains and fine-tunes the model.
+The point is to work through each stage of building a model, on modest hardware.
 
-This project builds a small English language model end to end, from raw public datasets to a model you can chat with.
-It has two parts, kept as two repositories: a data-curation pipeline that turns public datasets into training data, and the training code that pretrains the model and then fine-tunes it.
+## Where it stands
 
-The plan is a 1B-parameter model trained on 40 billion curated tokens of prose, code and math.
-So far a 350M-parameter trial model has been pretrained and instruction-tuned on a single rented GPU, and the curation pipeline has passed an end-to-end smoke test but has not done its full run.
+- A 350M-parameter trial model was pretrained and instruction-tuned in June and July 2025, on a single rented GPU. The first run failed partway; the second ran to its final step, 20,100 steps of about a million tokens each.
+- The curation pipeline passes an end-to-end test on small samples. The full run hasn't started.
+- The plan is a 1B-parameter model trained on 40 billion curated tokens. It has not been trained.
 
-It's a learning project.
-The model isn't meant for production; the point is to work through each stage of building one, from data curation to alignment, on modest hardware.
-The target persona is what the project calls a "Clinical Assistant": direct, precise and truthful, with a special `[REFUSE]` token for saying it doesn't know instead of making something up.
+## Curating the data
 
-## Problem
+Public datasets come in different formats and quality levels, with duplicates, personal information and benchmark test data mixed in.
+One-off filtering scripts can't be audited, and changing one decision means reprocessing everything.
 
-Raw volume isn't enough to train a good language model.
-The data has to be consistent in quality, varied, and deduplicated.
-Public datasets come in different formats and at different quality levels, with duplicates, personal information, benchmark test data and other problems that make a model worse.
-One-off filtering scripts can't be reproduced or audited, and changing a curation decision with them means reprocessing whole datasets.
+So the pipeline never deletes a document; a stage only marks it as filtered out.
+Each of the 22 stages records what it decided in a DuckDB database, which means a bad filter can be traced back, and a new threshold can be tried as a query before committing to it.
+Changing a filter means editing YAML and re-running only the stages it affects.
 
-So the pipeline had to bring more than 20 datasets with different schemas into one format and apply over 30 quality signals and filters while keeping a record of every decision.
-It also had to organize the output by content type for curriculum training, let a filter change without an expensive re-run, and produce the same result every time from its configuration.
+The stages run from cheapest to most expensive:
 
-Training then had to fit a budget: one rented GPU, a development setup on Windows, and no custom CUDA work, using the optimizations that ship with PyTorch and its libraries instead.
+1. Convert more than 20 datasets to one schema, clean the text, and replace personal information
+2. Filter out exact duplicates and anything that isn't English
+3. Score quality, and filter out benchmark test data
+4. Filter out near-duplicates
+5. Score perplexity with GPT-Neo and Phi-2, and tag toxicity
+6. Apply a final filter, weighted differently for prose, code and math
+7. Write shards split by content type, so training can move through them in stages
 
-## Approach
+## Training the model
 
-### Data curation
+The model is a Llama-style decoder built with Hugging Face Transformers.
+Pretraining runs on a rented A40 at a 4,096-token context, with a learning rate and other settings that came out of an Optuna sweep.
+Instruction tuning uses QLoRA: the base model is loaded in 4-bit, only small adapter weights are trained, and they are merged back in.
+Preference tuning (DPO) is planned and not built.
 
-All of the curation logic is in YAML files, and the stages run as a directed acyclic graph defined there.
-A central DuckDB database tracks every document through 22 processing stages, from the raw files to tokenized MosaicML (MDS) shards ready for distributed training.
-No stage deletes or overwrites a document; each one records what it decided, so the database holds the full history.
-
-- DuckDB holds the central manifest. Each stage reads the state the previous one left and writes its own, which gives every document an unbroken chain of custody. Any stage's result can be queried without re-running anything. The manifest is about 48 GB.
-- Apache Parquet with zstd compression holds the document text, small on disk and still open to random access from the manifest.
-- PyTorch and Transformers run the model-based signals: perplexity scores from GPT-Neo and Phi-2, and toxicity classification. fastText does language detection.
-- MosaicML Streaming is the output format, MDS shards organized by content type and category for curriculum training and distributed loading.
-- PII redaction uses regex patterns for email addresses, phone numbers, credit card and Social Security numbers and similar, and replaces each match with a placeholder or a fake value from Faker.
-- datasketch computes the MinHash signatures for near-deduplication. The LSH banding runs on disk in chunks, so memory use stays bounded.
-
-### Training
-
-The model is a Llama-style decoder built with Hugging Face Transformers, with configurations for a 350M and a 1B size.
-Pretraining runs through Accelerate on a rented A40 with FlashAttention-2, torch.compile and an 8-bit paged AdamW from bitsandbytes, at a 4,096-token context.
-The learning rate, betas and weight decay came out of an Optuna sweep rather than defaults.
-Instruction tuning uses TRL with QLoRA: the base model is loaded in 4-bit and only small adapter weights are trained, then merged back into the model.
-A preference-tuning (DPO) stage is planned, and its folder is still empty.
-
-### Challenges
-
-- Every dataset has its own schema. There's one canonical schema with more than 150 columns, and each dataset's entry in `datasets_manifest.yml` maps its raw fields to canonical ones and can add its own SQL filter clause.
-- Runs have to be reproducible. Document IDs are UUIDv5s derived from a content hash, every parameter is in YAML, and changes are recorded as new state instead of overwriting the old.
-- No single quality score works for everything, so there are several tiers of signals: surface metrics (token counts, readability), perplexity, topical scores (promotional density, academic indicators), and behavioral annotations. The final filter combines them with weights tuned per content type.
-- For curriculum training, the output is physically split by `content_type` (prose, code, math), so training can move through them in stages (the macro-curriculum). Difficulty tags are there for in-batch loss reweighting (the micro-curriculum).
-
-## Outcomes
-
-The first 350M pretraining run failed partway; the second ran to its final step, 20,100 steps of about a million tokens each, and the model was then instruction-tuned with QLoRA and merged.
-That was the trial run, in June and July 2025.
-The 1B model has not been trained.
-
-As of the October 2025 update, the curation pipeline is code complete and passes an end-to-end smoke test that runs the whole thing, through to the final MDS shards, on small samples of the datasets.
-The full run over all of the data hasn't started, so the 40-billion-token figure is the target, not a measured result.
-
-On those samples, every source (RedPajama, StarCoder, MegaMath, Open Orca, HelpSteer2 and the rest) ends up in one schema, and every document's path from raw input to final shard can be queried in the manifest, including which filter removed it and why.
-Changing a filter threshold means editing YAML and re-running only the stages it affects, not the whole pipeline.
-The output is MDS shards organized by category (pretrain, SFT, DPO) and content type, ready for staged training.
-
-Because nothing is deleted, a bad filter can be traced back, and a different threshold can be tried as a what-if query before committing to it.
-Keeping metadata in DuckDB and the text in Parquet keeps queries flexible and storage small.
-
-## Implementation Notes
-
-The curation stages run in order from cheapest to most expensive:
-
-```
-s00 Validation       → s01 Parquet Conversion → s02 HTML Cleaning
-s03 Text Normalize   → s04 Heuristic Clean    → s04a PII Redaction
-s05 Build Manifest   → s06 Assign Splits      → s07 Exact Dedup
-s08 Language Filter  → s09 Quality Signals    → s09a Code Detection
-s10 Metadata Filter  → s11 Decontamination    → s13 Heuristic Scoring
-s14 Coarse Filter    → s15 Near Dedup (LSH)   → s16 PPL Tagging
-s17 Toxicity Tag     → s18 Final Quality      → s19 Axis Tagging
-s20 Control Tokens   → s21 Finalization (MDS)
-```
-
-Each document has `is_valid` and `filter_reason` columns.
-A stage only marks a document as filtered and never deletes it, so the audit trail is complete:
-
-```sql
--- Find documents filtered by specific stage
-SELECT source_dataset, filter_reason, COUNT(*)
-FROM documents
-WHERE NOT is_valid
-GROUP BY source_dataset, filter_reason;
-```
-
-Answers start with a `[RESPOND]` or `[REFUSE]` token, to teach the model when to decline:
+Answers start with a `[RESPOND]` or `[REFUSE]` token, to teach the model to say it doesn't know instead of making something up:
 
 ```
 <|im_start|>assistant
@@ -135,4 +59,8 @@ Answers start with a `[RESPOND]` or `[REFUSE]` token, to teach the model when to
 [REFUSE] I cannot provide real-time stock prices.<|im_end|>
 ```
 
-Both tokens are in the tokenizer's vocabulary from the start, so they mean the same thing from SFT through DPO, where the preference data favors a refusal over a made-up answer.
+## Problems and fixes
+
+- Every dataset has its own schema. Each one has an entry in a config file that maps its fields to the shared schema and can add its own filter.
+- No single quality score works for everything. The pipeline combines length and readability, perplexity, topic scores and behavior tags, with weights tuned per content type.
+- Near-duplicate detection runs on disk in chunks, so memory use stays bounded.
