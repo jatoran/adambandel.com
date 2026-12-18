@@ -14,6 +14,8 @@ stack:
   - MosaicML Streaming
 ---
 
+![The curation dashboard's bar chart of valid documents counted at each pipeline stage in the October 2025 smoke test](/images/projects/transformer-training-full-pipeline/funnel.png)
+
 It's a learning project in two parts: a pipeline that turns public datasets into training data, and the code that pretrains and fine-tunes the model.
 The point is to work through each stage of building a model, on modest hardware.
 

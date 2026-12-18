@@ -13,6 +13,8 @@ stack:
   - tree-sitter
 ---
 
+![An example project with six files ticked in the tree, each line showing lines and tokens, the prompt text on the left, and the total of 774 tokens at the bottom](/images/projects/code-context-builder/select-files.png)
+
 You scan a project folder, pick files from the tree, and copy them out as one prompt, with the token count showing before you copy.
 Everything runs on keyboard shortcuts: Ctrl+Shift+C copies the prompt, Ctrl+F searches, and the arrow keys move through the tree.
 

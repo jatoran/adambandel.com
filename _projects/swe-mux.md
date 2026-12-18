@@ -19,6 +19,8 @@ discussions:
     url: "https://news.ycombinator.com/item?id=49867905"
 ---
 
+![Two projects and their sessions on the left, a Claude Code session in the middle, and the project's branches on the right, all from the demo](/images/projects/swe-mux/desktop.png)
+
 swe-mux runs Claude Code, Codex, opencode, pi, oh-my-pi or any other shell in real terminals on your own machine.
 The phone gets the same live sessions with the same features, installed from the browser as a web app over your own Tailscale network.
 
@@ -37,6 +39,8 @@ Finding the one sitting on a question was, and so was answering it away from the
 - The phone has git diff review, files, notes, a row of extra keys, and a push notification when an agent needs a decision. It can also open a dev server running on the host.
 - Hands-free voice control sends a message, interrupts an agent, reads the last reply aloud or starts a new agent. I use it while jogging and driving without looking at my phone.
 - Every project gets a Markdown notes editor that renders as you type, and a selection from it can be sent to an agent.
+
+![Three phone screens from the demo: the project list, a Claude Code session with the row of extra keys, and the branches of a project](/images/projects/swe-mux/phone.png)
 
 It is the actual terminal, not a UI wrapped around an agent.
 Start `claude` in a plain shell pane and that pane becomes an agent session.

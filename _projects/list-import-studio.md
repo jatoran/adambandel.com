@@ -12,6 +12,8 @@ stack:
   - SQLite
 ---
 
+![An example plan: new contacts are cleaned, deduplicated against existing ones, matched to companies and split into three exports](/images/projects/list-import-studio/plan.png)
+
 You load a CSV or XLSX file, map its columns, and build the cleanup as a graph of nodes that filter, branch, transform and match.
 The run removes duplicates, fuzzy-matches against existing records, and stops at review gates where a person checks the edge cases.
 

@@ -14,6 +14,8 @@ stack:
   - Docker
 ---
 
+![A view mixing five sources in one grid, with filters along the top and the sources on the left, filled with example posts](/images/projects/media-feed-gallery/feed.png)
+
 It pulls media from 4chan boards, subreddits, booru image boards and sites that gallery-dl can read.
 Thumbnails are stored at sync time, and full files when you open or save them.
 There are feeds per source, views that mix several sources, full-text search, saved items that export as a zip, and a fullscreen slideshow.

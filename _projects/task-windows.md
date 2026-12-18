@@ -12,6 +12,8 @@ stack:
   - dnd-kit
 ---
 
+![Three overlapping windows with their tasks and point budgets, a calendar showing which days are heaviest, and the inbox below it](/images/projects/task-windows/windows.png)
+
 A new window starts every day and covers that day and the next two, so a task goes into a three-day span instead of onto one date.
 Tasks that take longer can span several windows.
 Each window has a point budget, and a bar shows how much of it is already committed.

@@ -15,6 +15,8 @@ stack:
   - DeepSeek
 ---
 
+![The live page during a test tune, with tempo, key, chord, section and pitch at the top, and charts of tempo, key, chord and pitch over time below](/images/projects/music-analyzer/live.png)
+
 Record a song from start to finish, or upload a file, and it writes a Suno v5 prompt: the Style field, the lyrics or a section-by-section arrangement, and a list of styles to avoid.
 While a song plays, a browser page shows the live analysis, updated up to 10 times a second.
 

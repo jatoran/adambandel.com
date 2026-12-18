@@ -17,8 +17,11 @@ stack:
   - Docker
 ---
 
+![The Sleep page with made-up data: averages over three months in cards, the sleep stages of each night, and the average split between them](/images/projects/personal-metrics-dashboard/sleep.png)
+
 It pulls my health, screen-time and habit data into one DuckDB warehouse and looks for relationships between them.
 It runs on my home server, and every source I still use syncs on its own.
+The numbers in the picture are made up.
 
 On 8 November 2026 the main table covered 4,822 days, from August 2013 to that day, in 207 columns.
 The largest raw table held 30 million heart-rate readings.

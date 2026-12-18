@@ -12,12 +12,16 @@ stack:
   - node:test
 ---
 
+![The Force training screen: five exercises with their levels, what the next level costs and adds, and autobuy switched on for each](/images/projects/odyssos/training.png)
+
 You train in four realms (Force, Wisdom, Energy and Divine), conquer zones across a series of worlds, climb a ladder of tournament fighters, and collect artifacts, all to raise one number: your power level.
 A rebirth resets your run for a permanent multiplier, and there are three tiers of it, each resetting more than the last.
 Automation, which you earn along the way, takes over the buying, the zones, the tournament and, under conditions you set, the rebirths themselves.
 
 It is at version 0.9.4, still marked beta.
 The same build is on itch.io and Game Jolt, and galaxy.click and IncrementalDB list it.
+
+![The exploration screen: the Jungle Village map with its cleared zones, and the nine regions of World 1 with how much of each is done](/images/projects/odyssos/exploration.png)
 
 ## Why I built it
 

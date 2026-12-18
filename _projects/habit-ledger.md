@@ -11,6 +11,8 @@ stack:
   - Glance AppWidget
 ---
 
+![Six tracker widgets on a home screen, the list of trackers in the app, and the history of the Reading tracker, with example entries](/images/projects/habit-ledger/phone.png)
+
 It tracks anything from daily water intake and exercise to mood, weight and custom events.
 There are five tracker types: quantity, counter, event, note and choice.
 Each tracker can have its own home screen widget, and reminders run on a schedule.

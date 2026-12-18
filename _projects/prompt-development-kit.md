@@ -12,6 +12,8 @@ stack:
   - ReactFlow
 ---
 
+![A flow for writing release notes: five connected prompts on the canvas, and the variables they share on the right](/images/projects/prompt-development-kit/flow.png)
+
 Each prompt is a node on a canvas, and you connect nodes into sequences.
 Variables fill in the parts that change, and code from your own projects can go straight into a prompt.
 

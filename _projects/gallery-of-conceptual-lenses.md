@@ -5,13 +5,14 @@ started: 2025-05-18
 updated: 2025-11-26
 stack:
   - Python
-  - Streamlit
+  - FastAPI
+  - Svelte
   - OpenAI Embeddings
-  - sentence-transformers
   - NumPy
   - scikit-learn
-  - Plotly
 ---
+
+![A question about getting teenagers into a small-town library, and the eight lenses picked for it, each with how relevant and how different it is](/images/projects/gallery-of-conceptual-lenses/lenses.png)
 
 You give it a problem, and it picks a set of lenses: disciplines, philosophies, reasoning modes, cognitive biases and so on, from a taxonomy of more than 1,000 concepts in 12 categories.
 The chosen lenses go into a prompt template, so a model can work the problem from each of them.
@@ -29,12 +30,12 @@ But if you want the model to be more creative, you want it searching through thi
 
 ## How it works
 
-1. The problem is embedded with OpenAI's `text-embedding-3-large`, or with a local model for offline work. The taxonomy is embedded once and cached, so a new problem needs one embedding call.
+1. The problem is embedded with OpenAI's `text-embedding-3-large`. The taxonomy is embedded once and cached, so a new problem needs one embedding call.
 2. Lenses that aren't relevant enough to the problem are dropped.
 3. It starts from the lens most similar to the problem, then keeps adding whichever remaining one is farthest from its nearest already-chosen lens. Any two lenses have to be at least 0.15 cosine distance apart.
 
-A heatmap shows how much any two picks overlap, and a 2D plot lays them out around the problem.
-It runs as a Streamlit page, or from the command line for batch runs.
+A 2D plot lays the picks out around the problem, and a bar chart shows how far each one is from its nearest neighbor.
+It runs as a local web page, or from the command line.
 
 ## Problems and fixes
 

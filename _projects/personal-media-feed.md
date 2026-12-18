@@ -14,6 +14,8 @@ stack:
   - Docker
 ---
 
+![The feed with an example library of books, films and music, each card showing its type, length, author and date](/images/projects/personal-media-feed/feed.png)
+
 It keeps videos, articles, podcasts, books, TV shows, movies, games, music, manga and comics in one library, next to the channels, feeds, shows and authors they belong to.
 Given a link or a title, it works out what the thing is, fetches its details, and adds a summary, keywords and moods.
 
